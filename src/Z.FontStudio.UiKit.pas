@@ -49,7 +49,7 @@ type
     property OnClick;
   end;
 
-  TFSFlatButton = class(TFSBaseControl)
+  TFSFlatBtn = class(TFSBaseControl)
   private
     FCaption: string;
     FKind: TFSButtonKind;
@@ -464,9 +464,9 @@ begin
   end;
 end;
 
-{ TFSFlatButton }
+{ TFSFlatBtn }
 
-constructor TFSFlatButton.Create(AOwner: TComponent);
+constructor TFSFlatBtn.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
   FKind := bkSecondary;
@@ -477,42 +477,42 @@ begin
   Width := 110;
 end;
 
-procedure TFSFlatButton.SetCaption(const Value: string);
+procedure TFSFlatBtn.SetCaption(const Value: string);
 begin
   if FCaption = Value then Exit;
   FCaption := Value;
   Invalidate;
 end;
 
-procedure TFSFlatButton.SetKind(Value: TFSButtonKind);
+procedure TFSFlatBtn.SetKind(Value: TFSButtonKind);
 begin
   if FKind = Value then Exit;
   FKind := Value;
   Invalidate;
 end;
 
-procedure TFSFlatButton.SetIconKind(Value: TFSIconKind);
+procedure TFSFlatBtn.SetIconKind(Value: TFSIconKind);
 begin
   if FIconKind = Value then Exit;
   FIconKind := Value;
   Invalidate;
 end;
 
-procedure TFSFlatButton.SetRadius(Value: Integer);
+procedure TFSFlatBtn.SetRadius(Value: Integer);
 begin
   if FRadius = Value then Exit;
   FRadius := Value;
   Invalidate;
 end;
 
-procedure TFSFlatButton.SetBackColor(Value: TColor);
+procedure TFSFlatBtn.SetBackColor(Value: TColor);
 begin
   if FBackColor = Value then Exit;
   FBackColor := Value;
   Invalidate;
 end;
 
-procedure TFSFlatButton.Paint;
+procedure TFSFlatBtn.Paint;
 var
   bg, fill, fg, border: TColor;
   hasBorder: Boolean;
@@ -1019,7 +1019,7 @@ begin
 end;
 
 initialization
-  RegisterClass(TFSFlatButton);
+  RegisterClass(TFSFlatBtn);
   RegisterClass(TFSCardPanel);
   RegisterClass(TFSNavItem);
   RegisterClass(TFSToggle);

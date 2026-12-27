@@ -106,7 +106,7 @@ object ZFontStudioForm: TZFontStudioForm
       Tone = tnAccent
       TabOrder = 0
     end
-    object btnTopRefresh: TFSFlatButton
+    object btnTopRefresh: TFSFlatBtn
       Left = 1210
       Top = 14
       Width = 40
@@ -118,7 +118,7 @@ object ZFontStudioForm: TZFontStudioForm
       TabOrder = 0
       OnClick = btnTopRefreshClick
     end
-    object btnTopTheme: TFSFlatButton
+    object btnTopTheme: TFSFlatBtn
       Left = 1262
       Top = 14
       Width = 40
@@ -613,7 +613,7 @@ object ZFontStudioForm: TZFontStudioForm
           Text = 'fonts'
         end
       end
-      object btnBrowseOutDir: TFSFlatButton
+      object btnBrowseOutDir: TFSFlatBtn
         Left = 334
         Top = 448
         Width = 36
@@ -636,7 +636,7 @@ object ZFontStudioForm: TZFontStudioForm
         Tag = 2
         Transparent = True
       end
-      object btnBuild: TFSFlatButton
+      object btnBuild: TFSFlatBtn
         Left = 22
         Top = 514
         Width = 218
@@ -648,7 +648,7 @@ object ZFontStudioForm: TZFontStudioForm
         TabOrder = 0
         OnClick = btnBuildClick
       end
-      object btnBatch: TFSFlatButton
+      object btnBatch: TFSFlatBtn
         Left = 248
         Top = 514
         Width = 122
@@ -660,7 +660,7 @@ object ZFontStudioForm: TZFontStudioForm
         TabOrder = 0
         OnClick = btnBatchClick
       end
-      object btnSelfCheck: TFSFlatButton
+      object btnSelfCheck: TFSFlatBtn
         Left = 22
         Top = 566
         Width = 348
@@ -905,7 +905,7 @@ object ZFontStudioForm: TZFontStudioForm
           Text = 'fonts'
         end
       end
-      object btnScanAssets: TFSFlatButton
+      object btnScanAssets: TFSFlatBtn
         Left = 984
         Top = 25
         Width = 100
@@ -1100,7 +1100,7 @@ object ZFontStudioForm: TZFontStudioForm
         Transparent = True
         WordWrap = True
       end
-      object btnRenderAsset: TFSFlatButton
+      object btnRenderAsset: TFSFlatBtn
         Left = 24
         Top = 512
         Width = 150
@@ -1112,7 +1112,7 @@ object ZFontStudioForm: TZFontStudioForm
         TabOrder = 0
         OnClick = btnRenderAssetClick
       end
-      object btnCopyAssetPath: TFSFlatButton
+      object btnCopyAssetPath: TFSFlatBtn
         Left = 186
         Top = 512
         Width = 128
@@ -1223,7 +1223,7 @@ object ZFontStudioForm: TZFontStudioForm
           TextHint = '新预设名称'
         end
       end
-      object btnSavePreset: TFSFlatButton
+      object btnSavePreset: TFSFlatBtn
         Left = 224
         Top = 642
         Width = 142
@@ -1352,7 +1352,7 @@ object ZFontStudioForm: TZFontStudioForm
           TabOrder = 0
         end
       end
-      object btnApplyPreset: TFSFlatButton
+      object btnApplyPreset: TFSFlatBtn
         Left = 24
         Top = 362
         Width = 180
@@ -1363,7 +1363,7 @@ object ZFontStudioForm: TZFontStudioForm
         TabOrder = 0
         OnClick = btnApplyPresetClick
       end
-      object btnCopyPreset: TFSFlatButton
+      object btnCopyPreset: TFSFlatBtn
         Left = 216
         Top = 362
         Width = 168
@@ -1664,7 +1664,7 @@ object ZFontStudioForm: TZFontStudioForm
           Text = 'fonts'
         end
       end
-      object btnSettingsBrowse: TFSFlatButton
+      object btnSettingsBrowse: TFSFlatBtn
         Left = 470
         Top = 186
         Width = 104
@@ -1676,7 +1676,7 @@ object ZFontStudioForm: TZFontStudioForm
         TabOrder = 0
         OnClick = btnSettingsBrowseClick
       end
-      object btnSettingsSave: TFSFlatButton
+      object btnSettingsSave: TFSFlatBtn
         Left = 586
         Top = 186
         Width = 128
@@ -1741,7 +1741,7 @@ object ZFontStudioForm: TZFontStudioForm
         ScrollBars = ssVertical
         TabOrder = 0
       end
-      object btnCopyMcp: TFSFlatButton
+      object btnCopyMcp: TFSFlatBtn
         Left = 684
         Top = 310
         Width = 150
@@ -1753,7 +1753,7 @@ object ZFontStudioForm: TZFontStudioForm
         TabOrder = 0
         OnClick = btnCopyMcpClick
       end
-      object btnCopyCli: TFSFlatButton
+      object btnCopyCli: TFSFlatBtn
         Left = 684
         Top = 358
         Width = 150
@@ -1797,7 +1797,7 @@ object ZFontStudioForm: TZFontStudioForm
         ParentFont = False
         Transparent = True
       end
-      object btnSettingsDoctor: TFSFlatButton
+      object btnSettingsDoctor: TFSFlatBtn
         Left = 26
         Top = 516
         Width = 210

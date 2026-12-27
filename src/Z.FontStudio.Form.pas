@@ -26,8 +26,8 @@ type
     lblPageTitle: TLabel;
     lblPageSub: TLabel;
     badgeTopEngine: TFSBadge;
-    btnTopRefresh: TFSFlatButton;
-    btnTopTheme: TFSFlatButton;
+    btnTopRefresh: TFSFlatBtn;
+    btnTopTheme: TFSFlatBtn;
     pnlTopLine: TFSCardPanel;
     pnlRail: TFSCardPanel;
     navWorkbench: TFSNavItem;
@@ -75,11 +75,11 @@ type
     lblOutLabel: TLabel;
     shellOut: TFSCardPanel;
     edtOut: TEdit;
-    btnBrowseOutDir: TFSFlatButton;
+    btnBrowseOutDir: TFSFlatBtn;
     lblOutHint: TLabel;
-    btnBuild: TFSFlatButton;
-    btnBatch: TFSFlatButton;
-    btnSelfCheck: TFSFlatButton;
+    btnBuild: TFSFlatBtn;
+    btnBatch: TFSFlatBtn;
+    btnSelfCheck: TFSFlatBtn;
     pbBuild: TProgressBar;
     lblBuildStatus: TLabel;
     lblEngineNote: TLabel;
@@ -103,7 +103,7 @@ type
     lblAssetsSub: TLabel;
     shellAssetDir: TFSCardPanel;
     edtAssetDir: TEdit;
-    btnScanAssets: TFSFlatButton;
+    btnScanAssets: TFSFlatBtn;
     badgeAssetCount: TFSBadge;
     cardAssetList: TFSCardPanel;
     lblAssetListTitle: TLabel;
@@ -120,8 +120,8 @@ type
     lblAssetAtlas: TLabel;
     lblAssetBytes: TLabel;
     lblAssetPath: TLabel;
-    btnRenderAsset: TFSFlatButton;
-    btnCopyAssetPath: TFSFlatButton;
+    btnRenderAsset: TFSFlatBtn;
+    btnCopyAssetPath: TFSFlatBtn;
     lblAssetPager: TLabel;
     lblAssetNote: TLabel;
 
@@ -132,7 +132,7 @@ type
     lbPresets: TListBox;
     shellPresetName: TFSCardPanel;
     edtPresetName: TEdit;
-    btnSavePreset: TFSFlatButton;
+    btnSavePreset: TFSFlatBtn;
     lblPresetSaveHint: TLabel;
     cardPresetDetail: TFSCardPanel;
     lblPresetTitle: TLabel;
@@ -144,8 +144,8 @@ type
     cardPresetSpec: TFSCardPanel;
     lblPresetSpecTitle: TLabel;
     memPresetDetail: TMemo;
-    btnApplyPreset: TFSFlatButton;
-    btnCopyPreset: TFSFlatButton;
+    btnApplyPreset: TFSFlatBtn;
+    btnCopyPreset: TFSFlatBtn;
     lblPresetApplyHint: TLabel;
     cardPresetFlow: TFSCardPanel;
     lblFlowTitle: TLabel;
@@ -173,19 +173,19 @@ type
     lblSettingsOutLabel: TLabel;
     shellSettingsOut: TFSCardPanel;
     edtSettingsOut: TEdit;
-    btnSettingsBrowse: TFSFlatButton;
-    btnSettingsSave: TFSFlatButton;
+    btnSettingsBrowse: TFSFlatBtn;
+    btnSettingsSave: TFSFlatBtn;
     lblSettingsSaved: TLabel;
     sepSettings1: TFSCardPanel;
     lblMcpTitle: TLabel;
     lblMcpSub: TLabel;
     memMcp: TMemo;
-    btnCopyMcp: TFSFlatButton;
-    btnCopyCli: TFSFlatButton;
+    btnCopyMcp: TFSFlatBtn;
+    btnCopyCli: TFSFlatBtn;
     lblMcpTools: TLabel;
     sepSettings2: TFSCardPanel;
     lblDoctorTitle: TLabel;
-    btnSettingsDoctor: TFSFlatButton;
+    btnSettingsDoctor: TFSFlatBtn;
     lblDoctorHint: TLabel;
     memSettingsDoctor: TMemo;
 
