@@ -1,0 +1,1837 @@
+object ZFontStudioForm: TZFontStudioForm
+  Left = 0
+  Top = 0
+  Caption = 'Z-FontStudio · 字库构建与预览工作台'
+  ClientHeight = 840
+  ClientWidth = 1320
+  Color = clWhite
+  Font.Height = -13
+  Font.Name = 'Microsoft YaHei UI'
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  Position = poScreenCenter
+  object dlgSelectDir: TSelectDirectoryDialog
+  end
+  object pnlTop: TFSCardPanel
+    Left = 0
+    Top = 0
+    Width = 1320
+    Height = 64
+    Anchors = [akLeft, akTop, akRight]
+    TabOrder = 0
+    object cardLogo: TFSCardPanel
+      Left = 18
+      Top = 12
+      Width = 40
+      Height = 40
+      TabOrder = 0
+      object lblLogo: TLabel
+        Left = 0
+        Top = 4
+        Width = 40
+        Height = 30
+        Alignment = taCenter
+        AutoSize = False
+        Caption = 'Z'
+        Font.Height = -23
+        Font.Style = [fsBold]
+        ParentFont = False
+        Tag = 7
+        Transparent = True
+      end
+    end
+    object lblBrand: TLabel
+      Left = 70
+      Top = 11
+      Width = 130
+      Height = 22
+      AutoSize = False
+      Caption = 'Z-FontStudio'
+      Font.Height = -15
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblBrandSub: TLabel
+      Left = 71
+      Top = 36
+      Width = 170
+      Height = 16
+      AutoSize = False
+      Caption = 'FONT STUDIO · 1.0.0'
+      Font.Height = -11
+      ParentFont = False
+      Tag = 2
+      Transparent = True
+    end
+    object sepTop: TFSCardPanel
+      Left = 230
+      Top = 16
+      Width = 1
+      Height = 32
+      TabOrder = 0
+    end
+    object lblPageTitle: TLabel
+      Left = 252
+      Top = 11
+      Width = 240
+      Height = 24
+      AutoSize = False
+      Caption = '工作台'
+      Font.Height = -18
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object lblPageSub: TLabel
+      Left = 253
+      Top = 37
+      Width = 560
+      Height = 18
+      AutoSize = False
+      Caption = '选择系统字体，生成 Z-Photonic 光栅引擎可直接读取的 .zFont'
+      Font.Height = -12
+      ParentFont = False
+      Tag = 1
+      Transparent = True
+    end
+    object badgeTopEngine: TFSBadge
+      Left = 1040
+      Top = 20
+      Width = 156
+      Height = 26
+      Anchors = [akTop, akRight]
+      Caption = 'FPC 3.2.2 · LCL'
+      Tone = tnAccent
+      TabOrder = 0
+    end
+    object btnTopRefresh: TFSFlatButton
+      Left = 1210
+      Top = 14
+      Width = 40
+      Height = 36
+      Anchors = [akTop, akRight]
+      IconKind = ikRefresh
+      Kind = bkGhost
+      TabStop = False
+      TabOrder = 0
+      OnClick = btnTopRefreshClick
+    end
+    object btnTopTheme: TFSFlatButton
+      Left = 1262
+      Top = 14
+      Width = 40
+      Height = 36
+      Anchors = [akTop, akRight]
+      IconKind = ikSun
+      Kind = bkGhost
+      TabStop = False
+      TabOrder = 0
+      OnClick = btnTopThemeClick
+    end
+    object pnlTopLine: TFSCardPanel
+      Left = 0
+      Top = 63
+      Width = 1320
+      Height = 1
+      Anchors = [akLeft, akTop, akRight]
+      TabOrder = 0
+    end
+  end
+  object pnlRail: TFSCardPanel
+    Left = 0
+    Top = 64
+    Width = 76
+    Height = 748
+    Anchors = [akLeft, akTop, akBottom]
+    TabOrder = 0
+    object navWorkbench: TFSNavItem
+      Left = 0
+      Top = 22
+      Width = 76
+      Height = 64
+      Caption = '工作台'
+      IconKind = ikWorkbench
+      Selected = True
+      TabOrder = 0
+      Tag = 0
+      OnClick = navItemClick
+    end
+    object navAssets: TFSNavItem
+      Left = 0
+      Top = 96
+      Width = 76
+      Height = 64
+      Caption = '资产库'
+      IconKind = ikAssets
+      TabOrder = 0
+      Tag = 1
+      OnClick = navItemClick
+    end
+    object navPresets: TFSNavItem
+      Left = 0
+      Top = 170
+      Width = 76
+      Height = 64
+      Caption = '预设'
+      IconKind = ikPresets
+      TabOrder = 0
+      Tag = 2
+      OnClick = navItemClick
+    end
+    object navSettings: TFSNavItem
+      Left = 0
+      Top = 244
+      Width = 76
+      Height = 64
+      Caption = '设置'
+      IconKind = ikSettings
+      TabOrder = 0
+      Tag = 3
+      OnClick = navItemClick
+    end
+    object pnlRailLine: TFSCardPanel
+      Left = 0
+      Top = 320
+      Width = 76
+      Height = 1
+      TabOrder = 0
+    end
+    object lblRailNote: TLabel
+      Left = 4
+      Top = 336
+      Width = 68
+      Height = 36
+      Alignment = taCenter
+      AutoSize = False
+      Caption = 'AI · CLI · MCP'
+      Font.Height = -11
+      ParentFont = False
+      Tag = 2
+      Transparent = True
+      WordWrap = True
+    end
+    object lblRailVer: TLabel
+      Left = 4
+      Top = 712
+      Width = 68
+      Height = 18
+      Alignment = taCenter
+      Anchors = [akLeft, akBottom]
+      AutoSize = False
+      Caption = 'v1.0.0'
+      Font.Height = -11
+      ParentFont = False
+      Tag = 2
+      Transparent = True
+    end
+    object pnlRailLineR: TFSCardPanel
+      Left = 75
+      Top = 0
+      Width = 1
+      Height = 748
+      Anchors = [akLeft, akTop, akBottom]
+      TabOrder = 0
+    end
+  end
+  object pnlStatus: TFSCardPanel
+    Left = 0
+    Top = 812
+    Width = 1320
+    Height = 28
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    TabOrder = 0
+    object lblStatusDot: TLabel
+      Left = 14
+      Top = 5
+      Width = 14
+      Height = 18
+      AutoSize = False
+      Caption = '●'
+      Font.Height = -12
+      ParentFont = False
+      Tag = 4
+      Transparent = True
+    end
+    object lblStatusLeft: TLabel
+      Left = 32
+      Top = 5
+      Width = 850
+      Height = 18
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '就绪 · 输出目录: fonts'
+      Font.Height = -12
+      ParentFont = False
+      Tag = 1
+      Transparent = True
+    end
+    object lblStatusRight: TLabel
+      Left = 958
+      Top = 5
+      Width = 346
+      Height = 18
+      Alignment = taRightJustify
+      Anchors = [akTop, akRight]
+      AutoSize = False
+      Caption = '纯 FPC + Windows GDI · 无需 Delphi'
+      Font.Height = -12
+      ParentFont = False
+      Tag = 2
+      Transparent = True
+    end
+  end
+  object tabWorkbench: TFSCardPanel
+    Left = 76
+    Top = 64
+    Width = 1244
+    Height = 748
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    TabOrder = 0
+    object cardFonts: TFSCardPanel
+      Left = 16
+      Top = 16
+      Width = 304
+      Height = 716
+      Anchors = [akLeft, akTop, akBottom]
+      Radius = 16
+      ShowBorder = True
+      TabOrder = 0
+      object lblFontsTitle: TLabel
+        Left = 20
+        Top = 18
+        Width = 90
+        Height = 22
+        AutoSize = False
+        Caption = '系统字体'
+        Font.Height = -16
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object badgeFontCount: TFSBadge
+        Left = 112
+        Top = 14
+        Width = 66
+        Height = 24
+        Caption = '204'
+        Tone = tnAccent
+        TabOrder = 0
+      end
+      object lblFontsHint: TLabel
+        Left = 20
+        Top = 46
+        Width = 264
+        Height = 18
+        AutoSize = False
+        Caption = '勾选多个字体可批量构建'
+        Font.Height = -12
+        ParentFont = False
+        Tag = 2
+        Transparent = True
+      end
+      object shellFontFilter: TFSCardPanel
+        Left = 16
+        Top = 72
+        Width = 272
+        Height = 34
+        Radius = 9
+        ShowBorder = True
+        TabOrder = 0
+        object edtFontFilter: TEdit
+          Left = 10
+          Top = 6
+          Width = 252
+          Height = 22
+          BorderStyle = bsNone
+          TabOrder = 0
+          TextHint = '搜索字体，例如 YaHei'
+          OnChange = edtFontFilterChange
+        end
+      end
+      object lbFonts: TCheckListBox
+        Left = 10
+        Top = 114
+        Width = 284
+        Height = 568
+        Anchors = [akLeft, akTop, akRight, akBottom]
+        BorderStyle = bsNone
+        ItemHeight = 32
+        Style = lbOwnerDrawFixed
+        TabOrder = 0
+        OnClick = lbFontsClick
+        OnClickCheck = lbFontsClickCheck
+        OnDrawItem = lbFontsDrawItem
+      end
+      object lblFontFooter: TLabel
+        Left = 20
+        Top = 688
+        Width = 264
+        Height = 18
+        Anchors = [akLeft, akBottom]
+        AutoSize = False
+        Caption = '共 0 个字体 · 已勾选 0'
+        Font.Height = -12
+        ParentFont = False
+        Tag = 2
+        Transparent = True
+      end
+    end
+    object cardBuilder: TFSCardPanel
+      Left = 336
+      Top = 16
+      Width = 392
+      Height = 716
+      Anchors = [akLeft, akTop, akBottom]
+      Radius = 16
+      ShowBorder = True
+      TabOrder = 0
+      object lblBuilderTitle: TLabel
+        Left = 22
+        Top = 18
+        Width = 100
+        Height = 22
+        AutoSize = False
+        Caption = '构建方案'
+        Font.Height = -16
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object badgeBuilderPreset: TFSBadge
+        Left = 282
+        Top = 14
+        Width = 88
+        Height = 24
+        Caption = 'CORE'
+        Tone = tnTeal
+        TabOrder = 0
+      end
+      object lblPresetLabel: TLabel
+        Left = 22
+        Top = 54
+        Width = 120
+        Height = 16
+        AutoSize = False
+        Caption = '预设'
+        Font.Height = -12
+        ParentFont = False
+        Tag = 1
+        Transparent = True
+      end
+      object cmbPreset: TComboBox
+        Left = 22
+        Top = 72
+        Width = 348
+        Height = 30
+        Style = csDropDownList
+        TabOrder = 0
+        OnChange = cmbPresetChange
+      end
+      object lblPresetDesc: TLabel
+        Left = 22
+        Top = 108
+        Width = 348
+        Height = 34
+        AutoSize = False
+        Caption = '—'
+        Font.Height = -12
+        ParentFont = False
+        Tag = 2
+        Transparent = True
+        WordWrap = True
+      end
+      object sepBuild1: TFSCardPanel
+        Left = 22
+        Top = 146
+        Width = 348
+        Height = 1
+        TabOrder = 0
+      end
+      object lblSizeLabel: TLabel
+        Left = 22
+        Top = 160
+        Width = 120
+        Height = 16
+        AutoSize = False
+        Caption = '字号'
+        Font.Height = -12
+        ParentFont = False
+        Tag = 1
+        Transparent = True
+      end
+      object shellSize: TFSCardPanel
+        Left = 22
+        Top = 178
+        Width = 88
+        Height = 32
+        Radius = 9
+        ShowBorder = True
+        TabOrder = 0
+        object edtSize: TEdit
+          Left = 10
+          Top = 5
+          Width = 68
+          Height = 22
+          BorderStyle = bsNone
+          TabOrder = 0
+          Text = '36'
+          OnChange = edtOptionChange
+        end
+      end
+      object lblSizeUnit: TLabel
+        Left = 120
+        Top = 185
+        Width = 240
+        Height = 18
+        AutoSize = False
+        Caption = 'pt（4–512，建议 24–48）'
+        Font.Height = -12
+        ParentFont = False
+        Tag = 2
+        Transparent = True
+      end
+      object lblCharsetLabel: TLabel
+        Left = 22
+        Top = 220
+        Width = 120
+        Height = 16
+        AutoSize = False
+        Caption = '字符集'
+        Font.Height = -12
+        ParentFont = False
+        Tag = 1
+        Transparent = True
+      end
+      object cmbCharset: TComboBox
+        Left = 22
+        Top = 238
+        Width = 348
+        Height = 30
+        Style = csDropDownList
+        TabOrder = 0
+        OnChange = cmbCharsetChange
+      end
+      object lblEffectsLabel: TLabel
+        Left = 22
+        Top = 282
+        Width = 120
+        Height = 16
+        AutoSize = False
+        Caption = '字形效果'
+        Font.Height = -12
+        ParentFont = False
+        Tag = 1
+        Transparent = True
+      end
+      object tgAA: TFSToggle
+        Left = 22
+        Top = 302
+        Width = 164
+        Height = 30
+        Caption = '抗锯齿 AA'
+        Checked = True
+        TabOrder = 0
+        OnChange = tgOptionChange
+      end
+      object tgBeautify: TFSToggle
+        Left = 206
+        Top = 302
+        Width = 170
+        Height = 30
+        Caption = '锐利美化'
+        Checked = True
+        TabOrder = 0
+        OnChange = tgOptionChange
+      end
+      object tgBold: TFSToggle
+        Left = 22
+        Top = 336
+        Width = 164
+        Height = 30
+        Caption = '粗体 Bold'
+        TabOrder = 0
+        OnChange = tgOptionChange
+      end
+      object tgItalic: TFSToggle
+        Left = 206
+        Top = 336
+        Width = 170
+        Height = 30
+        Caption = '斜体 Italic'
+        TabOrder = 0
+        OnChange = tgOptionChange
+      end
+      object lblSharpenHint: TLabel
+        Left = 22
+        Top = 372
+        Width = 348
+        Height = 34
+        AutoSize = False
+        Caption = '锐利美化：4×4 盒式降采样 + smoothstep 收紧边缘，生成后边缘清晰不朦胧。'
+        Font.Height = -12
+        ParentFont = False
+        Tag = 2
+        Transparent = True
+        WordWrap = True
+      end
+      object sepBuild2: TFSCardPanel
+        Left = 22
+        Top = 416
+        Width = 348
+        Height = 1
+        TabOrder = 0
+      end
+      object lblOutLabel: TLabel
+        Left = 22
+        Top = 430
+        Width = 120
+        Height = 16
+        AutoSize = False
+        Caption = '输出目录'
+        Font.Height = -12
+        ParentFont = False
+        Tag = 1
+        Transparent = True
+      end
+      object shellOut: TFSCardPanel
+        Left = 22
+        Top = 448
+        Width = 306
+        Height = 32
+        Radius = 9
+        ShowBorder = True
+        TabOrder = 0
+        object edtOut: TEdit
+          Left = 10
+          Top = 5
+          Width = 286
+          Height = 22
+          BorderStyle = bsNone
+          TabOrder = 0
+          Text = 'fonts'
+        end
+      end
+      object btnBrowseOutDir: TFSFlatButton
+        Left = 334
+        Top = 448
+        Width = 36
+        Height = 32
+        IconKind = ikFolder
+        Kind = bkSecondary
+        Radius = 9
+        TabOrder = 0
+        OnClick = btnBrowseOutDirClick
+      end
+      object lblOutHint: TLabel
+        Left = 22
+        Top = 484
+        Width = 348
+        Height = 18
+        AutoSize = False
+        Caption = '相对路径以程序目录为基准；默认 fonts'
+        Font.Height = -11
+        ParentFont = False
+        Tag = 2
+        Transparent = True
+      end
+      object btnBuild: TFSFlatButton
+        Left = 22
+        Top = 514
+        Width = 218
+        Height = 42
+        Caption = '构建 .zFont'
+        IconKind = ikPlay
+        Kind = bkPrimary
+        Radius = 10
+        TabOrder = 0
+        OnClick = btnBuildClick
+      end
+      object btnBatch: TFSFlatButton
+        Left = 248
+        Top = 514
+        Width = 122
+        Height = 42
+        Caption = '构建所选'
+        IconKind = ikBatch
+        Kind = bkSecondary
+        Radius = 10
+        TabOrder = 0
+        OnClick = btnBatchClick
+      end
+      object btnSelfCheck: TFSFlatButton
+        Left = 22
+        Top = 566
+        Width = 348
+        Height = 36
+        Caption = '运行端到端自检（构建 + 读回 + 渲染）'
+        IconKind = ikShield
+        Kind = bkGhost
+        Radius = 10
+        TabOrder = 0
+        OnClick = btnSelfCheckClick
+      end
+      object pbBuild: TProgressBar
+        Left = 22
+        Top = 614
+        Width = 348
+        Height = 6
+        Max = 100
+        Position = 0
+        Visible = False
+        TabOrder = 0
+      end
+      object lblBuildStatus: TLabel
+        Left = 22
+        Top = 628
+        Width = 348
+        Height = 34
+        AutoSize = False
+        Caption = '就绪：选择字体与预设，点击「构建 .zFont」开始。'
+        Font.Height = -12
+        ParentFont = False
+        Tag = 1
+        Transparent = True
+        WordWrap = True
+      end
+      object lblEngineNote: TLabel
+        Left = 22
+        Top = 680
+        Width = 348
+        Height = 18
+        AutoSize = False
+        Caption = '引擎 Z-FontBuilder 1.1.1 · 纯 FPC + Windows GDI'
+        Font.Height = -11
+        ParentFont = False
+        Tag = 2
+        Transparent = True
+      end
+    end
+    object cardPreview: TFSCardPanel
+      Left = 744
+      Top = 16
+      Width = 484
+      Height = 438
+      Anchors = [akLeft, akTop, akRight]
+      Radius = 16
+      ShowBorder = True
+      TabOrder = 0
+      object lblPreviewTitle: TLabel
+        Left = 22
+        Top = 18
+        Width = 100
+        Height = 22
+        AutoSize = False
+        Caption = '实时预览'
+        Font.Height = -16
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object badgePreviewStyle: TFSBadge
+        Left = 360
+        Top = 14
+        Width = 102
+        Height = 24
+        Caption = 'AA · 锐利'
+        Tone = tnTeal
+        TabOrder = 0
+      end
+      object lblPreviewFont: TLabel
+        Left = 22
+        Top = 44
+        Width = 440
+        Height = 18
+        AutoSize = False
+        Caption = 'Microsoft YaHei UI · 36 pt'
+        Font.Height = -12
+        ParentFont = False
+        Tag = 1
+        Transparent = True
+      end
+      object cardStage: TFSCardPanel
+        Left = 16
+        Top = 72
+        Width = 452
+        Height = 282
+        Anchors = [akLeft, akTop, akRight]
+        Radius = 12
+        ShowBorder = True
+        TabOrder = 0
+        object paintPreview: TPaintBox
+          Left = 12
+          Top = 10
+          Width = 428
+          Height = 262
+          Anchors = [akLeft, akTop, akRight, akBottom]
+          OnPaint = paintPreviewPaint
+        end
+      end
+      object lblPreviewSpec: TLabel
+        Left = 22
+        Top = 368
+        Width = 440
+        Height = 36
+        AutoSize = False
+        Caption = 'CORE · 36 pt · AA + 锐利美化'
+        Font.Height = -12
+        ParentFont = False
+        Tag = 2
+        Transparent = True
+        WordWrap = True
+      end
+      object badgePreviewHint: TFSBadge
+        Left = 22
+        Top = 404
+        Width = 170
+        Height = 22
+        Caption = 'LIVE · 系统字体预览'
+        Tone = tnNeutral
+        TabOrder = 0
+      end
+      object lblPreviewHint: TLabel
+        Left = 204
+        Top = 407
+        Width = 260
+        Height = 18
+        AutoSize = False
+        Caption = '实际输出由 TFontRaster 读回 .zFont'
+        Font.Height = -11
+        ParentFont = False
+        Tag = 2
+        Transparent = True
+      end
+    end
+    object cardLog: TFSCardPanel
+      Left = 744
+      Top = 466
+      Width = 484
+      Height = 266
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      Radius = 16
+      ShowBorder = True
+      TabOrder = 0
+      object lblLogTitle: TLabel
+        Left = 22
+        Top = 18
+        Width = 100
+        Height = 22
+        AutoSize = False
+        Caption = '活动日志'
+        Font.Height = -16
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object badgeLogStatus: TFSBadge
+        Left = 394
+        Top = 14
+        Width = 68
+        Height = 24
+        Caption = 'READY'
+        Tone = tnSuccess
+        TabOrder = 0
+      end
+      object memLog: TMemo
+        Left = 16
+        Top = 50
+        Width = 452
+        Height = 200
+        Anchors = [akLeft, akTop, akRight, akBottom]
+        BorderStyle = bsNone
+        ScrollBars = ssVertical
+        TabOrder = 0
+      end
+    end
+  end
+  object tabAssets: TFSCardPanel
+    Left = 76
+    Top = 64
+    Width = 1244
+    Height = 748
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    TabOrder = 0
+    Visible = False
+    object cardAssetsToolbar: TFSCardPanel
+      Left = 16
+      Top = 16
+      Width = 1212
+      Height = 84
+      Anchors = [akLeft, akTop, akRight]
+      Radius = 16
+      ShowBorder = True
+      TabOrder = 0
+      object lblAssetsTitle: TLabel
+        Left = 22
+        Top = 15
+        Width = 220
+        Height = 24
+        AutoSize = False
+        Caption = 'ZFont 资产库'
+        Font.Height = -17
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object lblAssetsSub: TLabel
+        Left = 22
+        Top = 44
+        Width = 560
+        Height = 18
+        AutoSize = False
+        Caption = '扫描输出目录中的 .zFont；读回元数据并用 TFontRaster 真实渲染预览'
+        Font.Height = -12
+        ParentFont = False
+        Tag = 1
+        Transparent = True
+      end
+      object shellAssetDir: TFSCardPanel
+        Left = 622
+        Top = 26
+        Width = 350
+        Height = 34
+        Anchors = [akTop, akRight]
+        Radius = 9
+        ShowBorder = True
+        TabOrder = 0
+        object edtAssetDir: TEdit
+          Left = 10
+          Top = 6
+          Width = 330
+          Height = 22
+          BorderStyle = bsNone
+          TabOrder = 0
+          Text = 'fonts'
+        end
+      end
+      object btnScanAssets: TFSFlatButton
+        Left = 984
+        Top = 25
+        Width = 100
+        Height = 34
+        Anchors = [akTop, akRight]
+        Caption = '扫描'
+        IconKind = ikRefresh
+        Kind = bkPrimary
+        Radius = 9
+        TabOrder = 0
+        OnClick = btnScanAssetsClick
+      end
+      object badgeAssetCount: TFSBadge
+        Left = 1096
+        Top = 26
+        Width = 96
+        Height = 32
+        Anchors = [akTop, akRight]
+        Caption = '0 个资产'
+        Tone = tnAccent
+        TabOrder = 0
+      end
+    end
+    object cardAssetList: TFSCardPanel
+      Left = 16
+      Top = 112
+      Width = 360
+      Height = 620
+      Anchors = [akLeft, akTop, akBottom]
+      Radius = 16
+      ShowBorder = True
+      TabOrder = 0
+      object lblAssetListTitle: TLabel
+        Left = 20
+        Top = 16
+        Width = 160
+        Height = 22
+        AutoSize = False
+        Caption = '字体文件'
+        Font.Height = -15
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object lblAssetListHint: TLabel
+        Left = 20
+        Top = 40
+        Width = 300
+        Height = 18
+        AutoSize = False
+        Caption = '点击文件查看元数据与渲染效果'
+        Font.Height = -12
+        ParentFont = False
+        Tag = 2
+        Transparent = True
+      end
+      object lbAssets: TListBox
+        Left = 10
+        Top = 68
+        Width = 340
+        Height = 536
+        Anchors = [akLeft, akTop, akRight, akBottom]
+        BorderStyle = bsNone
+        ItemHeight = 62
+        Style = lbOwnerDrawFixed
+        TabOrder = 0
+        OnClick = lbAssetsClick
+        OnDrawItem = lbAssetsDrawItem
+      end
+    end
+    object cardAssetDetail: TFSCardPanel
+      Left = 392
+      Top = 112
+      Width = 836
+      Height = 620
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      Radius = 16
+      ShowBorder = True
+      TabOrder = 0
+      object lblAssetTitle: TLabel
+        Left = 24
+        Top = 16
+        Width = 620
+        Height = 26
+        AutoSize = False
+        Caption = '选择一个 .zFont 资产'
+        Font.Height = -17
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object badgeAssetMode: TFSBadge
+        Left = 704
+        Top = 16
+        Width = 108
+        Height = 24
+        Anchors = [akTop, akRight]
+        Caption = 'REAL RENDER'
+        Tone = tnTeal
+        TabOrder = 0
+      end
+      object lblAssetFontInfo: TLabel
+        Left = 24
+        Top = 46
+        Width = 760
+        Height = 18
+        AutoSize = False
+        Caption = '—'
+        Font.Height = -13
+        ParentFont = False
+        Tag = 1
+        Transparent = True
+      end
+      object cardAssetStage: TFSCardPanel
+        Left = 20
+        Top = 78
+        Width = 796
+        Height = 338
+        Anchors = [akLeft, akTop, akRight]
+        Radius = 12
+        ShowBorder = True
+        TabOrder = 0
+        object imgAssetPreview: TImage
+          Left = 10
+          Top = 10
+          Width = 776
+          Height = 318
+          Anchors = [akLeft, akTop, akRight, akBottom]
+          Center = True
+          Proportional = True
+          Stretch = True
+        end
+      end
+      object lblAssetGlyphs: TLabel
+        Left = 24
+        Top = 430
+        Width = 180
+        Height = 20
+        AutoSize = False
+        Caption = '字形 —'
+        Font.Height = -13
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object lblAssetSize: TLabel
+        Left = 220
+        Top = 430
+        Width = 170
+        Height = 20
+        AutoSize = False
+        Caption = '字号 —'
+        Font.Height = -13
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object lblAssetAtlas: TLabel
+        Left = 410
+        Top = 430
+        Width = 180
+        Height = 20
+        AutoSize = False
+        Caption = '图集 —'
+        Font.Height = -13
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object lblAssetBytes: TLabel
+        Left = 610
+        Top = 430
+        Width = 190
+        Height = 20
+        AutoSize = False
+        Caption = '体积 —'
+        Font.Height = -13
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object lblAssetPath: TLabel
+        Left = 24
+        Top = 462
+        Width = 780
+        Height = 36
+        AutoSize = False
+        Caption = '输出目录：fonts'
+        Font.Height = -12
+        ParentFont = False
+        Tag = 2
+        Transparent = True
+        WordWrap = True
+      end
+      object btnRenderAsset: TFSFlatButton
+        Left = 24
+        Top = 512
+        Width = 150
+        Height = 36
+        Caption = '重新渲染预览'
+        IconKind = ikRefresh
+        Kind = bkSecondary
+        Radius = 9
+        TabOrder = 0
+        OnClick = btnRenderAssetClick
+      end
+      object btnCopyAssetPath: TFSFlatButton
+        Left = 186
+        Top = 512
+        Width = 128
+        Height = 36
+        Caption = '复制路径'
+        IconKind = ikCopy
+        Kind = bkGhost
+        Radius = 9
+        TabOrder = 0
+        OnClick = btnCopyAssetPathClick
+      end
+      object lblAssetPager: TLabel
+        Left = 340
+        Top = 521
+        Width = 460
+        Height = 18
+        AutoSize = False
+        Caption = '按文件名排序 · 支持任意大小的 .zFont'
+        Font.Height = -12
+        ParentFont = False
+        Tag = 2
+        Transparent = True
+      end
+      object lblAssetNote: TLabel
+        Left = 24
+        Top = 560
+        Width = 780
+        Height = 30
+        AutoSize = False
+        Caption = '预览由 TFontRaster.DrawText 从 .zFont 读回渲染，所见即光栅引擎实际字形。'
+        Font.Height = -12
+        ParentFont = False
+        Tag = 2
+        Transparent = True
+        WordWrap = True
+      end
+    end
+  end
+  object tabPresets: TFSCardPanel
+    Left = 76
+    Top = 64
+    Width = 1244
+    Height = 748
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    TabOrder = 0
+    Visible = False
+    object cardPresetList: TFSCardPanel
+      Left = 16
+      Top = 16
+      Width = 380
+      Height = 716
+      Anchors = [akLeft, akTop, akBottom]
+      Radius = 16
+      ShowBorder = True
+      TabOrder = 0
+      object lblPresetListTitle: TLabel
+        Left = 20
+        Top = 18
+        Width = 160
+        Height = 22
+        AutoSize = False
+        Caption = '构建预设'
+        Font.Height = -16
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object lblPresetListHint: TLabel
+        Left = 20
+        Top = 46
+        Width = 320
+        Height = 18
+        AutoSize = False
+        Caption = '内置 6 套 · 支持保存自定义预设'
+        Font.Height = -12
+        ParentFont = False
+        Tag = 2
+        Transparent = True
+      end
+      object lbPresets: TListBox
+        Left = 10
+        Top = 76
+        Width = 360
+        Height = 548
+        Anchors = [akLeft, akTop, akRight, akBottom]
+        BorderStyle = bsNone
+        ItemHeight = 66
+        Style = lbOwnerDrawFixed
+        TabOrder = 0
+        OnClick = lbPresetsClick
+        OnDrawItem = lbPresetsDrawItem
+      end
+      object shellPresetName: TFSCardPanel
+        Left = 18
+        Top = 642
+        Width = 196
+        Height = 34
+        Radius = 9
+        ShowBorder = True
+        TabOrder = 0
+        object edtPresetName: TEdit
+          Left = 10
+          Top = 6
+          Width = 176
+          Height = 22
+          BorderStyle = bsNone
+          TabOrder = 0
+          TextHint = '新预设名称'
+        end
+      end
+      object btnSavePreset: TFSFlatButton
+        Left = 224
+        Top = 642
+        Width = 142
+        Height = 36
+        Caption = '保存当前参数'
+        IconKind = ikCheck
+        Kind = bkPrimary
+        Radius = 9
+        TabOrder = 0
+        OnClick = btnSavePresetClick
+      end
+      object lblPresetSaveHint: TLabel
+        Left = 20
+        Top = 688
+        Width = 340
+        Height = 18
+        AutoSize = False
+        Caption = '保存工作台当前参数，写入用户预设目录'
+        Font.Height = -11
+        ParentFont = False
+        Tag = 2
+        Transparent = True
+      end
+    end
+    object cardPresetDetail: TFSCardPanel
+      Left = 412
+      Top = 16
+      Width = 816
+      Height = 716
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      Radius = 16
+      ShowBorder = True
+      TabOrder = 0
+      object lblPresetTitle: TLabel
+        Left = 26
+        Top = 18
+        Width = 620
+        Height = 28
+        AutoSize = False
+        Caption = 'CORE 锐利标准'
+        Font.Height = -18
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object badgePresetBuiltin: TFSBadge
+        Left = 690
+        Top = 18
+        Width = 100
+        Height = 26
+        Anchors = [akTop, akRight]
+        Caption = '内置预设'
+        Tone = tnAccent
+        TabOrder = 0
+      end
+      object lblPresetDetailDesc: TLabel
+        Left = 26
+        Top = 54
+        Width = 760
+        Height = 40
+        AutoSize = False
+        Caption = '—'
+        Font.Height = -13
+        ParentFont = False
+        Tag = 1
+        Transparent = True
+        WordWrap = True
+      end
+      object badgePresetSize: TFSBadge
+        Left = 26
+        Top = 104
+        Width = 92
+        Height = 26
+        Caption = '36 pt'
+        Tone = tnAccent
+        TabOrder = 0
+      end
+      object badgePresetAA: TFSBadge
+        Left = 128
+        Top = 104
+        Width = 130
+        Height = 26
+        Caption = 'AA · 锐利美化'
+        Tone = tnTeal
+        TabOrder = 0
+      end
+      object badgePresetCharset: TFSBadge
+        Left = 268
+        Top = 104
+        Width = 320
+        Height = 26
+        Caption = 'CORE · 中英文 + Emoji'
+        Tone = tnNeutral
+        TabOrder = 0
+      end
+      object cardPresetSpec: TFSCardPanel
+        Left = 24
+        Top = 148
+        Width = 768
+        Height = 190
+        Anchors = [akLeft, akTop, akRight]
+        Radius = 12
+        ShowBorder = True
+        TabOrder = 0
+        object lblPresetSpecTitle: TLabel
+          Left = 18
+          Top = 12
+          Width = 200
+          Height = 18
+          AutoSize = False
+          Caption = '参数详情（JSON）'
+          Font.Height = -13
+          Font.Style = [fsBold]
+          ParentFont = False
+          Transparent = True
+        end
+        object memPresetDetail: TMemo
+          Left = 14
+          Top = 42
+          Width = 740
+          Height = 134
+          Anchors = [akLeft, akTop, akRight, akBottom]
+          BorderStyle = bsNone
+          ReadOnly = True
+          ScrollBars = ssNone
+          TabOrder = 0
+        end
+      end
+      object btnApplyPreset: TFSFlatButton
+        Left = 24
+        Top = 362
+        Width = 180
+        Height = 42
+        Caption = '应用到工作台'
+        IconKind = ikCheck
+        Kind = bkPrimary
+        TabOrder = 0
+        OnClick = btnApplyPresetClick
+      end
+      object btnCopyPreset: TFSFlatButton
+        Left = 216
+        Top = 362
+        Width = 168
+        Height = 42
+        Caption = '复制预设 JSON'
+        IconKind = ikCopy
+        Kind = bkSecondary
+        TabOrder = 0
+        OnClick = btnCopyPresetClick
+      end
+      object lblPresetApplyHint: TLabel
+        Left = 400
+        Top = 374
+        Width = 340
+        Height = 18
+        AutoSize = False
+        Caption = '应用后回到工作台，可继续微调参数。'
+        Font.Height = -12
+        ParentFont = False
+        Tag = 2
+        Transparent = True
+      end
+      object cardPresetFlow: TFSCardPanel
+        Left = 24
+        Top = 426
+        Width = 768
+        Height = 264
+        Anchors = [akLeft, akTop, akRight, akBottom]
+        Radius = 12
+        ShowBorder = True
+        TabOrder = 0
+        object lblFlowTitle: TLabel
+          Left = 20
+          Top = 16
+          Width = 360
+          Height = 22
+          AutoSize = False
+          Caption = '一处定义，四种调用方式'
+          Font.Height = -15
+          Font.Style = [fsBold]
+          ParentFont = False
+          Transparent = True
+        end
+        object lblFlowSub: TLabel
+          Left = 20
+          Top = 44
+          Width = 700
+          Height = 18
+          AutoSize = False
+          Caption = 'UI、命令行、MCP 与自动化流程共享同一套预设与引擎参数。'
+          Font.Height = -12
+          ParentFont = False
+          Tag = 2
+          Transparent = True
+        end
+        object cardFlow1: TFSCardPanel
+          Left = 20
+          Top = 82
+          Width = 170
+          Height = 156
+          Radius = 12
+          ShowBorder = True
+          TabOrder = 0
+          object lblFlow1Title: TLabel
+            Left = 12
+            Top = 16
+            Width = 146
+            Height = 20
+            AutoSize = False
+            Caption = '人类 · UI'
+            Font.Height = -14
+            Font.Style = [fsBold]
+            ParentFont = False
+            Transparent = True
+          end
+          object lblFlow1Sub: TLabel
+            Left = 12
+            Top = 50
+            Width = 146
+            Height = 88
+            AutoSize = False
+            Caption = 'LCL 桌面工作台：选字体、调参数、实时预览与资产库。'
+            Font.Height = -12
+            ParentFont = False
+            Tag = 2
+            Transparent = True
+            WordWrap = True
+          end
+        end
+        object cardFlow2: TFSCardPanel
+          Left = 202
+          Top = 82
+          Width = 170
+          Height = 156
+          Radius = 12
+          ShowBorder = True
+          TabOrder = 0
+          object lblFlow2Title: TLabel
+            Left = 12
+            Top = 16
+            Width = 146
+            Height = 20
+            AutoSize = False
+            Caption = 'AI · MCP'
+            Font.Height = -14
+            Font.Style = [fsBold]
+            ParentFont = False
+            Transparent = True
+          end
+          object lblFlow2Sub: TLabel
+            Left = 12
+            Top = 50
+            Width = 146
+            Height = 88
+            AutoSize = False
+            Caption = '11 个标准 MCP 工具；stdio JSON-RPC，AI 可直接发现与调用。'
+            Font.Height = -12
+            ParentFont = False
+            Tag = 2
+            Transparent = True
+            WordWrap = True
+          end
+        end
+        object cardFlow3: TFSCardPanel
+          Left = 384
+          Top = 82
+          Width = 170
+          Height = 156
+          Radius = 12
+          ShowBorder = True
+          TabOrder = 0
+          object lblFlow3Title: TLabel
+            Left = 12
+            Top = 16
+            Width = 146
+            Height = 20
+            AutoSize = False
+            Caption = '命令行 · CLI'
+            Font.Height = -14
+            Font.Style = [fsBold]
+            ParentFont = False
+            Transparent = True
+          end
+          object lblFlow3Sub: TLabel
+            Left = 12
+            Top = 50
+            Width = 146
+            Height = 88
+            AutoSize = False
+            Caption = 'zfontstudio-cli 覆盖构建、检查、预览、批量与自检，全程 --json。'
+            Font.Height = -12
+            ParentFont = False
+            Tag = 2
+            Transparent = True
+            WordWrap = True
+          end
+        end
+        object cardFlow4: TFSCardPanel
+          Left = 566
+          Top = 82
+          Width = 170
+          Height = 156
+          Radius = 12
+          ShowBorder = True
+          TabOrder = 0
+          object lblFlow4Title: TLabel
+            Left = 12
+            Top = 16
+            Width = 146
+            Height = 20
+            AutoSize = False
+            Caption = '自动化 · 流水线'
+            Font.Height = -14
+            Font.Style = [fsBold]
+            ParentFont = False
+            Transparent = True
+          end
+          object lblFlow4Sub: TLabel
+            Left = 12
+            Top = 50
+            Width = 146
+            Height = 88
+            AutoSize = False
+            Caption = '预设与 JSON 结构化输出，便于脚本、CI 与批量字库构建。'
+            Font.Height = -12
+            ParentFont = False
+            Tag = 2
+            Transparent = True
+            WordWrap = True
+          end
+        end
+      end
+    end
+  end
+  object tabSettings: TFSCardPanel
+    Left = 76
+    Top = 64
+    Width = 1244
+    Height = 748
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    TabOrder = 0
+    Visible = False
+    object cardSettings: TFSCardPanel
+      Left = 16
+      Top = 16
+      Width = 1212
+      Height = 716
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      Radius = 16
+      ShowBorder = True
+      TabOrder = 0
+      object lblSettingsTitle: TLabel
+        Left = 26
+        Top = 20
+        Width = 260
+        Height = 28
+        AutoSize = False
+        Caption = '设置与集成'
+        Font.Height = -18
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object lblSettingsSub: TLabel
+        Left = 26
+        Top = 52
+        Width = 480
+        Height = 20
+        AutoSize = False
+        Caption = '外观、输出目录，以及 AI / CLI 接入方式'
+        Font.Height = -13
+        ParentFont = False
+        Tag = 1
+        Transparent = True
+      end
+      object lblAppearanceLabel: TLabel
+        Left = 26
+        Top = 94
+        Width = 80
+        Height = 18
+        AutoSize = False
+        Caption = '外观'
+        Font.Height = -12
+        Font.Style = [fsBold]
+        ParentFont = False
+        Tag = 1
+        Transparent = True
+      end
+      object tgDarkTheme: TFSToggle
+        Left = 26
+        Top = 116
+        Width = 286
+        Height = 32
+        Caption = '深色主题 · Midnight Indigo'
+        TabOrder = 0
+        OnChange = tgDarkThemeChange
+      end
+      object lblThemeHint: TLabel
+        Left = 322
+        Top = 124
+        Width = 460
+        Height = 18
+        AutoSize = False
+        Caption = '切换后即时更新全界面与 .zFont 预览渲染主题。'
+        Font.Height = -12
+        ParentFont = False
+        Tag = 2
+        Transparent = True
+      end
+      object lblSettingsOutLabel: TLabel
+        Left = 26
+        Top = 164
+        Width = 140
+        Height = 18
+        AutoSize = False
+        Caption = '默认输出目录'
+        Font.Height = -12
+        Font.Style = [fsBold]
+        ParentFont = False
+        Tag = 1
+        Transparent = True
+      end
+      object shellSettingsOut: TFSCardPanel
+        Left = 26
+        Top = 186
+        Width = 430
+        Height = 34
+        Radius = 9
+        ShowBorder = True
+        TabOrder = 0
+        object edtSettingsOut: TEdit
+          Left = 10
+          Top = 6
+          Width = 410
+          Height = 22
+          BorderStyle = bsNone
+          TabOrder = 0
+          Text = 'fonts'
+        end
+      end
+      object btnSettingsBrowse: TFSFlatButton
+        Left = 470
+        Top = 186
+        Width = 104
+        Height = 34
+        Caption = '浏览'
+        IconKind = ikFolder
+        Kind = bkSecondary
+        Radius = 9
+        TabOrder = 0
+        OnClick = btnSettingsBrowseClick
+      end
+      object btnSettingsSave: TFSFlatButton
+        Left = 586
+        Top = 186
+        Width = 128
+        Height = 36
+        Caption = '保存设置'
+        IconKind = ikCheck
+        Kind = bkPrimary
+        Radius = 9
+        TabOrder = 0
+        OnClick = btnSettingsSaveClick
+      end
+      object lblSettingsSaved: TLabel
+        Left = 730
+        Top = 194
+        Width = 360
+        Height = 18
+        AutoSize = False
+        Caption = '保存在用户配置目录 settings.json'
+        Font.Height = -12
+        ParentFont = False
+        Tag = 2
+        Transparent = True
+      end
+      object sepSettings1: TFSCardPanel
+        Left = 26
+        Top = 242
+        Width = 1160
+        Height = 1
+        TabOrder = 0
+      end
+      object lblMcpTitle: TLabel
+        Left = 26
+        Top = 258
+        Width = 500
+        Height = 22
+        AutoSize = False
+        Caption = 'AI · MCP 接入（stdio JSON-RPC 2.0）'
+        Font.Height = -15
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object lblMcpSub: TLabel
+        Left = 26
+        Top = 284
+        Width = 760
+        Height = 18
+        AutoSize = False
+        Caption = '把 zfontstudio-mcp.exe 配置到支持 MCP 的 AI 客户端即可调用 11 个工具。'
+        Font.Height = -12
+        ParentFont = False
+        Tag = 2
+        Transparent = True
+      end
+      object memMcp: TMemo
+        Left = 26
+        Top = 310
+        Width = 640
+        Height = 138
+        BorderStyle = bsNone
+        ReadOnly = True
+        ScrollBars = ssVertical
+        TabOrder = 0
+      end
+      object btnCopyMcp: TFSFlatButton
+        Left = 684
+        Top = 310
+        Width = 150
+        Height = 36
+        Caption = '复制 MCP 配置'
+        IconKind = ikCopy
+        Kind = bkSecondary
+        Radius = 9
+        TabOrder = 0
+        OnClick = btnCopyMcpClick
+      end
+      object btnCopyCli: TFSFlatButton
+        Left = 684
+        Top = 358
+        Width = 150
+        Height = 36
+        Caption = '复制 CLI 示例'
+        IconKind = ikCopy
+        Kind = bkSecondary
+        Radius = 9
+        TabOrder = 0
+        OnClick = btnCopyCliClick
+      end
+      object lblMcpTools: TLabel
+        Left = 684
+        Top = 410
+        Width = 480
+        Height = 40
+        AutoSize = False
+        Caption = '工具：capabilities · list_fonts · list_presets · save_preset · plan_build · build_font · build_batch · inspect_font · scan_library · render_preview · selfcheck'
+        Font.Height = -11
+        ParentFont = False
+        Tag = 2
+        Transparent = True
+        WordWrap = True
+      end
+      object sepSettings2: TFSCardPanel
+        Left = 26
+        Top = 470
+        Width = 1160
+        Height = 1
+        TabOrder = 0
+      end
+      object lblDoctorTitle: TLabel
+        Left = 26
+        Top = 486
+        Width = 220
+        Height = 22
+        AutoSize = False
+        Caption = '端到端自检'
+        Font.Height = -15
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object btnSettingsDoctor: TFSFlatButton
+        Left = 26
+        Top = 516
+        Width = 210
+        Height = 38
+        Caption = '运行端到端自检'
+        IconKind = ikShield
+        Kind = bkSecondary
+        Radius = 9
+        TabOrder = 0
+        OnClick = btnSettingsDoctorClick
+      end
+      object lblDoctorHint: TLabel
+        Left = 252
+        Top = 516
+        Width = 460
+        Height = 38
+        AutoSize = False
+        Caption = '构建示例 .zFont → 读回元数据 → 渲染预览 PNG → 输出 PASS / FAIL 报告。'
+        Font.Height = -12
+        ParentFont = False
+        Tag = 2
+        Transparent = True
+        WordWrap = True
+      end
+      object memSettingsDoctor: TMemo
+        Left = 26
+        Top = 566
+        Width = 1160
+        Height = 118
+        BorderStyle = bsNone
+        ReadOnly = True
+        ScrollBars = ssVertical
+        TabOrder = 0
+      end
+    end
+  end
+end
