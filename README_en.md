@@ -15,12 +15,13 @@
 - **Three entries, one service layer**: desktop LCL workbench, CLI for automation, and MCP for AI agents all share `Z.FontStudio.Service` and the `Z.FontBuilder.*` core.
 - **Self-contained**: `dep/` carries the full Z runtime closure needed to compile; no external packages or DLLs required.
 - **Pure FPC / Lazarus**: only `.lpr/.lpi/.pas/.lfm`; no Delphi/FMX project, UI or component.
+- **Non-blocking builds**: the desktop workbench runs builds in a background thread that launches one hidden `zfontstudio-cli.exe` child process per font (up to 3 in parallel), with a live progress bar, log pane, cancel button and draggable responsive window.
 
 ## Desktop workbench
 
 Run `zfontstudio.exe`; switch pages from the left sidebar:
 
-- **Workbench**: pick font, options and build. Click path: left "工作台" → search/select a font → set size/AA/sharp/BOLD/Italic/charset → click "构建 .zFont".
+- **Workbench**: pick font, options and build. Click path: left "工作台" → search/select a font → set size/AA/sharp/BOLD/Italic/charset → click "构建 .zFont" or "构建所选" (multi-select supported). Builds run asynchronously: a background thread dispatches one independent `zfontstudio-cli.exe` child process per font (up to 3 in parallel), so the UI stays responsive and draggable, with a live progress bar, `RUNNING` / `BUILT` / `CANCELLED` badge, scrolling log and a "取消构建" cancel button.
 - **Assets**: scan and truly render `.zFont` files. Click path: left "资产库" → confirm folder → click "扫描" → select a `.zFont` to see the `TFontRaster` preview.
 - **Presets**: built-in and user presets. Click path: left "预设" → select preset → "应用预设" or inspect parameters.
 - **Settings**: theme, output directory, AI integration, self-check. Click path: left "设置" → toggle theme → edit output dir and "保存设置" → copy MCP config or run self-check.
@@ -101,6 +102,10 @@ All screenshots capture only the client area of the single `zfontstudio.exe` win
 ![Workbench light](assets/screenshots/workbench-light.png)
 
 ![Workbench dark](assets/screenshots/workbench-dark.png)
+
+![Workbench async build running](assets/screenshots/workbench-build-running.png)
+
+![Workbench async build done](assets/screenshots/workbench-build-done.png)
 
 ![Assets light](assets/screenshots/assets-light.png)
 

@@ -1,5 +1,28 @@
 # 更新记录（CHANGELOG）
 
+## v1.1.0 — 2026-12-28
+
+工作台构建体验升级：后台线程调度 + 每字体独立子进程并行构建，主界面不再卡死。
+
+### 新增
+
+- `Z.FontStudio.AsyncBuild.pas`：新增 `TFSBuildWorker` 后台工作线程，内置线程安全事件队列，UI 通过 `TTimer` 定时 `DrainEvents` 消费进度事件。
+- Windows 下由后台线程用 `CreateProcessW` + `CREATE_NO_WINDOW` 为每个字体启动独立的 `zfontstudio-cli.exe build ... --json --overwrite` 子进程；每个子进程独占自己的 GDI DC，构建完成即退出，最多同时并行 3 个（`MaxParallel=3`）。
+- 子进程 stdout/stderr 重定向到临时 JSON 文件，退出后读回消息并 `InspectAsset` 校验目标 `.zFont`，汇总字形数、图集尺寸、体积与耗时。
+- 工作台新增「取消构建」按钮、进度条与轮询定时器（120 ms）；构建中禁用构建/批量/自检/扫描/设置/输出目录/字号/预设/字符集/效果开关，但窗口可自由拖动，日志实时滚动，状态徽标显示 `RUNNING` / `BUILT` / `CANCELLED`。
+- 取消构建会 `TerminateProcess` 终止活动子进程、清理临时文件并输出「构建已取消：完成 X / Y（成功 A，失败 B）」。
+
+### 变更
+
+- 版本号提升到 `1.1.0`；工作台「构建 .zFont」与「构建所选」改为异步任务，不再同步阻塞 UI 线程，也不再调用 `Application.ProcessMessages`。
+- `UiKit` 新增 `ikStop` 图标用于取消按钮；「运行端到端自检」按钮改窄为 218 px 并简写文案避免截断。
+- 新增 Windows 应用清单资源 `zfontstudio.manifest/.rc/.res`（PerMonitorV2 DPI 感知 + Common Controls v6 + `1.1.0.0` 程序集版本），由 `windres` 编译并由 `{$R *.res}` 链接。
+
+### 验证
+
+- `pmmake pmmake.pms --build` 三工程 Release 构建通过（`failed=0 warnings=0`）。
+- 真实 GUI 自动化测试：单字体异步构建（UI 响应、窗口可移动、进度/日志/RUNNING/BUILT 正常）；双字体批量构建（同时出现 2 个独立 `zfontstudio-cli.exe` 子进程，最终生成 2 个 `.zFont`）；取消构建（活动子进程被终止，状态 `CANCELLED`）。
+
 ## v1.0.0 — 2026-12-27
 
 首个独立开源版本。

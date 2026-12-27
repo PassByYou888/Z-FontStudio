@@ -5,7 +5,7 @@ It converts installed Windows system fonts into `.zFont` glyph atlases consumed 
 
 ## Core facts
 
-- Version: 1.0.0; engine version: 1.1.1; license: GPL-3.0-or-later.
+- Version: 1.1.0; engine version: 1.1.1; license: GPL-3.0-or-later.
 - Platform: Windows x64 (GDI + LCL). Linux/macOS are not supported in this release.
 - Three entries share one service layer (`Z.FontStudio.Service`):
   - `zfontstudio.exe` — LCL desktop workbench (workbench / assets / presets / settings, light/dark themes).
@@ -30,7 +30,8 @@ Smoke: `.\scripts\smoke_test.ps1`.
 ## Boundaries
 
 - `.zFont` uses a 16-bit UTF-16 character table; supplementary-plane emoji (U+1F000+) are not supported.
-- Batch build calls GDI sequentially; GDI DC is not used concurrently from multiple threads.
+- Desktop workbench builds asynchronously: a background thread dispatches one hidden `zfontstudio-cli.exe` child process per font (max 3 parallel), with progress bar, scrolling log, cancel button and `RUNNING` / `BUILT` / `CANCELLED` status badge; the UI thread never blocks.
+- Batch build in the CLI calls GDI sequentially; the desktop workbench isolates each font in its own child process because GDI DC is not used concurrently from multiple threads.
 - `dep/` is the vendored Z runtime closure; see THIRD_PARTY_NOTICES.md and LICENSES/ for third-party licenses.
 
 ## Links

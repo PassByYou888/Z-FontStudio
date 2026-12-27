@@ -52,7 +52,7 @@
 `selfcheck --json`：
 
 ```json
-{"ok":true,"name":"Z-FontStudio","version":"1.0.0","engine_version":"1.1.1","font":"Tahoma","fonts_count":204,"build_ok":true,"inspect_ok":true,"preview_ok":true,"glyphs":95,"build_glyphs":95,"file_bytes":10737,"preview_bytes":25073,"font_info":"Tahoma (AA) (Sharp)","selfcheck":"PASS"}
+{"ok":true,"name":"Z-FontStudio","version":"1.1.0","engine_version":"1.1.1","font":"Tahoma","fonts_count":204,"build_ok":true,"inspect_ok":true,"preview_ok":true,"glyphs":95,"build_glyphs":95,"file_bytes":10737,"preview_bytes":25073,"font_info":"Tahoma (AA) (Sharp)","selfcheck":"PASS"}
 ```
 
 错误返回：`{"ok":false,"error":"CODE","message":"..."}`，`CODE` 如 `MISSING_FONT`、`UNKNOWN_PRESET`、`SAVE_FAILED`、`MISSING_FONTS`、`TOO_MANY_FONTS`、`MISSING_PATH`。

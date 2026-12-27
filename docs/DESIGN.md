@@ -9,6 +9,7 @@ Z-FontStudio 把 Windows 已安装系统字体经 GDI 取字形位图，再由 Z
 - `src/Z.FontBuilder.Types.pas`、`Charset.pas`、`GDI.pas`、`Core.pas`、`JSON.pas`：从 Z-FontBuilder 迁入的字体构建引擎（平台相关，归口本仓库）。
 - `src/Z.FontStudio.Types.pas`：预设、配置、Doctor 结果、资产与预览记录类型。
 - `src/Z.FontStudio.Service.pas`：面向 UI/CLI/MCP 的统一服务层（字体枚举、构建、批量、扫描、检视、渲染预览、预设读写、自检、文件枚举）。
+- `src/Z.FontStudio.AsyncBuild.pas`：工作台后台构建调度器 `TFSBuildWorker`，在后台线程中为每个字体派发独立 CLI 子进程（Windows `CreateProcessW`）。
 - `src/Z.FontStudio.MCP.pas`：标准 MCP stdio JSON-RPC 2.0 服务与 11 个工具。
 - `src/Z.FontStudio.Theme.pas`、`UiKit.pas`、`Form.pas`、`Form.lfm`：LCL 桌面工作台，全部控件在 `.lfm` 设计文件中定义。
 - `cli/zfontstudio-cli.lpr`、`mcp/zfontstudio-mcp.lpr`、`demos/lazarus/_352_ZFontStudio/zfontstudio.lpr`：三个入口工程。
@@ -31,7 +32,8 @@ flowchart LR
 
 - UI 只做事件、状态绑定与展示，不重复实现字体逻辑。
 - CLI 与 MCP 接收文本/JSON 参数，调用同一 Service 并输出 JSON。
-- 核心构建仍是 Windows GDI 单进程同步路径；批量命令按字体逐个顺序调用 GDI 构建，不在多线程中并发使用 GDI DC。
+- CLI、MCP 与 `build`/`batch` 服务本身是同步路径，批量命令按字体逐个顺序调用 GDI 构建，不在单进程多线程中并发使用 GDI DC。
+- 桌面工作台的大批量构建走 `TFSBuildWorker` 后台线程：为每个字体启动一个独立的 `zfontstudio-cli.exe build ... --json --overwrite` 子进程（`CreateProcessW` + `CREATE_NO_WINDOW`），每个子进程独占自己的 GDI DC、构建一个字体后退出，最多并行 3 个。工作线程通过线程安全事件队列把 `bekItemStarted`/`bekItemDone`/`bekDone` 交给 UI 定时器消费；取消时 `TerminateProcess` 终止活动子进程并清理临时 JSON。
 
 ## 4. 构建流水线
 
