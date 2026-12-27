@@ -6,9 +6,11 @@ program zfontstudio;
 uses
   Interfaces, Forms,
   Z.FontStudio.Form;
+{$R *.res}
 
 begin
-  Application.Scaled := False;
+  Application.Scaled := True;
+  RequireDerivedFormResource := True;
   Application.Initialize;
   Application.Title := 'Z-FontStudio';
   Application.CreateForm(TZFontStudioForm, ZFontStudioForm);

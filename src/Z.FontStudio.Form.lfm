@@ -6,6 +6,7 @@ object ZFontStudioForm: TZFontStudioForm
   ClientWidth = 1320
   Color = clWhite
   Font.Height = -13
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Microsoft YaHei UI'
   OnCreate = FormCreate
   OnDestroy = FormDestroy
@@ -35,6 +36,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = 'Z'
         Font.Height = -23
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
         Tag = 7
@@ -49,6 +51,7 @@ object ZFontStudioForm: TZFontStudioForm
       AutoSize = False
       Caption = 'Z-FontStudio'
       Font.Height = -15
+      Font.Quality = fqCleartypeNatural
       Font.Style = [fsBold]
       ParentFont = False
       Transparent = True
@@ -61,6 +64,7 @@ object ZFontStudioForm: TZFontStudioForm
       AutoSize = False
       Caption = 'FONT STUDIO · 1.0.0'
       Font.Height = -11
+      Font.Quality = fqCleartypeNatural
       ParentFont = False
       Tag = 2
       Transparent = True
@@ -80,6 +84,7 @@ object ZFontStudioForm: TZFontStudioForm
       AutoSize = False
       Caption = '工作台'
       Font.Height = -18
+      Font.Quality = fqCleartypeNatural
       Font.Style = [fsBold]
       ParentFont = False
       Transparent = True
@@ -92,6 +97,7 @@ object ZFontStudioForm: TZFontStudioForm
       AutoSize = False
       Caption = '选择系统字体，生成 Z-Photonic 光栅引擎可直接读取的 .zFont'
       Font.Height = -12
+      Font.Quality = fqCleartypeNatural
       ParentFont = False
       Tag = 1
       Transparent = True
@@ -207,6 +213,7 @@ object ZFontStudioForm: TZFontStudioForm
       AutoSize = False
       Caption = 'AI · CLI · MCP'
       Font.Height = -11
+      Font.Quality = fqCleartypeNatural
       ParentFont = False
       Tag = 2
       Transparent = True
@@ -222,6 +229,7 @@ object ZFontStudioForm: TZFontStudioForm
       AutoSize = False
       Caption = 'v1.0.0'
       Font.Height = -11
+      Font.Quality = fqCleartypeNatural
       ParentFont = False
       Tag = 2
       Transparent = True
@@ -250,6 +258,7 @@ object ZFontStudioForm: TZFontStudioForm
       AutoSize = False
       Caption = '●'
       Font.Height = -12
+      Font.Quality = fqCleartypeNatural
       ParentFont = False
       Tag = 4
       Transparent = True
@@ -263,6 +272,7 @@ object ZFontStudioForm: TZFontStudioForm
       AutoSize = False
       Caption = '就绪 · 输出目录: fonts'
       Font.Height = -12
+      Font.Quality = fqCleartypeNatural
       ParentFont = False
       Tag = 1
       Transparent = True
@@ -277,6 +287,7 @@ object ZFontStudioForm: TZFontStudioForm
       AutoSize = False
       Caption = '纯 FPC + Windows GDI · 无需 Delphi'
       Font.Height = -12
+      Font.Quality = fqCleartypeNatural
       ParentFont = False
       Tag = 2
       Transparent = True
@@ -306,6 +317,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '系统字体'
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
         Transparent = True
@@ -327,6 +339,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '勾选多个字体可批量构建'
         Font.Height = -12
+        Font.Quality = fqCleartypeNatural
         ParentFont = False
         Tag = 2
         Transparent = True
@@ -373,6 +386,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '共 0 个字体 · 已勾选 0'
         Font.Height = -12
+        Font.Quality = fqCleartypeNatural
         ParentFont = False
         Tag = 2
         Transparent = True
@@ -395,6 +409,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '构建方案'
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
         Transparent = True
@@ -416,6 +431,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '预设'
         Font.Height = -12
+        Font.Quality = fqCleartypeNatural
         ParentFont = False
         Tag = 1
         Transparent = True
@@ -437,6 +453,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '—'
         Font.Height = -12
+        Font.Quality = fqCleartypeNatural
         ParentFont = False
         Tag = 2
         Transparent = True
@@ -457,6 +474,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '字号'
         Font.Height = -12
+        Font.Quality = fqCleartypeNatural
         ParentFont = False
         Tag = 1
         Transparent = True
@@ -488,6 +506,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = 'pt（4–512，建议 24–48）'
         Font.Height = -12
+        Font.Quality = fqCleartypeNatural
         ParentFont = False
         Tag = 2
         Transparent = True
@@ -500,6 +519,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '字符集'
         Font.Height = -12
+        Font.Quality = fqCleartypeNatural
         ParentFont = False
         Tag = 1
         Transparent = True
@@ -521,6 +541,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '字形效果'
         Font.Height = -12
+        Font.Quality = fqCleartypeNatural
         ParentFont = False
         Tag = 1
         Transparent = True
@@ -571,6 +592,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '锐利美化：4×4 盒式降采样 + smoothstep 收紧边缘，生成后边缘清晰不朦胧。'
         Font.Height = -12
+        Font.Quality = fqCleartypeNatural
         ParentFont = False
         Tag = 2
         Transparent = True
@@ -591,6 +613,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '输出目录'
         Font.Height = -12
+        Font.Quality = fqCleartypeNatural
         ParentFont = False
         Tag = 1
         Transparent = True
@@ -632,6 +655,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '相对路径以程序目录为基准；默认 fonts'
         Font.Height = -11
+        Font.Quality = fqCleartypeNatural
         ParentFont = False
         Tag = 2
         Transparent = True
@@ -690,6 +714,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '就绪：选择字体与预设，点击「构建 .zFont」开始。'
         Font.Height = -12
+        Font.Quality = fqCleartypeNatural
         ParentFont = False
         Tag = 1
         Transparent = True
@@ -703,6 +728,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '引擎 Z-FontBuilder 1.1.1 · 纯 FPC + Windows GDI'
         Font.Height = -11
+        Font.Quality = fqCleartypeNatural
         ParentFont = False
         Tag = 2
         Transparent = True
@@ -725,6 +751,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '实时预览'
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
         Transparent = True
@@ -746,6 +773,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = 'Microsoft YaHei UI · 36 pt'
         Font.Height = -12
+        Font.Quality = fqCleartypeNatural
         ParentFont = False
         Tag = 1
         Transparent = True
@@ -776,6 +804,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = 'CORE · 36 pt · AA + 锐利美化'
         Font.Height = -12
+        Font.Quality = fqCleartypeNatural
         ParentFont = False
         Tag = 2
         Transparent = True
@@ -798,6 +827,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '实际输出由 TFontRaster 读回 .zFont'
         Font.Height = -11
+        Font.Quality = fqCleartypeNatural
         ParentFont = False
         Tag = 2
         Transparent = True
@@ -820,6 +850,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '活动日志'
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
         Transparent = True
@@ -870,6 +901,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = 'ZFont 资产库'
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
         Transparent = True
@@ -882,6 +914,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '扫描输出目录中的 .zFont；读回元数据并用 TFontRaster 真实渲染预览'
         Font.Height = -12
+        Font.Quality = fqCleartypeNatural
         ParentFont = False
         Tag = 1
         Transparent = True
@@ -946,6 +979,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '字体文件'
         Font.Height = -15
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
         Transparent = True
@@ -958,6 +992,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '点击文件查看元数据与渲染效果'
         Font.Height = -12
+        Font.Quality = fqCleartypeNatural
         ParentFont = False
         Tag = 2
         Transparent = True
@@ -993,6 +1028,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '选择一个 .zFont 资产'
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
         Transparent = True
@@ -1015,6 +1051,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '—'
         Font.Height = -13
+        Font.Quality = fqCleartypeNatural
         ParentFont = False
         Tag = 1
         Transparent = True
@@ -1047,6 +1084,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '字形 —'
         Font.Height = -13
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
         Transparent = True
@@ -1059,6 +1097,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '字号 —'
         Font.Height = -13
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
         Transparent = True
@@ -1071,6 +1110,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '图集 —'
         Font.Height = -13
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
         Transparent = True
@@ -1083,6 +1123,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '体积 —'
         Font.Height = -13
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
         Transparent = True
@@ -1095,6 +1136,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '输出目录：fonts'
         Font.Height = -12
+        Font.Quality = fqCleartypeNatural
         ParentFont = False
         Tag = 2
         Transparent = True
@@ -1132,6 +1174,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '按文件名排序 · 支持任意大小的 .zFont'
         Font.Height = -12
+        Font.Quality = fqCleartypeNatural
         ParentFont = False
         Tag = 2
         Transparent = True
@@ -1144,6 +1187,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '预览由 TFontRaster.DrawText 从 .zFont 读回渲染，所见即光栅引擎实际字形。'
         Font.Height = -12
+        Font.Quality = fqCleartypeNatural
         ParentFont = False
         Tag = 2
         Transparent = True
@@ -1176,6 +1220,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '构建预设'
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
         Transparent = True
@@ -1188,6 +1233,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '内置 6 套 · 支持保存自定义预设'
         Font.Height = -12
+        Font.Quality = fqCleartypeNatural
         ParentFont = False
         Tag = 2
         Transparent = True
@@ -1243,6 +1289,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '保存工作台当前参数，写入用户预设目录'
         Font.Height = -11
+        Font.Quality = fqCleartypeNatural
         ParentFont = False
         Tag = 2
         Transparent = True
@@ -1265,6 +1312,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = 'CORE 锐利标准'
         Font.Height = -18
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
         Transparent = True
@@ -1287,6 +1335,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '—'
         Font.Height = -13
+        Font.Quality = fqCleartypeNatural
         ParentFont = False
         Tag = 1
         Transparent = True
@@ -1336,6 +1385,7 @@ object ZFontStudioForm: TZFontStudioForm
           AutoSize = False
           Caption = '参数详情（JSON）'
           Font.Height = -13
+          Font.Quality = fqCleartypeNatural
           Font.Style = [fsBold]
           ParentFont = False
           Transparent = True
@@ -1382,6 +1432,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '应用后回到工作台，可继续微调参数。'
         Font.Height = -12
+        Font.Quality = fqCleartypeNatural
         ParentFont = False
         Tag = 2
         Transparent = True
@@ -1403,6 +1454,7 @@ object ZFontStudioForm: TZFontStudioForm
           AutoSize = False
           Caption = '一处定义，四种调用方式'
           Font.Height = -15
+          Font.Quality = fqCleartypeNatural
           Font.Style = [fsBold]
           ParentFont = False
           Transparent = True
@@ -1415,6 +1467,7 @@ object ZFontStudioForm: TZFontStudioForm
           AutoSize = False
           Caption = 'UI、命令行、MCP 与自动化流程共享同一套预设与引擎参数。'
           Font.Height = -12
+          Font.Quality = fqCleartypeNatural
           ParentFont = False
           Tag = 2
           Transparent = True
@@ -1435,6 +1488,7 @@ object ZFontStudioForm: TZFontStudioForm
             AutoSize = False
             Caption = '人类 · UI'
             Font.Height = -14
+            Font.Quality = fqCleartypeNatural
             Font.Style = [fsBold]
             ParentFont = False
             Transparent = True
@@ -1447,6 +1501,7 @@ object ZFontStudioForm: TZFontStudioForm
             AutoSize = False
             Caption = 'LCL 桌面工作台：选字体、调参数、实时预览与资产库。'
             Font.Height = -12
+            Font.Quality = fqCleartypeNatural
             ParentFont = False
             Tag = 2
             Transparent = True
@@ -1469,6 +1524,7 @@ object ZFontStudioForm: TZFontStudioForm
             AutoSize = False
             Caption = 'AI · MCP'
             Font.Height = -14
+            Font.Quality = fqCleartypeNatural
             Font.Style = [fsBold]
             ParentFont = False
             Transparent = True
@@ -1481,6 +1537,7 @@ object ZFontStudioForm: TZFontStudioForm
             AutoSize = False
             Caption = '11 个标准 MCP 工具；stdio JSON-RPC，AI 可直接发现与调用。'
             Font.Height = -12
+            Font.Quality = fqCleartypeNatural
             ParentFont = False
             Tag = 2
             Transparent = True
@@ -1503,6 +1560,7 @@ object ZFontStudioForm: TZFontStudioForm
             AutoSize = False
             Caption = '命令行 · CLI'
             Font.Height = -14
+            Font.Quality = fqCleartypeNatural
             Font.Style = [fsBold]
             ParentFont = False
             Transparent = True
@@ -1515,6 +1573,7 @@ object ZFontStudioForm: TZFontStudioForm
             AutoSize = False
             Caption = 'zfontstudio-cli 覆盖构建、检查、预览、批量与自检，全程 --json。'
             Font.Height = -12
+            Font.Quality = fqCleartypeNatural
             ParentFont = False
             Tag = 2
             Transparent = True
@@ -1537,6 +1596,7 @@ object ZFontStudioForm: TZFontStudioForm
             AutoSize = False
             Caption = '自动化 · 流水线'
             Font.Height = -14
+            Font.Quality = fqCleartypeNatural
             Font.Style = [fsBold]
             ParentFont = False
             Transparent = True
@@ -1549,6 +1609,7 @@ object ZFontStudioForm: TZFontStudioForm
             AutoSize = False
             Caption = '预设与 JSON 结构化输出，便于脚本、CI 与批量字库构建。'
             Font.Height = -12
+            Font.Quality = fqCleartypeNatural
             ParentFont = False
             Tag = 2
             Transparent = True
@@ -1583,6 +1644,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '设置与集成'
         Font.Height = -18
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
         Transparent = True
@@ -1595,6 +1657,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '外观、输出目录，以及 AI / CLI 接入方式'
         Font.Height = -13
+        Font.Quality = fqCleartypeNatural
         ParentFont = False
         Tag = 1
         Transparent = True
@@ -1607,6 +1670,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '外观'
         Font.Height = -12
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
         Tag = 1
@@ -1629,6 +1693,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '切换后即时更新全界面与 .zFont 预览渲染主题。'
         Font.Height = -12
+        Font.Quality = fqCleartypeNatural
         ParentFont = False
         Tag = 2
         Transparent = True
@@ -1641,6 +1706,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '默认输出目录'
         Font.Height = -12
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
         Tag = 1
@@ -1696,6 +1762,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '保存在用户配置目录 settings.json'
         Font.Height = -12
+        Font.Quality = fqCleartypeNatural
         ParentFont = False
         Tag = 2
         Transparent = True
@@ -1715,6 +1782,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = 'AI · MCP 接入（stdio JSON-RPC 2.0）'
         Font.Height = -15
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
         Transparent = True
@@ -1727,6 +1795,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '把 zfontstudio-mcp.exe 配置到支持 MCP 的 AI 客户端即可调用 11 个工具。'
         Font.Height = -12
+        Font.Quality = fqCleartypeNatural
         ParentFont = False
         Tag = 2
         Transparent = True
@@ -1773,6 +1842,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '工具：capabilities · list_fonts · list_presets · save_preset · plan_build · build_font · build_batch · inspect_font · scan_library · render_preview · selfcheck'
         Font.Height = -11
+        Font.Quality = fqCleartypeNatural
         ParentFont = False
         Tag = 2
         Transparent = True
@@ -1793,6 +1863,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '端到端自检'
         Font.Height = -15
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
         Transparent = True
@@ -1817,6 +1888,7 @@ object ZFontStudioForm: TZFontStudioForm
         AutoSize = False
         Caption = '构建示例 .zFont → 读回元数据 → 渲染预览 PNG → 输出 PASS / FAIL 报告。'
         Font.Height = -12
+        Font.Quality = fqCleartypeNatural
         ParentFont = False
         Tag = 2
         Transparent = True
