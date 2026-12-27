@@ -1,0 +1,33 @@
+# Build outputs
+demos/lazarus/Binary/
+demos/lazarus/Temp/
+Temp/
+**/Temp/
+**/Binary/
+*.exe
+*.ppu
+*.o
+*.or
+*.rst
+*.compiled
+*.dcu
+*.dcp
+*.dsk
+*.identcache
+*.local
+*.stat
+*.map
+*.log
+__history/
+__recovery/
+
+# Release staging (published as Release assets, not committed)
+release/
+
+# Local test build outputs
+tests/bin/
+
+# Local font outputs
+Fonts/
+mcpout/
+*.zFont
