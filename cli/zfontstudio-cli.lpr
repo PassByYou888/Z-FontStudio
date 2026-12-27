@@ -99,7 +99,7 @@ end;
 
 procedure PrintUsage;
 begin
-  Writeln('Z-FontStudio 1.0.0 - 字库构建与预览工作台 CLI');
+  Writeln('Z-FontStudio 1.1.0 - 字库构建与预览工作台 CLI');
   Writeln('用法: zfontstudio-cli <命令> [选项] [--json]');
   Writeln('');
   Writeln('命令:');

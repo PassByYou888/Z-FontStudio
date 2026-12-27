@@ -13,7 +13,7 @@ uses
 
 const
   FSAppName = 'Z-FontStudio';
-  FSAppVersion = '1.0.0';
+  FSAppVersion = '1.1.0';
   FSDefaultOutputDir = 'fonts';
   FSDefaultSampleText = '字由心生 · 清晰如刻';
 

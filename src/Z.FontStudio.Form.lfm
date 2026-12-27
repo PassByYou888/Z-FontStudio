@@ -14,6 +14,11 @@ object ZFontStudioForm: TZFontStudioForm
   Position = poScreenCenter
   object dlgSelectDir: TSelectDirectoryDialog
   end
+  object tmrBuildPoll: TTimer
+    Enabled = False
+    Interval = 120
+    OnTimer = tmrBuildPollTimer
+  end
   object pnlTop: TFSCardPanel
     Left = 0
     Top = 0
@@ -62,7 +67,7 @@ object ZFontStudioForm: TZFontStudioForm
       Width = 170
       Height = 16
       AutoSize = False
-      Caption = 'FONT STUDIO · 1.0.0'
+      Caption = 'FONT STUDIO · 1.1.0'
       Font.Height = -11
       Font.Quality = fqCleartypeNatural
       ParentFont = False
@@ -227,7 +232,7 @@ object ZFontStudioForm: TZFontStudioForm
       Alignment = taCenter
       Anchors = [akLeft, akBottom]
       AutoSize = False
-      Caption = 'v1.0.0'
+      Caption = 'v1.1.0'
       Font.Height = -11
       Font.Quality = fqCleartypeNatural
       ParentFont = False
@@ -687,14 +692,27 @@ object ZFontStudioForm: TZFontStudioForm
       object btnSelfCheck: TFSFlatBtn
         Left = 22
         Top = 566
-        Width = 348
+        Width = 218
         Height = 36
-        Caption = '运行端到端自检（构建 + 读回 + 渲染）'
+        Caption = '运行端到端自检'
         IconKind = ikShield
         Kind = bkGhost
         Radius = 10
         TabOrder = 0
         OnClick = btnSelfCheckClick
+      end
+      object btnCancelBuild: TFSFlatBtn
+        Left = 248
+        Top = 566
+        Width = 122
+        Height = 36
+        Caption = '取消构建'
+        IconKind = ikStop
+        Kind = bkGhost
+        Radius = 10
+        TabOrder = 0
+        Visible = False
+        OnClick = btnCancelBuildClick
       end
       object pbBuild: TProgressBar
         Left = 22

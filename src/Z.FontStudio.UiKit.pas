@@ -16,7 +16,7 @@ type
   TFSIconKind = (
     ikNone, ikWorkbench, ikAssets, ikPresets, ikSettings, ikTheme, ikRefresh,
     ikFolder, ikPlay, ikInspect, ikCopy, ikCheck, ikSpark, ikSearch, ikBatch,
-    ikShield, ikClose, ikSun
+    ikShield, ikClose, ikSun, ikStop
   );
 
   TFSButtonKind = (bkPrimary, bkTeal, bkSecondary, bkGhost, bkDanger, bkSubtle);
@@ -378,6 +378,15 @@ begin
       begin
         Line(0.18, 0.18, 0.82, 0.82);
         Line(0.82, 0.18, 0.18, 0.82);
+      end;
+
+    ikStop:
+      begin
+        Canvas.Brush.Style := bsSolid;
+        Canvas.Brush.Color := Color;
+        Canvas.Pen.Color := Color;
+        Canvas.RoundRect(PX(0.2), PY(0.2), PX(0.8), PY(0.8), Round(0.08 * s), Round(0.08 * s));
+        Canvas.Brush.Style := bsClear;
       end;
   end;
 end;

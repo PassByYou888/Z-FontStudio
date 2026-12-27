@@ -12,7 +12,7 @@ uses
   Classes, SysUtils, StrUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, CheckLst,
   ExtCtrls, ComCtrls, Clipbrd, LCLType, Math,
   Z.FontStudio.Theme, Z.FontStudio.UiKit, Z.FontStudio.Types, Z.FontStudio.Service,
-  Z.FontBuilder.Types, Z.FontBuilder.Core, Z.FontBuilder.JSON;
+  Z.FontStudio.AsyncBuild, Z.FontBuilder.Types, Z.FontBuilder.Core, Z.FontBuilder.JSON;
 
 type
   TZFontStudioForm = class(TForm)
@@ -80,6 +80,7 @@ type
     btnBuild: TFSFlatBtn;
     btnBatch: TFSFlatBtn;
     btnSelfCheck: TFSFlatBtn;
+    btnCancelBuild: TFSFlatBtn;
     pbBuild: TProgressBar;
     lblBuildStatus: TLabel;
     lblEngineNote: TLabel;
@@ -183,6 +184,7 @@ type
     btnCopyMcp: TFSFlatBtn;
     btnCopyCli: TFSFlatBtn;
     lblMcpTools: TLabel;
+    tmrBuildPoll: TTimer;
     sepSettings2: TFSCardPanel;
     lblDoctorTitle: TLabel;
     btnSettingsDoctor: TFSFlatBtn;
@@ -209,6 +211,8 @@ type
     procedure btnBuildClick(Sender: TObject);
     procedure btnBatchClick(Sender: TObject);
     procedure btnSelfCheckClick(Sender: TObject);
+    procedure btnCancelBuildClick(Sender: TObject);
+    procedure tmrBuildPollTimer(Sender: TObject);
     procedure btnScanAssetsClick(Sender: TObject);
     procedure lbAssetsDrawItem(Control: TWinControl; Index: Integer; ARect: TRect; State: TOwnerDrawState);
     procedure lbAssetsClick(Sender: TObject);
@@ -238,6 +242,21 @@ type
     FLaunchPage: Integer;
     FPreviewPng: string;
     FFontsLoaded: Boolean;
+    FBuildWorker: TFSBuildWorker;
+    FBuildTotal: Integer;
+    FBuildDone: Integer;
+    FBuildSucceeded: Integer;
+    FBuildFailed: Integer;
+    FBuildSingleMode: Boolean;
+    FBuildFailText: string;
+    FBuildLastFile: string;
+    FBuildLastMessage: string;
+    FBuildLastGlyphs: Integer;
+    FBuildLastBytes: Int64;
+    FBuildLastElapsedMs: Int64;
+    procedure StartBuildJob(names: TStringList; const p: TFontPreset; const outDir: string; singleMode: Boolean);
+    procedure HandleBuildEvent(ev: TFSBuildEvent);
+    procedure FinishBuild(const ev: TFSBuildEvent);
     procedure ApplyFonts;
     procedure ApplyTheme;
     procedure StyleCard(ACard: TFSCardPanel; Fill, Border: TColor; ShowB: Boolean);
@@ -511,18 +530,21 @@ begin
   btnSelfCheck.Enabled := not Busy;
   btnScanAssets.Enabled := not Busy;
   btnSettingsDoctor.Enabled := not Busy;
+  btnBrowseOutDir.Enabled := not Busy;
+  edtOut.Enabled := not Busy;
+  edtSize.Enabled := not Busy;
+  cmbPreset.Enabled := not Busy;
+  cmbCharset.Enabled := not Busy;
+  tgAA.Enabled := not Busy;
+  tgBeautify.Enabled := not Busy;
+  tgBold.Enabled := not Busy;
+  tgItalic.Enabled := not Busy;
+  btnCancelBuild.Visible := Busy;
+  btnCancelBuild.Enabled := Busy;
   pbBuild.Visible := Busy;
   if Busy then
-    pbBuild.Position := 45
-  else
-    pbBuild.Position := 100;
-  if Busy then
-  begin
-    Screen.Cursor := crHourGlass;
-  end
-  else
-    Screen.Cursor := crDefault;
-  Application.ProcessMessages;
+    pbBuild.Position := 0;
+  Screen.Cursor := crDefault; { never freeze the UI thread; window stays draggable }
 end;
 
 procedure TZFontStudioForm.LoadSystemFonts;
@@ -1084,10 +1106,8 @@ end;
 procedure TZFontStudioForm.btnBuildClick(Sender: TObject);
 var
   p: TFontPreset;
-  outDir, msg: string;
-  asset: TFSAssetInfo;
-  elapsed: Int64;
-  ok: Boolean;
+  outDir: string;
+  names: TStringList;
 begin
   if Trim(FSelectedFont) = '' then
   begin
@@ -1095,55 +1115,35 @@ begin
     SetStatus('未选择字体');
     Exit;
   end;
+  if FBuildWorker <> nil then
+  begin
+    LogLine('已有后台构建任务在运行，请等待完成或点击「取消构建」。');
+    Exit;
+  end;
   p := GetUiPreset;
   outDir := CurrentOutDirAbsolute;
-  lblBuildStatus.Caption := Format('正在构建 %s · %d pt %s …', [FSelectedFont, p.FontSize, UpperCase(PresetCharsetMode(p))]);
-  SetStatus('正在构建：' + FSelectedFont);
-  LogLine(Format('开始构建：%s · %d pt · %s · AA=%s · 美化=%s', [FSelectedFont, p.FontSize, UpperCase(PresetCharsetMode(p)), BoolToStr(p.Antialias, True), BoolToStr(p.Beautify, True)]));
-  SetBuildBusy(True);
+  LogLine(Format('开始后台构建：%s · %d pt · %s · AA=%s · 美化=%s', [FSelectedFont, p.FontSize, UpperCase(PresetCharsetMode(p)), BoolToStr(p.Antialias, True), BoolToStr(p.Beautify, True)]));
+  names := TStringList.Create;
   try
-    ok := BuildWithPreset(FSelectedFont, p, outDir, True, asset, elapsed);
-  except
-    on E: Exception do
-    begin
-      ok := False;
-      asset.Message := E.Message;
-    end;
-  end;
-  SetBuildBusy(False);
-  if ok then
-  begin
-    msg := Format('构建成功：%s · %d 字形 · %d×%d 图集 · %.1f KB · %d ms', [asset.FileName, asset.GlyphCount, asset.AtlasW, asset.AtlasH, asset.ByteSize / 1024, elapsed]);
-    lblBuildStatus.Caption := msg;
-    LogLine(msg);
-    badgeLogStatus.Caption := 'BUILT';
-    badgeLogStatus.Tone := tnSuccess;
-    SetStatus('构建成功：' + asset.FileName);
-    SaveQuiet;
-    edtAssetDir.Text := Trim(edtOut.Text);
-  end
-  else
-  begin
-    msg := '构建失败：' + asset.Message;
-    lblBuildStatus.Caption := msg;
-    LogLine(msg);
-    badgeLogStatus.Caption := 'ERROR';
-    badgeLogStatus.Tone := tnDanger;
-    SetStatus('构建失败');
+    names.Add(FSelectedFont);
+    StartBuildJob(names, p, outDir, True);
+  finally
+    names.Free;
   end;
 end;
 
 procedure TZFontStudioForm.btnBatchClick(Sender: TObject);
 var
-  i, done, total, succeeded, failed: Integer;
+  i: Integer;
   names: TStringList;
   p: TFontPreset;
   outDir: string;
-  asset: TFSAssetInfo;
-  elapsed: Int64;
-  ok: Boolean;
-  failText: string;
 begin
+  if FBuildWorker <> nil then
+  begin
+    LogLine('已有后台构建任务在运行，请等待完成或点击「取消构建」。');
+    Exit;
+  end;
   names := TStringList.Create;
   try
     for i := 0 to lbFonts.Items.Count - 1 do
@@ -1157,49 +1157,184 @@ begin
     end;
     p := GetUiPreset;
     outDir := CurrentOutDirAbsolute;
-    total := names.Count;
-    done := 0;
-    succeeded := 0;
-    failed := 0;
-    failText := '';
-    LogLine(Format('开始批量构建：%d 个字体 · %d pt · %s', [total, p.FontSize, UpperCase(PresetCharsetMode(p))]));
-    SetBuildBusy(True);
-    for i := 0 to names.Count - 1 do
-    begin
-      lblBuildStatus.Caption := Format('批量构建 (%d/%d)：%s', [done + 1, total, names[i]]);
-      Application.ProcessMessages;
-      ok := BuildWithPreset(names[i], p, outDir, True, asset, elapsed);
-      Inc(done);
-      if ok then
+    LogLine(Format('开始后台批量构建：%d 个字体 · %d pt · %s · 并行子进程最多 3 个', [names.Count, p.FontSize, UpperCase(PresetCharsetMode(p))]));
+    StartBuildJob(names, p, outDir, False);
+  finally
+    names.Free;
+  end;
+end;
+
+procedure TZFontStudioForm.StartBuildJob(names: TStringList; const p: TFontPreset; const outDir: string; singleMode: Boolean);
+var
+  cliPath: string;
+begin
+  if names.Count = 0 then Exit;
+  cliPath := IncludeTrailingPathDelimiter(OutBaseDir) + 'zfontstudio-cli.exe';
+  if not FileExists(cliPath) then
+  begin
+    LogLine('无法启动后台构建：找不到子进程 CLI ' + cliPath);
+    SetStatus('后台构建失败：缺少 zfontstudio-cli.exe');
+    Exit;
+  end;
+  FBuildTotal := names.Count;
+  FBuildDone := 0;
+  FBuildSucceeded := 0;
+  FBuildFailed := 0;
+  FBuildSingleMode := singleMode;
+  FBuildFailText := '';
+  FBuildLastFile := '';
+  FBuildLastMessage := '';
+  FBuildLastGlyphs := 0;
+  FBuildLastBytes := 0;
+  FBuildLastElapsedMs := 0;
+  SetBuildBusy(True);
+  lblBuildStatus.Caption := Format('后台构建已启动（%d 个字体，独立子进程并行）…', [names.Count]);
+  badgeLogStatus.Caption := 'RUNNING';
+  badgeLogStatus.Tone := tnAccent;
+  SetStatus(lblBuildStatus.Caption);
+  FBuildWorker := TFSBuildWorker.Create(cliPath, outDir, names, p, 3);
+  tmrBuildPoll.Enabled := True;
+end;
+
+procedure TZFontStudioForm.tmrBuildPollTimer(Sender: TObject);
+var
+  evList: TList;
+  i: Integer;
+begin
+  if FBuildWorker = nil then
+  begin
+    tmrBuildPoll.Enabled := False;
+    Exit;
+  end;
+  evList := TList.Create;
+  try
+    FBuildWorker.DrainEvents(evList);
+    for i := 0 to evList.Count - 1 do
+      HandleBuildEvent(TFSBuildEvent(evList[i]));
+  finally
+    for i := 0 to evList.Count - 1 do
+      TObject(evList[i]).Free;
+    evList.Free;
+  end;
+end;
+
+procedure TZFontStudioForm.HandleBuildEvent(ev: TFSBuildEvent);
+begin
+  case ev.Kind of
+    bekItemStarted:
       begin
-        Inc(succeeded);
-        LogLine(Format('  [%d/%d] %s → %s · %d 字形 · %.1f KB', [done, total, names[i], asset.FileName, asset.GlyphCount, asset.ByteSize / 1024]));
-      end
-      else
-      begin
-        Inc(failed);
-        failText := failText + IfThen(failText = '', '', '、') + names[i];
-        LogLine(Format('  [%d/%d] %s 失败：%s', [done, total, names[i], asset.Message]));
+        lblBuildStatus.Caption := Format('后台构建 (%d/%d)：%s', [ev.Index, ev.Total, ev.FontName]);
+        SetStatus(lblBuildStatus.Caption);
+        if not FBuildSingleMode then
+          LogLine(Format('  [%d/%d] 子进程启动：%s', [ev.Index, ev.Total, ev.FontName]));
       end;
+    bekItemDone:
+      begin
+        Inc(FBuildDone);
+        if ev.OK then
+        begin
+          Inc(FBuildSucceeded);
+          FBuildLastFile := ev.FileName;
+          FBuildLastGlyphs := ev.GlyphCount;
+          FBuildLastBytes := ev.ByteSize;
+          FBuildLastElapsedMs := ev.ElapsedMs;
+          LogLine(Format('  [%d/%d] %s → %s · %d 字形 · %.1f KB · %d ms', [FBuildDone, FBuildTotal, ev.FontName, ev.FileName, ev.GlyphCount, ev.ByteSize / 1024, ev.ElapsedMs]));
+        end
+        else
+        begin
+          Inc(FBuildFailed);
+          FBuildLastMessage := ev.Message;
+          FBuildFailText := FBuildFailText + IfThen(FBuildFailText = '', '', '、') + ev.FontName;
+          LogLine(Format('  [%d/%d] %s 失败：%s', [FBuildDone, FBuildTotal, ev.FontName, ev.Message]));
+        end;
+        if FBuildTotal > 0 then
+          pbBuild.Position := Min(100, Round(FBuildDone * 100.0 / FBuildTotal));
+        lblBuildStatus.Caption := Format('后台构建进度 %d / %d（成功 %d，失败 %d）…', [FBuildDone, FBuildTotal, FBuildSucceeded, FBuildFailed]);
+        SetStatus(lblBuildStatus.Caption);
+      end;
+    bekDone:
+      FinishBuild(ev);
+  end;
+end;
+
+procedure TZFontStudioForm.FinishBuild(const ev: TFSBuildEvent);
+var
+  msg, failText: string;
+begin
+  tmrBuildPoll.Enabled := False;
+  if FBuildWorker <> nil then
+  begin
+    FBuildWorker.WaitFor;
+    FreeAndNil(FBuildWorker);
+  end;
+  SetBuildBusy(False);
+  lblBuildStatus.Visible := True;
+  if ev.Canceled then
+  begin
+    msg := Format('构建已取消：完成 %d / %d（成功 %d，失败 %d）', [FBuildDone, FBuildTotal, FBuildSucceeded, FBuildFailed]);
+    lblBuildStatus.Caption := msg;
+    LogLine(msg);
+    badgeLogStatus.Caption := 'CANCELLED';
+    badgeLogStatus.Tone := tnWarning;
+    SetStatus(msg);
+  end
+  else if FBuildSingleMode then
+  begin
+    if FBuildSucceeded > 0 then
+    begin
+      msg := Format('构建成功：%s · %d 字形 · %.1f KB · %d ms', [FBuildLastFile, FBuildLastGlyphs, FBuildLastBytes / 1024, FBuildLastElapsedMs]);
+      lblBuildStatus.Caption := msg;
+      LogLine(msg);
+      badgeLogStatus.Caption := 'BUILT';
+      badgeLogStatus.Tone := tnSuccess;
+      SetStatus('构建成功：' + FBuildLastFile);
+      SaveQuiet;
+    end
+    else
+    begin
+      msg := '构建失败：' + FBuildLastMessage;
+      lblBuildStatus.Caption := msg;
+      LogLine(msg);
+      badgeLogStatus.Caption := 'ERROR';
+      badgeLogStatus.Tone := tnDanger;
+      SetStatus('构建失败');
     end;
-    SetBuildBusy(False);
-    lblBuildStatus.Caption := Format('批量完成：成功 %d / %d%s', [succeeded, total, IfThen(failed > 0, ' · 失败 ' + failText, '')]);
-    LogLine(lblBuildStatus.Caption);
-    if succeeded > 0 then
+  end
+  else
+  begin
+    failText := FBuildFailText;
+    msg := Format('批量完成：成功 %d / %d%s', [FBuildSucceeded, FBuildTotal, IfThen(ev.Failed > 0, ' · 失败 ' + failText, '')]);
+    lblBuildStatus.Caption := msg;
+    LogLine(msg);
+    if FBuildSucceeded > 0 then
     begin
       badgeLogStatus.Caption := 'BUILT';
       badgeLogStatus.Tone := tnSuccess;
-      edtAssetDir.Text := Trim(edtOut.Text);
+      SetStatus(msg);
+      SaveQuiet;
     end
     else
     begin
       badgeLogStatus.Caption := 'ERROR';
       badgeLogStatus.Tone := tnDanger;
+      SetStatus(msg);
     end;
-    SetStatus(lblBuildStatus.Caption);
-  finally
-    names.Free;
   end;
+  if FBuildSucceeded > 0 then
+  begin
+    edtAssetDir.Text := Trim(edtOut.Text);
+    ScanAssets(Trim(edtAssetDir.Text));
+  end;
+end;
+
+procedure TZFontStudioForm.btnCancelBuildClick(Sender: TObject);
+begin
+  if FBuildWorker = nil then Exit;
+  FBuildWorker.RequestCancel;
+  btnCancelBuild.Enabled := False;
+  lblBuildStatus.Caption := '正在取消后台构建，等待子进程退出…';
+  SetStatus('正在取消构建…');
+  LogLine('用户请求取消构建，正在终止子进程…');
 end;
 
 procedure TZFontStudioForm.btnSelfCheckClick(Sender: TObject);
@@ -1677,6 +1812,18 @@ begin
   FSelectedAssetIndex := -1;
   FCurrentPage := 0;
   FPreviewPng := '';
+  FBuildWorker := nil;
+  FBuildTotal := 0;
+  FBuildDone := 0;
+  FBuildSucceeded := 0;
+  FBuildFailed := 0;
+  FBuildSingleMode := False;
+  FBuildFailText := '';
+  FBuildLastFile := '';
+  FBuildLastMessage := '';
+  FBuildLastGlyphs := 0;
+  FBuildLastBytes := 0;
+  FBuildLastElapsedMs := 0;
   FFontsAll := TStringList.Create;
   FFontsAll.Sorted := False;
   FFontsAll.Duplicates := dupIgnore;
@@ -1716,6 +1863,9 @@ begin
   Constraints.MinWidth := 1120;
   Constraints.MinHeight := 720;
   dlgSelectDir.Title := '选择输出目录';
+  tmrBuildPoll.Enabled := False;
+  btnCancelBuild.Visible := False;
+  pbBuild.Visible := False;
   SetCurrentTheme(FSettings.ThemeDark);
   ApplyFonts;
 
@@ -1754,7 +1904,7 @@ begin
   edtAssetDir.Text := Trim(edtOut.Text);
 
   FUpdatingUi := False;
-  LogLine('Z-FontStudio 1.0.0 启动 · 引擎 Z-FontBuilder 1.1.1 · FPC 3.2.2 / LCL');
+  LogLine('Z-FontStudio 1.1.0 启动 · 引擎 Z-FontBuilder 1.1.1 · FPC 3.2.2 / LCL');
   LogLine('主题：' + IfThen(FSettings.ThemeDark, '深色 · Midnight Indigo', '浅色 · Flux Workbench'));
   LogLine(Format('已加载 %d 套构建预设 · 输出目录 %s · 资产 %d', [Length(FPresets), Trim(edtOut.Text), Length(FAssets)]));
   badgeLogStatus.Caption := 'READY';
@@ -1847,6 +1997,13 @@ end;
 
 procedure TZFontStudioForm.FormDestroy(Sender: TObject);
 begin
+  tmrBuildPoll.Enabled := False;
+  if FBuildWorker <> nil then
+  begin
+    FBuildWorker.RequestCancel;
+    FBuildWorker.WaitFor;
+    FreeAndNil(FBuildWorker);
+  end;
   SaveQuiet;
   if FFontsAll <> nil then
     FreeAndNil(FFontsAll);
