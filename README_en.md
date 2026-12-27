@@ -1,0 +1,119 @@
+# Z-FontStudio
+
+> **Z-series open-source tool**: a pure Free Pascal (FPC 3.2.2) + Lazarus/LCL Windows font workbench that turns installed system fonts into `.zFont` glyph atlases consumed directly by the Z raster engine (`TFontRaster`). One repository ships a **modern desktop workbench for people**, the **`zfontstudio-cli` command-line tool**, and a **standard MCP stdio server `zfontstudio-mcp`**.
+
+- Website: <https://zpascal.net/>
+- Repositories: [GitHub @PassByYou888/Z-FontStudio](https://github.com/PassByYou888/Z-FontStudio) · [Gitee @passbyyou888/Z-FontStudio](https://gitee.com/passbyyou888/Z-FontStudio)
+- Build core: [Z-FontBuilder](https://github.com/PassByYou888/Z-FontBuilder) (the same engine source and runtime closure are vendored here)
+- English: README_en.md ｜ 中文: [README.md](README.md)
+
+## What it does
+
+- **Builds `.zFont` atlases for the Z raster engine**: choose an installed font family, size, AA, sharp beautification, BOLD, Italic and charset, then produce a `.zFont` that `TFontRaster` loads directly.
+- **Sharp edges by default**: AA + beautification uses an exact 4×4 box downsample from 4× supersampled GDI glyphs followed by a smoothstep S-curve edge tightening (`FontInfo` gets ` (Sharp)`), so edges stay crisp after linear sampling.
+- **Compact CORE charset (default)**: CJK unified ideographs + Chinese punctuation/fullwidth symbols + 95 printable ASCII + Latin punctuation + BMP emoji/symbol blocks; kana, Hangul, Greek, Cyrillic and other scripts are omitted to save disk and memory.
+- **Three entries, one service layer**: desktop LCL workbench, CLI for automation, and MCP for AI agents all share `Z.FontStudio.Service` and the `Z.FontBuilder.*` core.
+- **Self-contained**: `dep/` carries the full Z runtime closure needed to compile; no external packages or DLLs required.
+- **Pure FPC / Lazarus**: only `.lpr/.lpi/.pas/.lfm`; no Delphi/FMX project, UI or component.
+
+## Desktop workbench
+
+Run `zfontstudio.exe`; switch pages from the left sidebar:
+
+- **Workbench**: pick font, options and build. Click path: left "工作台" → search/select a font → set size/AA/sharp/BOLD/Italic/charset → click "构建 .zFont".
+- **Assets**: scan and truly render `.zFont` files. Click path: left "资产库" → confirm folder → click "扫描" → select a `.zFont` to see the `TFontRaster` preview.
+- **Presets**: built-in and user presets. Click path: left "预设" → select preset → "应用预设" or inspect parameters.
+- **Settings**: theme, output directory, AI integration, self-check. Click path: left "设置" → toggle theme → edit output dir and "保存设置" → copy MCP config or run self-check.
+
+Light and dark themes are supported and switchable from the top-right theme button. Startup parameters: `--demo`, `--page=workbench|assets|presets|settings`, `--theme=light|dark`.
+
+## CLI quick start
+
+```powershell
+.\zfontstudio-cli.exe fonts --limit=30
+.\zfontstudio-cli.exe presets --json
+.\zfontstudio-cli.exe plan "Microsoft YaHei UI" --preset=core-sharp-28 --json
+.\zfontstudio-cli.exe build "Microsoft YaHei UI" --preset=core-sharp-28 --out=fonts --overwrite
+.\zfontstudio-cli.exe scan fonts --json
+.\zfontstudio-cli.exe inspect "fonts\Microsoft_YaHei_UI_28(CORE).zFont" --json
+.\zfontstudio-cli.exe preview "fonts\Microsoft_YaHei_UI_28(CORE).zFont" --out=preview.png --theme=dark
+.\zfontstudio-cli.exe batch "Tahoma;Microsoft YaHei UI" --preset=sample-ascii-28 --out=fonts --overwrite
+.\zfontstudio-cli.exe selfcheck --json
+```
+
+See [docs/CLI.md](docs/CLI.md) for all commands and options.
+
+> **Charset notes**
+> - **CORE (default)**: CJK U+4E00..U+9FFF + Chinese punctuation/fullwidth + printable ASCII 0x20..0x7E + Latin punctuation + BMP emoji/symbol blocks. No kana/Hangul/Greek/Cyrillic.
+> - **ASCII**: 95 printable ASCII characters; `sample` uses the same probe.
+> - **GBK / FULL (legacy)**: kept for backward compatibility.
+> - **Emoji boundary**: `.zFont` uses a 16-bit UTF-16 character table, so only BMP symbol emoji are supported; supplementary-plane emoji (U+1F000+) cannot be indexed by the current format.
+
+## MCP integration (AI)
+
+`zfontstudio-mcp.exe` speaks stdio JSON-RPC 2.0 (protocol `2025-06-18`) and exposes 11 tools: `fontstudio_capabilities`, `fontstudio_list_fonts`, `fontstudio_list_presets`, `fontstudio_save_preset`, `fontstudio_plan_build`, `fontstudio_build_font`, `fontstudio_build_batch`, `fontstudio_inspect_font`, `fontstudio_scan_library`, `fontstudio_render_preview`, `fontstudio_selfcheck`.
+
+```json
+{
+  "mcpServers": {
+    "z-fontstudio": {
+      "command": "zfontstudio-mcp.exe",
+      "args": []
+    }
+  }
+}
+```
+
+Works with Z-AgentHub and any standard MCP host (for example LM Studio or another MCP client).
+
+## Build from source
+
+Requirements: Windows 10/11 x64, Lazarus + FPC 3.2.2, PascalMake (`pmmake.exe`).
+
+```powershell
+pmmake pmmake.pms --build
+.\scripts\build.ps1 -Pmmake <path-to-pmmake.exe>
+.\scripts\smoke_test.ps1
+```
+
+Outputs go to `demos/lazarus/Binary/`: `zfontstudio-cli.exe`, `zfontstudio-mcp.exe`, `zfontstudio.exe`.
+
+## Documentation
+
+- [docs/PRODUCT.md](docs/PRODUCT.md) — product definition and PRD-lite
+- [docs/DESIGN.md](docs/DESIGN.md) — architecture and build pipeline
+- [docs/UI_DESIGN.md](docs/UI_DESIGN.md) — window layout, design system, click paths, screenshot list
+- [docs/CLI.md](docs/CLI.md) — CLI reference
+- [docs/MCP_API.md](docs/MCP_API.md) — MCP tools and return shapes
+- [docs/verification.md](docs/verification.md) — build, smoke, MCP and verification records
+- [PLATFORM_COMPATIBILITY.md](PLATFORM_COMPATIBILITY.md) — platform scope and untested boundaries
+- [CHANGELOG.md](CHANGELOG.md) — changelog
+- [llms.txt](llms.txt) — compact project brief for LLMs
+
+## License
+
+GPL-3.0-or-later. Third-party components in `dep/` are documented in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [LICENSES/](LICENSES/).
+
+## Real UI screenshots
+
+All screenshots capture only the client area of the single `zfontstudio.exe` window (1320×840; no desktop, taskbar, other windows or system information).
+
+![Workbench light](assets/screenshots/workbench-light.png)
+
+![Workbench dark](assets/screenshots/workbench-dark.png)
+
+![Assets light](assets/screenshots/assets-light.png)
+
+![Assets dark](assets/screenshots/assets-dark.png)
+
+![Presets light](assets/screenshots/presets-light.png)
+
+![Presets dark](assets/screenshots/presets-dark.png)
+
+![Settings light](assets/screenshots/settings-light.png)
+
+![Settings dark](assets/screenshots/settings-dark.png)
+
+---
+
+AI disclosure: AI assistance was used in designing and implementing this project.

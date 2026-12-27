@@ -1,0 +1,39 @@
+# Z-FontStudio
+
+Z-FontStudio is a pure Free Pascal (FPC 3.2.2) + Lazarus/LCL Windows font workbench for the Z raster engine.
+It converts installed Windows system fonts into `.zFont` glyph atlases consumed by `TFontRaster`.
+
+## Core facts
+
+- Version: 1.0.0; engine version: 1.1.1; license: GPL-3.0-or-later.
+- Platform: Windows x64 (GDI + LCL). Linux/macOS are not supported in this release.
+- Three entries share one service layer (`Z.FontStudio.Service`):
+  - `zfontstudio.exe` — LCL desktop workbench (workbench / assets / presets / settings, light/dark themes).
+  - `zfontstudio-cli.exe` — CLI: fonts, presets, plan, build, batch, inspect, scan, preview, preset-save, selfcheck, capabilities; all support `--json`.
+  - `zfontstudio-mcp.exe` — stdio JSON-RPC 2.0 MCP server (protocol 2025-06-18) with 11 tools.
+- Default charset CORE: CJK U+4E00..U+9FFF + Chinese punctuation/fullwidth + printable ASCII + Latin punctuation + BMP emoji/symbols.
+- Default rendering: AA + sharp beautification (4x supersampling, exact 4x4 box downsample, smoothstep edge tightening, FontInfo gets " (Sharp)").
+- Built-in presets: core-sharp-36, core-sharp-28, core-bold-48, core-italic-32, sample-ascii-28, classic-gbk-32.
+
+## MCP tools (11)
+
+fontstudio_capabilities, fontstudio_list_fonts, fontstudio_list_presets, fontstudio_save_preset,
+fontstudio_plan_build, fontstudio_build_font, fontstudio_build_batch, fontstudio_inspect_font,
+fontstudio_scan_library, fontstudio_render_preview, fontstudio_selfcheck.
+
+## Build
+
+Windows x64 + Lazarus/FPC 3.2.2 + PascalMake:
+`pmmake pmmake.pms --build` -> `demos/lazarus/Binary/zfontstudio-cli.exe`, `zfontstudio-mcp.exe`, `zfontstudio.exe`.
+Smoke: `.\scripts\smoke_test.ps1`.
+
+## Boundaries
+
+- `.zFont` uses a 16-bit UTF-16 character table; supplementary-plane emoji (U+1F000+) are not supported.
+- Batch build calls GDI sequentially; GDI DC is not used concurrently from multiple threads.
+- `dep/` is the vendored Z runtime closure; see THIRD_PARTY_NOTICES.md and LICENSES/ for third-party licenses.
+
+## Links
+
+- Docs: docs/PRODUCT.md, docs/DESIGN.md, docs/UI_DESIGN.md, docs/CLI.md, docs/MCP_API.md, docs/verification.md
+- Screenshots: assets/screenshots/*.png (8 real client-area screenshots)

@@ -1,0 +1,1777 @@
+[
+  {
+    "path": ".gitattributes",
+    "bytes": 327,
+    "sha256": "8ce6079300100ac4b5d8e475ed00125672dd778d96a6d05891568bad6b827f33"
+  },
+  {
+    "path": ".gitignore",
+    "bytes": 359,
+    "sha256": "6ed9afd6152d7035a4a23a47a6a9cec78fe26da8e0b17145371b0227147b12d9"
+  },
+  {
+    "path": "assets/screenshots/assets-dark.png",
+    "bytes": 90442,
+    "sha256": "216aa3848211d34cfb8edb1b2f4f2a6ce101368a64e349a01d8d354cbf74640a"
+  },
+  {
+    "path": "assets/screenshots/assets-light.png",
+    "bytes": 92041,
+    "sha256": "2e31e658b4a44167fd79ebbb7e2d4fe2a8b272d4db4b6be7d623f8ed13db222f"
+  },
+  {
+    "path": "assets/screenshots/presets-dark.png",
+    "bytes": 81661,
+    "sha256": "61fa20acc3732157fbee2f59aa90445255fc49ab0eb2a2455ae2294d433e6307"
+  },
+  {
+    "path": "assets/screenshots/presets-light.png",
+    "bytes": 82269,
+    "sha256": "0622743141f5258593c26c48b2ee3c6f1426335536babf56cfc8315ff7e0918d"
+  },
+  {
+    "path": "assets/screenshots/settings-dark.png",
+    "bytes": 48682,
+    "sha256": "3a9611862aeb64bfc062d6f08e2940a4cc67cdb88f8fbe2ece8eea1dff25b295"
+  },
+  {
+    "path": "assets/screenshots/settings-light.png",
+    "bytes": 50486,
+    "sha256": "3425225cb5b629d5d67e82fb097761ddb31ff520bd5480285258f84e988d1986"
+  },
+  {
+    "path": "assets/screenshots/workbench-dark.png",
+    "bytes": 96538,
+    "sha256": "590f602e88d13cc680d6efc6d03f0bfbd629a907a071a975ad7a23f07b998b42"
+  },
+  {
+    "path": "assets/screenshots/workbench-light.png",
+    "bytes": 99378,
+    "sha256": "5a1b0351254fc99d083e113bd2bc480fd0695900c8827d0b76b5c3c6062b4c27"
+  },
+  {
+    "path": "CHANGELOG.md",
+    "bytes": 2204,
+    "sha256": "3711cb7b1295261abb64486b8f5f13470df251be81ec289021428ec81254d21d"
+  },
+  {
+    "path": "cli/zfontstudio-cli.lpi",
+    "bytes": 4513,
+    "sha256": "17af113f49fd6bfaee037d9ce1f4ef5d1efa565c1008900b7604735aca4be865"
+  },
+  {
+    "path": "cli/zfontstudio-cli.lpr",
+    "bytes": 18870,
+    "sha256": "ce72794e6c14117060fa80417d98a60ea15c50c1fdb4d32ece65a28a320c5ee6"
+  },
+  {
+    "path": "demos/lazarus/_352_ZFontStudio/zfontstudio.lpi",
+    "bytes": 5443,
+    "sha256": "e10eab9fdef3d4a6f75e63a8df81997c55e43db21d91507bbb55cdeeb331ee4c"
+  },
+  {
+    "path": "demos/lazarus/_352_ZFontStudio/zfontstudio.lpr",
+    "bytes": 356,
+    "sha256": "075b7b4957202f6c827366036ec4bfc1200d86bb246cf3ec1c4c5e849589ff76"
+  },
+  {
+    "path": "dep/MemoryRaster_DefaultFont.RES",
+    "bytes": 10018044,
+    "sha256": "d4e9f16a560cd03745b6164ca39027a7cff510a6fafda4f82f519aad51d1fd8e"
+  },
+  {
+    "path": "dep/Z.AES.pas",
+    "bytes": 148498,
+    "sha256": "03c7a96c29142eddeb8e27c58c24b61e3d0bb99caeb12b4b39d99abbf6be2e51"
+  },
+  {
+    "path": "dep/Z.Agg.AlphaMaskUnpacked8.pas",
+    "bytes": 33439,
+    "sha256": "ff5b2bd71ad3e19b77e8603a9c2349f6e4fa86424c8b5dbe46b5a1c7ce8e9e01"
+  },
+  {
+    "path": "dep/Z.Agg.Arc.pas",
+    "bytes": 5105,
+    "sha256": "661007973b836a1966be79c76ec7f50518a2184fc79eaa3ab532aba3689d56a8"
+  },
+  {
+    "path": "dep/Z.Agg.Array_LIB.pas",
+    "bytes": 27839,
+    "sha256": "3d984f6186e8454afbadb5cbe1f13cbad047ff3caaf5f5762540b32f150ebf0f"
+  },
+  {
+    "path": "dep/Z.Agg.ArrowHead.pas",
+    "bytes": 6044,
+    "sha256": "16e02c84b7d6f5b78bd336c20113e8f63d79294de71f7e5f6198c69e6d13d4b0"
+  },
+  {
+    "path": "dep/Z.Agg.Basics.pas",
+    "bytes": 27610,
+    "sha256": "c0e407e0430e9c7fac82f160929019dfdcc84d8facbbbe07fc165e96723d8702"
+  },
+  {
+    "path": "dep/Z.Agg.BezierArc.pas",
+    "bytes": 11694,
+    "sha256": "f8e58e2514a708c08e9209a7528b02702fbf1e76fefe0f51a6d91952719c7fba"
+  },
+  {
+    "path": "dep/Z.Agg.BitsetIterator.pas",
+    "bytes": 2893,
+    "sha256": "7c264c79c004eaadca63dd28e05dc4aab38f7dbdc775e9b3c54eed9c17305e4d"
+  },
+  {
+    "path": "dep/Z.Agg.Blur.pas",
+    "bytes": 41945,
+    "sha256": "43ec1fe757cf357527d7d51e2b0fe2ec3fa1947e9cc0c29d3b83dba04b9752c5"
+  },
+  {
+    "path": "dep/Z.Agg.BoundingRect.pas",
+    "bytes": 9121,
+    "sha256": "3d4bfd0a0bd52f9ea96687c5719de6bd341fb793337608862089131809b3b2a3"
+  },
+  {
+    "path": "dep/Z.Agg.BSpline.pas",
+    "bytes": 12265,
+    "sha256": "9a6648800d3624656ef776769eafd6d400fd7fbaffcc271623ce53aa33fa57d6"
+  },
+  {
+    "path": "dep/Z.Agg.ClipLiangBarsky.pas",
+    "bytes": 16364,
+    "sha256": "812db3e166215bcc0fb98c13f77798619d4b0ad017629a84e5b24f64caa81c23"
+  },
+  {
+    "path": "dep/Z.Agg.Color32.pas",
+    "bytes": 18577,
+    "sha256": "beba51e23299f5cd1d4ef3d0303e9fbe2c2361e7c3dd896fc83d1be865c0516a"
+  },
+  {
+    "path": "dep/Z.Agg.ColorConversion.pas",
+    "bytes": 9439,
+    "sha256": "520db8a24db6e3ba0a6e9f1c03a3602e4a79c37453d14e3ee677df052a69c10c"
+  },
+  {
+    "path": "dep/Z.Agg.Control.pas",
+    "bytes": 6084,
+    "sha256": "d043d1616530dba158958542785110bf192c4d895bfbc89649901ae99f6bf05b"
+  },
+  {
+    "path": "dep/Z.Agg.ConvAdaptorVcgen.pas",
+    "bytes": 7476,
+    "sha256": "b60908801d8b656c06a4b7eac94c93600f82647ec83b3f310be60126dddca2c9"
+  },
+  {
+    "path": "dep/Z.Agg.ConvAdaptorVpgen.pas",
+    "bytes": 6033,
+    "sha256": "788f2817a4ff754acdee44781202d9e535299fff2710056725fd2f0a7e079998"
+  },
+  {
+    "path": "dep/Z.Agg.ConvBSpline.pas",
+    "bytes": 3121,
+    "sha256": "897476b45452cc61eb970c21d0b9d64cf798dd41b6bce3ab29f10c046693b428"
+  },
+  {
+    "path": "dep/Z.Agg.ConvClipPolygon.pas",
+    "bytes": 3600,
+    "sha256": "aa7946b5d6dd6a4a897250c5871212e04e2e442395460a20612aacb8e7e77a0a"
+  },
+  {
+    "path": "dep/Z.Agg.ConvClipPolyline.pas",
+    "bytes": 3826,
+    "sha256": "3597fa6e4aea120e9669fba7831ed3331c3e73cfaf785a90f7e678b5c6df9777"
+  },
+  {
+    "path": "dep/Z.Agg.ConvConcat.pas",
+    "bytes": 3520,
+    "sha256": "e2e2db8abc981ce2fc8dd883d8087b887ccd948d8344129d50cc9300a860c1bd"
+  },
+  {
+    "path": "dep/Z.Agg.ConvContour.pas",
+    "bytes": 5465,
+    "sha256": "5f3a33c4f6de66a3a73dd025fd9a4deaf9bb5d7ec0ef193a6173eb56876729e6"
+  },
+  {
+    "path": "dep/Z.Agg.ConvCurve.pas",
+    "bytes": 8046,
+    "sha256": "c6cbde8582836b7f4be50fd86d08e24168eba4fe7d0176259afb8457f16012a4"
+  },
+  {
+    "path": "dep/Z.Agg.ConvDash.pas",
+    "bytes": 3800,
+    "sha256": "bc3430586574f1db514d32523883d798a3ca5668016ecb29ee71daa56d9aae4b"
+  },
+  {
+    "path": "dep/Z.Agg.ConvMarker.pas",
+    "bytes": 5025,
+    "sha256": "49f161b4e50bb4571433e58c697bcec6c172151c9efff85555baef8c8a5b8b9f"
+  },
+  {
+    "path": "dep/Z.Agg.ConvMarkerAdaptor.pas",
+    "bytes": 3144,
+    "sha256": "1da8101f76920d0f8fe9b1c3dc309c872ee9a83a75a6aa389e6baea414120e7d"
+  },
+  {
+    "path": "dep/Z.Agg.ConvSegmentator.pas",
+    "bytes": 3223,
+    "sha256": "28570ee540b1b4b4d4c38f28290b2f9ffbac5432437cd6c1333b914766a83df4"
+  },
+  {
+    "path": "dep/Z.Agg.ConvShortenPath.pas",
+    "bytes": 3132,
+    "sha256": "aff91d64acb1967b4cccc14baf5662908beecbae855ece5915fae12b5a0c6d6a"
+  },
+  {
+    "path": "dep/Z.Agg.ConvSmoothPoly.pas",
+    "bytes": 4131,
+    "sha256": "991453e9e0d68230e2c01b6e100c4b9ea0e0300af3f2d5f6c0073c1ba10486d4"
+  },
+  {
+    "path": "dep/Z.Agg.ConvStroke.pas",
+    "bytes": 10237,
+    "sha256": "e2bbffca2ee75686ed94023211d402d2f24e2f7cbc704423faa0f7822a19504d"
+  },
+  {
+    "path": "dep/Z.Agg.ConvTransform.pas",
+    "bytes": 3530,
+    "sha256": "f108839a0c2f05c052724eb8e6ddbdf31a330fa6fe7562eb0019e6a0f9f9e850"
+  },
+  {
+    "path": "dep/Z.Agg.Curves.pas",
+    "bytes": 42823,
+    "sha256": "2c21dba92b55adeb0da651d5d847f0047372d0c604d54452f128db9c0b7c3fbb"
+  },
+  {
+    "path": "dep/Z.Agg.DdaLine.pas",
+    "bytes": 9250,
+    "sha256": "0c7f97190f684374820b66114eb9e0ef583bb6c94d3f5c13dc52b5d6779a814c"
+  },
+  {
+    "path": "dep/Z.Agg.Ellipse.pas",
+    "bytes": 8427,
+    "sha256": "7bae0f08f92c338814b92381d078f8f076344c832aa924b613e4e493b600586d"
+  },
+  {
+    "path": "dep/Z.Agg.EllipseBresenham.pas",
+    "bytes": 4409,
+    "sha256": "1df825ee2c2733fa3e89b1f442d8700384ed182320bcb7932ecb91ecf1683ebd"
+  },
+  {
+    "path": "dep/Z.Agg.GammaFunctions.pas",
+    "bytes": 5345,
+    "sha256": "7c943b89e8842bda4c03c8d07c9d718efbf2ec331e07c09f68a9bcb715b31791"
+  },
+  {
+    "path": "dep/Z.Agg.GammaLUT.pas",
+    "bytes": 9058,
+    "sha256": "2311069170b7728b2f2fe415ff0a3f2939a1ef66b58cf126bc033e414f857133"
+  },
+  {
+    "path": "dep/Z.Agg.GradientLut.pas",
+    "bytes": 7458,
+    "sha256": "d3b9de01c42eda0a48209e52ba5cacdf50b79d3aaf7ada78d35b6b604d3b1083"
+  },
+  {
+    "path": "dep/Z.Agg.ImageFilters.pas",
+    "bytes": 24164,
+    "sha256": "4a51e739783f62e87e24f0ea11c11a4f35dcccfc74d71770f479f9ae658f2dbf"
+  },
+  {
+    "path": "dep/Z.Agg.LineAABasics.pas",
+    "bytes": 7518,
+    "sha256": "40b0d34eef347c68bf5cccfef7c3150613408a58009f45083f293fd359f9e33d"
+  },
+  {
+    "path": "dep/Z.Agg.Math.pas",
+    "bytes": 22567,
+    "sha256": "7e30151a33e48808b7222d6e471026c28a397ed2c87691e7810b6917f688a3a3"
+  },
+  {
+    "path": "dep/Z.Agg.MathStroke.pas",
+    "bytes": 26664,
+    "sha256": "78147caea4bbc953eb12a2febafc017d8a9d14df9c630674432de0db4c03f7ed"
+  },
+  {
+    "path": "dep/Z.Agg.pas",
+    "bytes": 77884,
+    "sha256": "862c3f2e827080f2e788776d9efe41240ddd62c1cea8d78a213eb70ec4bd3889"
+  },
+  {
+    "path": "dep/Z.Agg.PathStorage.pas",
+    "bytes": 28721,
+    "sha256": "c5b4f1ebb5eadfd64122c468e1983314928e223c7b28e906ec78dfe9d425a750"
+  },
+  {
+    "path": "dep/Z.Agg.PathStorageInteger.pas",
+    "bytes": 19350,
+    "sha256": "2feee3d17f0bc156a7fd1f9cfbc40c40ad08f0fa89d7d852d597aed49137d1c2"
+  },
+  {
+    "path": "dep/Z.Agg.PatternFiltersRgba.pas",
+    "bytes": 7602,
+    "sha256": "24c09c3e16fd8dfc9e801e70d1e9fc44825c8b412f7a73bbaae566dfb7554ac9"
+  },
+  {
+    "path": "dep/Z.Agg.PixelFormat.pas",
+    "bytes": 13221,
+    "sha256": "184f2d55161740300295010ad7a20d17c1d7983db343a0de56c95b54147f814f"
+  },
+  {
+    "path": "dep/Z.Agg.PixelFormatAbgr32.inc",
+    "bytes": 13651,
+    "sha256": "9eba52925ddd47a79f31f0d148b30e609ea1b150bf1db82c48b29b41505ecbe7"
+  },
+  {
+    "path": "dep/Z.Agg.PixelFormatAbgr32Pre.inc",
+    "bytes": 11505,
+    "sha256": "8645c0496c6101441f8f4e275a605bd817c4a4ef1799c25f2b696a6399fdf4b0"
+  },
+  {
+    "path": "dep/Z.Agg.PixelFormatAlpha32.inc",
+    "bytes": 22045,
+    "sha256": "52958f2f5f05eddc6de22b207b2fb5d9d1609a183801b0530db340e09ce92a74"
+  },
+  {
+    "path": "dep/Z.Agg.PixelFormatAlphaMaskAdaptor.pas",
+    "bytes": 7511,
+    "sha256": "3550198646296b2ae94ef4ed61508e913221f5f4ee6025d7bc8bf0a71c67c211"
+  },
+  {
+    "path": "dep/Z.Agg.PixelFormatArgb32.inc",
+    "bytes": 13647,
+    "sha256": "2838b98b14f97529c279f8bec4fe95b0591d531a4cb5560c423f47e977f41c21"
+  },
+  {
+    "path": "dep/Z.Agg.PixelFormatArgb32Pre.inc",
+    "bytes": 11491,
+    "sha256": "457ae035cd739ce2f2ebb325bccd9d896881c89b13537afcb3fa5feb3ef4eed3"
+  },
+  {
+    "path": "dep/Z.Agg.PixelFormatBgr24.inc",
+    "bytes": 11431,
+    "sha256": "7d109b63bb9be67f6ab08c8e4781cc250bd63900f5e45f2d169fcd69429aa9b2"
+  },
+  {
+    "path": "dep/Z.Agg.PixelFormatBgr24Gamma.inc",
+    "bytes": 10137,
+    "sha256": "27317db1d226fa728ef218244b79022b037eccd4358e579ac800c990d7e8a6a0"
+  },
+  {
+    "path": "dep/Z.Agg.PixelFormatBgr24Pre.inc",
+    "bytes": 10404,
+    "sha256": "2b08f1ef0ec6de31c37bd6eba95806b9d34e8d8ba9f6f5eac3095bd3963a9919"
+  },
+  {
+    "path": "dep/Z.Agg.PixelFormatBgra32.inc",
+    "bytes": 12477,
+    "sha256": "e5d44a92eec9791dbd3e617f3ee2c05df13066d834d99f60f2793fe687d5bdc0"
+  },
+  {
+    "path": "dep/Z.Agg.PixelFormatBgra32Pre.inc",
+    "bytes": 10606,
+    "sha256": "c4212ac009105a6303b06d409fd96d3e76e3df38c59bb66142f82d106a6c09a9"
+  },
+  {
+    "path": "dep/Z.Agg.PixelFormatCubl32.inc",
+    "bytes": 8702,
+    "sha256": "44a1bc749727b056c312f4ad1f294626734a47e51f04a557531de694755a0201"
+  },
+  {
+    "path": "dep/Z.Agg.PixelFormatGray.pas",
+    "bytes": 16377,
+    "sha256": "2e1cc69541303ce4f2b263cf344451d6485852efb45a60d7f62d850de7fd2021"
+  },
+  {
+    "path": "dep/Z.Agg.PixelFormatGray8.inc",
+    "bytes": 9223,
+    "sha256": "21fa2ee1ca2b8911e916c87895c44039736d1657b37fe387589af1082940a253"
+  },
+  {
+    "path": "dep/Z.Agg.PixelFormatGray8Pre.inc",
+    "bytes": 7245,
+    "sha256": "ba4ba9f760dde6943c0079b0f1bcdad63de7304c84835ab2745bc48a7b59d7da"
+  },
+  {
+    "path": "dep/Z.Agg.PixelFormatRgb.pas",
+    "bytes": 15198,
+    "sha256": "e09a561ebdc804265be6fb4d44f94864eb74c22a182fcfb59ddd53f9837b4856"
+  },
+  {
+    "path": "dep/Z.Agg.PixelFormatRgb24.inc",
+    "bytes": 12302,
+    "sha256": "1b8c83635dcc778b4059669472ce4e3c77333cbf815f544c3c7a6b754a9c1a61"
+  },
+  {
+    "path": "dep/Z.Agg.PixelFormatRgb24Gamma.inc",
+    "bytes": 10485,
+    "sha256": "d1750c801c809597ae8db13edfc8ad258455aa08a86add86cd0270f6d5a0cf36"
+  },
+  {
+    "path": "dep/Z.Agg.PixelFormatRgb24Pre.inc",
+    "bytes": 10443,
+    "sha256": "ae4f857b3dc9ac73c4a8a2bf842251cd1348abd7531d42e5bb4afacd45c3a65a"
+  },
+  {
+    "path": "dep/Z.Agg.PixelFormatRgb555.inc",
+    "bytes": 9964,
+    "sha256": "043f38de20c3534c94b4772f14f6a99326a4bf66aaf1873dd0ecee56eaf1a8c7"
+  },
+  {
+    "path": "dep/Z.Agg.PixelFormatRgb555Gamma.inc",
+    "bytes": 10664,
+    "sha256": "f272039e03f19cd7d0b024a58ecdb7c05a5e87202e7ea1c9ec92401ff1e977d2"
+  },
+  {
+    "path": "dep/Z.Agg.PixelFormatRgb555Pre.inc",
+    "bytes": 10190,
+    "sha256": "f0b47df0aab33774bed9d52c794357e2663621589df52a3011c6ef2beca145ea"
+  },
+  {
+    "path": "dep/Z.Agg.PixelFormatRgb565.inc",
+    "bytes": 9929,
+    "sha256": "ee15dba2ba407f99908d68d4eec3020727644a779afcc5b7763bb06ca5194e3a"
+  },
+  {
+    "path": "dep/Z.Agg.PixelFormatRgb565Gamma.inc",
+    "bytes": 10664,
+    "sha256": "46fcdc9cf0222dc3254ee405942edce54b96aa2cfd98e44fc01d0559dc6b4af8"
+  },
+  {
+    "path": "dep/Z.Agg.PixelFormatRgb565Pre.inc",
+    "bytes": 10166,
+    "sha256": "3a9e60667539ca081ec80ecb2edfc7d7bce8df5304ff68dcb4e28136f9ed645e"
+  },
+  {
+    "path": "dep/Z.Agg.PixelFormatRgba.pas",
+    "bytes": 64320,
+    "sha256": "b0f576c9c9ec24a0ae4e56504aeafa6b8fff0de3138b0f3f608e93fcf48e3eb9"
+  },
+  {
+    "path": "dep/Z.Agg.PixelFormatRgba32.inc",
+    "bytes": 12577,
+    "sha256": "d7681d06359f4f959176c68b1d3ed3da6afd8ede5e7bd77dc5717ee0f2b38a15"
+  },
+  {
+    "path": "dep/Z.Agg.PixelFormatRgba32Pre.inc",
+    "bytes": 11503,
+    "sha256": "45744ed355246176360e073061374943fd6b72014ad491ea837fabddd1e11d24"
+  },
+  {
+    "path": "dep/Z.Agg.PixelFormatRgbPacked.pas",
+    "bytes": 12789,
+    "sha256": "57a1571f43133496e44719b5315eeafec427f9732bf466cd8fd84543c2fd926b"
+  },
+  {
+    "path": "dep/Z.Agg.PixelFormatTransposer.pas",
+    "bytes": 7934,
+    "sha256": "c66fc64db8082ef313676797c84f7905abe65bc3b95bc8aedf273e2d4d5f1d4d"
+  },
+  {
+    "path": "dep/Z.Agg.QuadratureOscillator.pas",
+    "bytes": 4747,
+    "sha256": "ba516ccac9e9bfe50a94eca848e6cda31a889a0c1fc5859f5913cf9b6b6740dc"
+  },
+  {
+    "path": "dep/Z.Agg.RasterizerCellsAA.pas",
+    "bytes": 22985,
+    "sha256": "2271ce2106a7c817cf7acf5adb51fd2f83392bec72d8a9ec01d5a88051bf7dad"
+  },
+  {
+    "path": "dep/Z.Agg.RasterizerCompoundAA.pas",
+    "bytes": 24326,
+    "sha256": "17291ee0299009376bea78f1aab41caa9b6ef86ce5de909e3e60ea3db7593de0"
+  },
+  {
+    "path": "dep/Z.Agg.RasterizerOutline.pas",
+    "bytes": 4273,
+    "sha256": "55ce143900ef5719ce0b5acf11a07429d3dcb308868acd24ea25e1831c3d67be"
+  },
+  {
+    "path": "dep/Z.Agg.RasterizerOutlineAA.pas",
+    "bytes": 14360,
+    "sha256": "bf84041e4e3d40753a3e660c18975f4465addfdfdd11a9bdca313dcce9acb477"
+  },
+  {
+    "path": "dep/Z.Agg.RasterizerScanLine.pas",
+    "bytes": 4244,
+    "sha256": "1ad212186985ccb60d268eec4509a5a8241b7be54c841d27eb46ff03d33c5cd5"
+  },
+  {
+    "path": "dep/Z.Agg.RasterizerScanLineAA.pas",
+    "bytes": 39666,
+    "sha256": "6521e7dd590f3b941fe2a35b197616f995e65f9092d9817ab730256c83f80944"
+  },
+  {
+    "path": "dep/Z.Agg.RasterizerScanlineClip.pas",
+    "bytes": 29973,
+    "sha256": "4381a2fc7166a4512e3c8a606aa1451be81a29c361fe01d044dcb3216e0e4054"
+  },
+  {
+    "path": "dep/Z.Agg.RendererBase.pas",
+    "bytes": 28213,
+    "sha256": "335ebed132f5e3b9e67a9de17d2fc257e78a65aa25c0a84a072c4172278304ce"
+  },
+  {
+    "path": "dep/Z.Agg.RendererMarkers.pas",
+    "bytes": 38141,
+    "sha256": "6da6b56d3bde125f3e606f1b1e9209bd37ffeaf89e7c669654c5b03b45b06329"
+  },
+  {
+    "path": "dep/Z.Agg.RendererMultiClip.pas",
+    "bytes": 10561,
+    "sha256": "637a7f022bd3a22d694cc3636c904ab545cc7dbca4e1a1fe46e179a26640fa5e"
+  },
+  {
+    "path": "dep/Z.Agg.RendererOutlineAA.pas",
+    "bytes": 55710,
+    "sha256": "3225f8227c7b1d8c841b56c7ab77bde9a8885b0d82ebd446373dbcc2b97df300"
+  },
+  {
+    "path": "dep/Z.Agg.RendererOutlineImage.pas",
+    "bytes": 32392,
+    "sha256": "c629225384be66a23eea7cbe0840fd8250d7f5704b517258fde8bf7fd918b786"
+  },
+  {
+    "path": "dep/Z.Agg.RendererPrimitives.pas",
+    "bytes": 10610,
+    "sha256": "a554e3f208c7924eeb01be6b02ea041031f5226bf5d912f74d5666514f70e8de"
+  },
+  {
+    "path": "dep/Z.Agg.RendererScanLine.pas",
+    "bytes": 27533,
+    "sha256": "9fa0993a855dd032c94a45aa53df23fdcd0a5404ae3d3015a3f947c638882693"
+  },
+  {
+    "path": "dep/Z.Agg.RenderingBuffer.pas",
+    "bytes": 7439,
+    "sha256": "1dd81a13fa2ce7a85b8563bfc083d9a0393b53b7236e31ff8c0fccc9919489f2"
+  },
+  {
+    "path": "dep/Z.Agg.RenderingBufferDynaRow.pas",
+    "bytes": 5192,
+    "sha256": "e2d041eff2f15ac11e91dadf6719a375db9241bbc6e4c3d52b2cc466986b9394"
+  },
+  {
+    "path": "dep/Z.Agg.RenderScanlines.pas",
+    "bytes": 3832,
+    "sha256": "85597bccf7605a3bb23ccd9330a8b9bf2f19b60c37da5f1fe5b0f2420bee5a8b"
+  },
+  {
+    "path": "dep/Z.Agg.RoundedRect.pas",
+    "bytes": 10430,
+    "sha256": "5db07ff1897b6345aca7234e77649526c964a88feb43a7d14b843e3ebe44bc1e"
+  },
+  {
+    "path": "dep/Z.Agg.Scanline.pas",
+    "bytes": 4512,
+    "sha256": "a95b1582ced5b02d3c730423108878cf402d5251c3cd9228559b167a9e2dbbdc"
+  },
+  {
+    "path": "dep/Z.Agg.ScanlineBin.pas",
+    "bytes": 6148,
+    "sha256": "f3b9839562d0e5e2f7b02fcfb5c5bb5d880e38ba1e2a5b8c5ddc670f73be246a"
+  },
+  {
+    "path": "dep/Z.Agg.ScanlineBooleanAlgebra.pas",
+    "bytes": 43950,
+    "sha256": "df546fe31260dfb47e9eef61f72648684152348b34a6f7579b1a87afbb00405f"
+  },
+  {
+    "path": "dep/Z.Agg.ScanlinePacked.pas",
+    "bytes": 7364,
+    "sha256": "cc80b2caa49dd37b8dc68594ec5981fd586311eb9f435d9d45d3c9d7eabc1368"
+  },
+  {
+    "path": "dep/Z.Agg.ScanlineStorageAA.pas",
+    "bytes": 37148,
+    "sha256": "d63bbe58cedf331d63916d898331d54d7c0c51e7e168fc4e4d28e1680d803b73"
+  },
+  {
+    "path": "dep/Z.Agg.ScanlineStorageBin.pas",
+    "bytes": 20269,
+    "sha256": "3013abd78737fca852b2c09a16195c5e4bc344bec76274c2912ad2710c323f88"
+  },
+  {
+    "path": "dep/Z.Agg.ScanlineUnpacked.pas",
+    "bytes": 11631,
+    "sha256": "f18871194360824475b95261a7e83b345b977a242754c75d4ae1235b5a4e5dea"
+  },
+  {
+    "path": "dep/Z.Agg.ShortenPath.pas",
+    "bytes": 3471,
+    "sha256": "0c0896110709d1576157e97316adb61cb898253d6afeba93d890ecb93259e17a"
+  },
+  {
+    "path": "dep/Z.Agg.SimulEq.pas",
+    "bytes": 6221,
+    "sha256": "c17665750ce1e8888cda29f7a04b8bed569d5b372b6a0825c47dbb043dcd21e3"
+  },
+  {
+    "path": "dep/Z.Agg.SpanAllocator.pas",
+    "bytes": 3389,
+    "sha256": "8cb1b197d91961f115a72ca9e5f17ac812e415db1dd672bba091ffd5019c7435"
+  },
+  {
+    "path": "dep/Z.Agg.SpanConverter.pas",
+    "bytes": 3225,
+    "sha256": "2405d3a0e3dfb2ac31dcd5f6bbbdf82738033559a3c580359c665ffdb2e308ed"
+  },
+  {
+    "path": "dep/Z.Agg.SpanGenerator.pas",
+    "bytes": 3033,
+    "sha256": "6c1b1d54a36930354fb0126d906fe2e709abbb0de075bb9fa00e0372a073af02"
+  },
+  {
+    "path": "dep/Z.Agg.SpanGouraud.pas",
+    "bytes": 7017,
+    "sha256": "4bb711601a7efa0a85a4d4c0bfad7f6f3ceb714bce47580881cc41ff98ed31cb"
+  },
+  {
+    "path": "dep/Z.Agg.SpanGouraudGray.pas",
+    "bytes": 7696,
+    "sha256": "a3d77d30165877c351dd514caebbb5bf7d4c4a3228a5f121bfc3339de7bc41fc"
+  },
+  {
+    "path": "dep/Z.Agg.SpanGouraudRgba.pas",
+    "bytes": 13668,
+    "sha256": "045f4419019208f11322bb62faa7059a38ef940965a5905adca405c8a9eac1d1"
+  },
+  {
+    "path": "dep/Z.Agg.SpanGradient.pas",
+    "bytes": 17653,
+    "sha256": "07d3fad5c82db750e334ad56451f0c34acb29f320dd3cb31aa3c5b3b3aadb380"
+  },
+  {
+    "path": "dep/Z.Agg.SpanGradientAlpha.pas",
+    "bytes": 5982,
+    "sha256": "f09d2b461914e02ea837d89e2f3800dbd69ac247f3b0cd80af33f75f1feafd80"
+  },
+  {
+    "path": "dep/Z.Agg.SpanGradientContour.pas",
+    "bytes": 14797,
+    "sha256": "4b99f4fff22e9e247ab8982ea5b12245b0ef22a9865a90b4dbe53f479fd006a8"
+  },
+  {
+    "path": "dep/Z.Agg.SpanGradientImage.pas",
+    "bytes": 7221,
+    "sha256": "f463cd877f26f8e9c45bb544d79e79462eacee344a250eb69c072d71a99db439"
+  },
+  {
+    "path": "dep/Z.Agg.SpanImageFilter.pas",
+    "bytes": 5415,
+    "sha256": "801113ca741054178755f46aa109f53f6c7b5ff3b4ec2a388a9a67506a292e9e"
+  },
+  {
+    "path": "dep/Z.Agg.SpanImageFilterGray.pas",
+    "bytes": 23981,
+    "sha256": "f67a0f799efc7509d816600cdb53d88a573ac52cf37532b5a0989c93cf1e1782"
+  },
+  {
+    "path": "dep/Z.Agg.SpanImageFilterRgb.pas",
+    "bytes": 34410,
+    "sha256": "1dace3888b5dedf776b3f574ddee371a4bfd067d3272cdc0698445959436a04e"
+  },
+  {
+    "path": "dep/Z.Agg.SpanImageFilterRgba.pas",
+    "bytes": 39031,
+    "sha256": "603e8d847e56ecb3a40bc525b0d2aba62bfd60853fd1ac6e619c9c5b2965291d"
+  },
+  {
+    "path": "dep/Z.Agg.SpanImageResample.pas",
+    "bytes": 9539,
+    "sha256": "4ad67e5931ff8ed306864cb707b42c1da59ba512a835b8cb2da926ccce9888f8"
+  },
+  {
+    "path": "dep/Z.Agg.SpanImageResampleGray.pas",
+    "bytes": 12346,
+    "sha256": "e83ea5a0e4fb9063e5c31918c09cfe27d97725ec268c552f1e4cd73a36cbd7f2"
+  },
+  {
+    "path": "dep/Z.Agg.SpanImageResampleRgb.pas",
+    "bytes": 14580,
+    "sha256": "bce04904fc287ce4cc5ada5b7ec6c469563567883f835627dd668f510d33302b"
+  },
+  {
+    "path": "dep/Z.Agg.SpanImageResampleRgba.pas",
+    "bytes": 14841,
+    "sha256": "453b324df5447589648c6a96421aa1229bac48b75e25339c3ec9cec6e42a65cd"
+  },
+  {
+    "path": "dep/Z.Agg.SpanInterpolatorAdaptor.pas",
+    "bytes": 3877,
+    "sha256": "329a9f9c2e088cf7dc5b7fdcaae5800f99374072744001352c0ca51f68ae5a3c"
+  },
+  {
+    "path": "dep/Z.Agg.SpanInterpolatorLinear.pas",
+    "bytes": 10070,
+    "sha256": "c183c27c6f09fda69f7fdf03be85cdb719739ec80cd0cd6920be08043ee6134c"
+  },
+  {
+    "path": "dep/Z.Agg.SpanInterpolatorPerspective.pas",
+    "bytes": 18513,
+    "sha256": "c23f291d26068717142bec96194076d7ea4312e53ebb001bcfa167c74afbc69a"
+  },
+  {
+    "path": "dep/Z.Agg.SpanInterpolatorTrans.pas",
+    "bytes": 4919,
+    "sha256": "bd176602a980c178ebd74d42f832d4c6d6dbebb167f1884de7027cb47ed20222"
+  },
+  {
+    "path": "dep/Z.Agg.SpanPattern.pas",
+    "bytes": 10360,
+    "sha256": "e510ac15d47a246ae4a92b311cbbdfb3179223c88a3abea1ee48ea7095e9c663"
+  },
+  {
+    "path": "dep/Z.Agg.SpanPatternFilterGray.pas",
+    "bytes": 15182,
+    "sha256": "2ce0e326400b81adafe4d5265a001e621593c0420ec3981e35da067c1ae2685d"
+  },
+  {
+    "path": "dep/Z.Agg.SpanPatternFilterRgb.pas",
+    "bytes": 19865,
+    "sha256": "2702dbc654a60f56fdbe469bf678d7c9b9ea03b602f7bde329e464bda0f2be18"
+  },
+  {
+    "path": "dep/Z.Agg.SpanPatternFilterRgba.pas",
+    "bytes": 18377,
+    "sha256": "ad675e7db07c50a40813756f24a065b3aa0abf56223fb515ba731d6356d5b40d"
+  },
+  {
+    "path": "dep/Z.Agg.SpanPatternResampleGray.pas",
+    "bytes": 11358,
+    "sha256": "9cd98f4cdfa0ecb9e9431077d57b6157e92711041c931ccc35200c5e777ff5be"
+  },
+  {
+    "path": "dep/Z.Agg.SpanPatternResampleRgb.pas",
+    "bytes": 12587,
+    "sha256": "7402c667d1ca5f97262be9caa957396daea6da6911bf1cd6f939c93e5102315d"
+  },
+  {
+    "path": "dep/Z.Agg.SpanPatternResampleRgba.pas",
+    "bytes": 12992,
+    "sha256": "13b415bfcf388e3e9919f4879c698f7401efce422edba26cbcf613b6455bae59"
+  },
+  {
+    "path": "dep/Z.Agg.SpanPatternRgb.pas",
+    "bytes": 4678,
+    "sha256": "a41cc0309ebfde9d3cc4e04b4ec7120cafb63e75059d5d9b23c1924397ba79ac"
+  },
+  {
+    "path": "dep/Z.Agg.SpanPatternRgba.pas",
+    "bytes": 4653,
+    "sha256": "9cc9bfe3e0a6cbe258733739da3df462a1d60a3620bddda01e2325ca908c63f2"
+  },
+  {
+    "path": "dep/Z.Agg.SpanSolid.pas",
+    "bytes": 3122,
+    "sha256": "8596eb3bae38d18f978cd9ba11992265a4a708960c766596728cb0321f3f0cca"
+  },
+  {
+    "path": "dep/Z.Agg.SpanSubdivAdaptor.pas",
+    "bytes": 6186,
+    "sha256": "47e1098bf072f9db4a11e807a196d3d309860040bda763d37fe19fc7a630920c"
+  },
+  {
+    "path": "dep/Z.Agg.Spiral.pas",
+    "bytes": 3530,
+    "sha256": "c12a0c760018ef5762a4e4b3d8744c3833f7f2ec6e6aacdc7e6e8a02238b7565"
+  },
+  {
+    "path": "dep/Z.Agg.TransAffine.pas",
+    "bytes": 29896,
+    "sha256": "326c742d82b2983f1b4932f22722eb1c109ee268cb13b4c185da2184f0e45261"
+  },
+  {
+    "path": "dep/Z.Agg.TransBilinear.pas",
+    "bytes": 7701,
+    "sha256": "519ab3e7def9a9f586fa5d8db54e9da030aa89c7cb51ffc355f3ac0f4fb0ad5b"
+  },
+  {
+    "path": "dep/Z.Agg.TransDoublePath.pas",
+    "bytes": 12125,
+    "sha256": "2b6a8e4d9ab9a3df22d43c8863f9fa1afe465f15c600435c808bace0f0d24480"
+  },
+  {
+    "path": "dep/Z.Agg.TransPerspective.pas",
+    "bytes": 31256,
+    "sha256": "99623d660e147af955ec2e2597bc335feef142bc285629eb9a4bab0bfd855214"
+  },
+  {
+    "path": "dep/Z.Agg.TransSinglePath.pas",
+    "bytes": 9824,
+    "sha256": "2ed63c325b34c0307b512f844e83d970cac34e0d73ce358fc77b3a16cf8c3cb2"
+  },
+  {
+    "path": "dep/Z.Agg.TransViewport.pas",
+    "bytes": 10310,
+    "sha256": "2192ee148a3f70ccc8e3708cce131d2497ab0db1f826710e6015a862f4662abd"
+  },
+  {
+    "path": "dep/Z.Agg.TransWarpMagnifier.pas",
+    "bytes": 4166,
+    "sha256": "0dbe4edbeffe647ea4d47cc650a32eb310b4994ede38f8433f1031ec94eddab2"
+  },
+  {
+    "path": "dep/Z.Agg.VcgenBSpline.pas",
+    "bytes": 9906,
+    "sha256": "6c548783f37915eb7a0df15cd46f6c0a49b1a5a0b73d0e81308d2c2fabf2548d"
+  },
+  {
+    "path": "dep/Z.Agg.VcgenContour.pas",
+    "bytes": 9370,
+    "sha256": "f6bf7b8d189f78a30e0337ab5b77e5932bca3a6dc32f1cd157bcb093ac4fb18f"
+  },
+  {
+    "path": "dep/Z.Agg.VcgenDash.pas",
+    "bytes": 8694,
+    "sha256": "33e864ed11fe5ebad084b10ccb6470ff595a4d9aedb7f7612064e35e915dc1cc"
+  },
+  {
+    "path": "dep/Z.Agg.VcgenMarkersTerm.pas",
+    "bytes": 4973,
+    "sha256": "d978ec8329c3890d71392baa92e39cc97b72b41dc3b8441f98e267efe5eb66d1"
+  },
+  {
+    "path": "dep/Z.Agg.VcgenSmoothPoly1.pas",
+    "bytes": 9733,
+    "sha256": "7e9e3dd49e63de3b4e1df17fe10a191b7c74ed7e939f043d7b38a139af5f3942"
+  },
+  {
+    "path": "dep/Z.Agg.VcgenStroke.pas",
+    "bytes": 21304,
+    "sha256": "d0eb7515a5a66e0be7095fe675607820048987253618f5d1e90dc7997f338132"
+  },
+  {
+    "path": "dep/Z.Agg.VcgenVertexSequence.pas",
+    "bytes": 4853,
+    "sha256": "1672be30355d03dfaa8906535fff9fe6b46fe6d48e4d764c626bf9dcdc9f9462"
+  },
+  {
+    "path": "dep/Z.Agg.VertexSequence.pas",
+    "bytes": 4919,
+    "sha256": "fed1bf6a6ca39f58cf03d1c3c54cfe45d5fce3a74928f767ac5bfbe067040fbc"
+  },
+  {
+    "path": "dep/Z.Agg.VertexSource.pas",
+    "bytes": 3779,
+    "sha256": "38c79d11b8e466db150837dec19df00f7068c58804c686c2268291eb8852a7c5"
+  },
+  {
+    "path": "dep/Z.Agg.VpGen.pas",
+    "bytes": 2583,
+    "sha256": "9038e2de721787e3c4d9b283b4daf48502db12089a922b66555301befa5403aa"
+  },
+  {
+    "path": "dep/Z.Agg.VpGenClipPolygon.pas",
+    "bytes": 6868,
+    "sha256": "535447289dd7bd6a0cdcfd39e852b90eec99035e8eb2e71f369651023219fa4f"
+  },
+  {
+    "path": "dep/Z.Agg.VpGenClipPolyline.pas",
+    "bytes": 8413,
+    "sha256": "fb7d0bd8547281910e694b1405e2f4d0ac5667e2493dddf18e903f459cbb0fbc"
+  },
+  {
+    "path": "dep/Z.Agg.VpGenSegmentator.pas",
+    "bytes": 4953,
+    "sha256": "510f26d8f3ad308d8a769d7b3cc337655e6a1908565e70c0f6bb7f7c483d73e5"
+  },
+  {
+    "path": "dep/Z.BulletMovementEngine.pas",
+    "bytes": 23101,
+    "sha256": "c6f9260a61e173de444ac3566b039d993e498f219ba225f3a939952f3680a56d"
+  },
+  {
+    "path": "dep/Z.Cadencer.pas",
+    "bytes": 10958,
+    "sha256": "9bb0fb73ca28e4fbcc20475e239994a64369c64565ab53a3b0a9ce8b935a8ebf"
+  },
+  {
+    "path": "dep/Z.Cipher.imp_BaseDefine.inc",
+    "bytes": 22276,
+    "sha256": "2490502baa599f6634a1d513737bdd52d9db2cec089afc0a1a8937ff99829493"
+  },
+  {
+    "path": "dep/Z.Cipher.imp_Misc.inc",
+    "bytes": 15552,
+    "sha256": "e420b0c8d673123ac9b5e412c595778404cd9817753644f3268a88c44642e954"
+  },
+  {
+    "path": "dep/Z.Cipher.imp_QuantumCryptography.inc",
+    "bytes": 8348,
+    "sha256": "69c485a83d35466614ebbfce8a93bd59df2965d8671e662f04a956b7a4e595fa"
+  },
+  {
+    "path": "dep/Z.Cipher.imp_TBlowfish.inc",
+    "bytes": 5604,
+    "sha256": "dfafd55c40cc9631122358bbbd9c21c4040b06e5510775e0db4753f578ca3e8e"
+  },
+  {
+    "path": "dep/Z.Cipher.imp_TCipher_Tool.inc",
+    "bytes": 41726,
+    "sha256": "10075b54d430be359931154f844df66d059f356f81d6cbc757a479ba652f87af"
+  },
+  {
+    "path": "dep/Z.Cipher.imp_TCipher.inc",
+    "bytes": 47705,
+    "sha256": "336b653258b2992a8e56baff960a81ac65baee315b1c8b4123d39800aad34a1e"
+  },
+  {
+    "path": "dep/Z.Cipher.imp_TDES.inc",
+    "bytes": 16842,
+    "sha256": "04cd6906681bc13274ddfcca6e8609993ee670a6bd510e1f14227a142c21ba49"
+  },
+  {
+    "path": "dep/Z.Cipher.imp_test.inc",
+    "bytes": 73345,
+    "sha256": "68152947f13fee48ec263a9b68893a213d1599c9561b417b8b74ecf84e6c2012"
+  },
+  {
+    "path": "dep/Z.Cipher.imp_THashMD5.inc",
+    "bytes": 6738,
+    "sha256": "7c2f46ae61c47c778b075a590155baed69c1be2b46ec994358cc7bdf8b90e497"
+  },
+  {
+    "path": "dep/Z.Cipher.imp_TLBC.inc",
+    "bytes": 11294,
+    "sha256": "57a6bd9e0f050689f57e496c3a8f1ddf2fb17eac7932c6928d4629363d5c156f"
+  },
+  {
+    "path": "dep/Z.Cipher.imp_TMars.inc",
+    "bytes": 27297,
+    "sha256": "1a7bbd65956a75acd3e4f2dcafcf4c398d7d9326d1e0c025dfca0456ecf2d6a5"
+  },
+  {
+    "path": "dep/Z.Cipher.imp_TParallelCipher.inc",
+    "bytes": 52698,
+    "sha256": "163aef8261fbaf348938d8b5f0f41433787b230f0ca0b02f2c94c8c785f7d65c"
+  },
+  {
+    "path": "dep/Z.Cipher.imp_TRC6.inc",
+    "bytes": 8853,
+    "sha256": "b321a8b0b99138a051260bea97ea3edfe812c6a92edad6527cc7c111ab24d19e"
+  },
+  {
+    "path": "dep/Z.Cipher.imp_TRijndael.inc",
+    "bytes": 10243,
+    "sha256": "2cb8dad7e12e430b2b584420c66b63889cf00ee1e70c2788fdac059af3eac45f"
+  },
+  {
+    "path": "dep/Z.Cipher.imp_TSerpent.inc",
+    "bytes": 21666,
+    "sha256": "c7160a1ae1efa634cfd0e00d890e2740a0080106eb67decde227e92836b690cf"
+  },
+  {
+    "path": "dep/Z.Cipher.imp_TSHA1.inc",
+    "bytes": 7113,
+    "sha256": "c8fd2d67539171a0088f9d9c82fa2c2fb3bbdd4cf19aad60e15fe1d4f2789b3c"
+  },
+  {
+    "path": "dep/Z.Cipher.imp_TSHA256.inc",
+    "bytes": 30236,
+    "sha256": "5db79e17f2a4774502da7aaf7597b3a6b57ce1ae555916882136273d505e66c8"
+  },
+  {
+    "path": "dep/Z.Cipher.imp_TSHA3.inc",
+    "bytes": 13669,
+    "sha256": "dbff3acad7b87d7a1b71b29bb0240a385123c7dd8f6c057a715a91daa07d156b"
+  },
+  {
+    "path": "dep/Z.Cipher.imp_TSHA512.inc",
+    "bytes": 36529,
+    "sha256": "30dece76ea8ac2abd7701e9c2fd1847dae81fbf44f420c0eaebde09e6a01d6c0"
+  },
+  {
+    "path": "dep/Z.Cipher.imp_TTwofish.inc",
+    "bytes": 24136,
+    "sha256": "0fc7ef29f3a89afc47decaef0cc1b4d0708239bf5c26ce63f1a822bff35b313a"
+  },
+  {
+    "path": "dep/Z.Cipher.imp_XXTEA.inc",
+    "bytes": 5751,
+    "sha256": "703bef703e0a16d9c36d43e953e5a172f455027c60fa0c804e941f6272467c6c"
+  },
+  {
+    "path": "dep/Z.Cipher.intf_TRijndael_Tables.inc",
+    "bytes": 75992,
+    "sha256": "ff1de28d14857e8c7143a9d0a49fc10a86ef1509dc7be0e4086dd2ac706f1eae"
+  },
+  {
+    "path": "dep/Z.Cipher.pas",
+    "bytes": 69054,
+    "sha256": "2e31b646a8430b2ad7a6cb1c85badd621ac03acfa5f360ab197d409aaea0d23f"
+  },
+  {
+    "path": "dep/Z.Compress.pas",
+    "bytes": 44244,
+    "sha256": "7a4e59f214f2a0fc8ea9d71bf8338ff78fb67497c0ac681b76359373b596c45b"
+  },
+  {
+    "path": "dep/Z.Core.API.inc",
+    "bytes": 18500,
+    "sha256": "435a12841ef77cdfdc07970e485d4e0966c2c67bae2ca6fad509a15a9f7246de"
+  },
+  {
+    "path": "dep/Z.Core.Atomic.inc",
+    "bytes": 12134,
+    "sha256": "679876950778513f56202ceb4859094cb5565063a4b41c03bae0017c68cea42b"
+  },
+  {
+    "path": "dep/Z.Core.AtomVar.inc",
+    "bytes": 1065,
+    "sha256": "f48cc7e96f118aa1a9a24abef3b8a1c6d4eaf900dbb68d90a543c9ea814d2d15"
+  },
+  {
+    "path": "dep/Z.Core.BigList.inc",
+    "bytes": 53033,
+    "sha256": "74f5072c6b39a84756bd1b425ef52415d3a32876fc6d836d834d67f0e6506111"
+  },
+  {
+    "path": "dep/Z.Core.Compatible.inc",
+    "bytes": 24,
+    "sha256": "27ba118875cbd2b650a7f5cc3884be065f8a272288bbe6d71b7df78fe7251b0c"
+  },
+  {
+    "path": "dep/Z.Core.ComputeThread.inc",
+    "bytes": 46683,
+    "sha256": "a350a78c1131c1293e1d640023cd0d3b8fa7b1751eb3359082f36fc0d1558850"
+  },
+  {
+    "path": "dep/Z.Core.CPS.inc",
+    "bytes": 1542,
+    "sha256": "371d9df12c2e4513bf2f9a30524f17406a423d34023e1871b1177dc7dac5803c"
+  },
+  {
+    "path": "dep/Z.Core.Critical.inc",
+    "bytes": 5423,
+    "sha256": "5e23741d77b491e22d31e5746b67c1d589ac6080146cb08abecfe09d399c55af"
+  },
+  {
+    "path": "dep/Z.Core.DelphiParallelFor.inc",
+    "bytes": 14224,
+    "sha256": "a720e24bdbab1592d638ad158ba130197ca7c679717f6f47771dbc699f48e4f4"
+  },
+  {
+    "path": "dep/Z.Core.Endian.inc",
+    "bytes": 7750,
+    "sha256": "f1d6f8efca72cec5b3fee7176631029f80d7032bdc4e3f68e5f7be1ac715d039"
+  },
+  {
+    "path": "dep/Z.Core.FPCParallelFor.inc",
+    "bytes": 13876,
+    "sha256": "a2195844cba58fdc5162cfe2cb61b24141e6f1d43729e60c3860135fda60ab42"
+  },
+  {
+    "path": "dep/Z.Core.Hash_Pair.inc",
+    "bytes": 5587,
+    "sha256": "1515bf753560fb6ae22732be5acd6863e17201707b2f1071202d319138b373e3"
+  },
+  {
+    "path": "dep/Z.Core.Hash_Tool.inc",
+    "bytes": 49104,
+    "sha256": "df23f899f40e975f7269203e4f5ca46eb3472ee9d338d909b1f6ffc350b89bc7"
+  },
+  {
+    "path": "dep/Z.Core.Intermediate.inc",
+    "bytes": 1749,
+    "sha256": "3b11267e60eef290999a6ce22fa479e70d5473b52663524d472e17711f9df726"
+  },
+  {
+    "path": "dep/Z.Core.MT19937.inc",
+    "bytes": 26564,
+    "sha256": "78a07e6b50061446740b5f25eef13b4c8e777b57da005a0ac105fdf3a69c6384"
+  },
+  {
+    "path": "dep/Z.Core.OrderData.inc",
+    "bytes": 10823,
+    "sha256": "5ac0a67c8112f6ea01419e43b671e04d12a07221d2eb4d99feefa08145eaea1c"
+  },
+  {
+    "path": "dep/Z.Core.pas",
+    "bytes": 174370,
+    "sha256": "c20af821f4134ab4dd24503285f34babad24c9b1e6424a602925457b1a6f6cb8"
+  },
+  {
+    "path": "dep/Z.Core.SoftSynchronize.inc",
+    "bytes": 9533,
+    "sha256": "bb05f92dfcb8690f30531c494965bde399c42c5df08c49aaf4124cbabdd32254"
+  },
+  {
+    "path": "dep/Z.Core.ThreadPost.inc",
+    "bytes": 21685,
+    "sha256": "55925de83b0de0ed75ff4782da288cd409155f2155ab9c2bc5e55442b08aad79"
+  },
+  {
+    "path": "dep/Z.Core.Timer.inc",
+    "bytes": 3139,
+    "sha256": "a52f23a3618ed8cd40f6a62b4401a6f50153e98d8d6077ca1fe19f87e290a8ce"
+  },
+  {
+    "path": "dep/Z.Define.inc",
+    "bytes": 13972,
+    "sha256": "8e59097324e7286881effcbc9a892e7d1bce50b12104ed6069664bd211eef9df"
+  },
+  {
+    "path": "dep/Z.Delphi.JsonDataObjects.pas",
+    "bytes": 241096,
+    "sha256": "ae58bda2079f2caf7c90aa03f63a039ccb1b9c89676ceedc961a0a63ae047f03"
+  },
+  {
+    "path": "dep/Z.DFE.pas",
+    "bytes": 180564,
+    "sha256": "882ebb5e002c5b92ef14e743b716c93eeab83a17d6a84d545b1c188de6d59888"
+  },
+  {
+    "path": "dep/Z.DrawEngine.pas",
+    "bytes": 335429,
+    "sha256": "264db634721658310479b98478de027889da3c2cccfaebdc70a7a57f458cfa51"
+  },
+  {
+    "path": "dep/Z.Expression.pas",
+    "bytes": 125416,
+    "sha256": "a264133956b70e0b36bd514460ebe5790e882b5562bbcb2045dc9d14c731b36c"
+  },
+  {
+    "path": "dep/Z.FastGBK.pas",
+    "bytes": 22577,
+    "sha256": "cfaa2f3514e88ccfd973c3c5ca7bc2962695f4454d0c50b3db1e8fabc608f06f"
+  },
+  {
+    "path": "dep/Z.FPC.GenericList.pas",
+    "bytes": 8081,
+    "sha256": "925a159c89688f65fc8ec016eb9a4e12fabf6539c7019fcc99da0a8b80caeb39"
+  },
+  {
+    "path": "dep/Z.FragmentBuffer.pas",
+    "bytes": 49076,
+    "sha256": "6dbc6290afead1de2d42906874618a5292b177be52b82298bb920541cee7b473"
+  },
+  {
+    "path": "dep/Z.Geometry.Low.pas",
+    "bytes": 212489,
+    "sha256": "6f61989b8f2ca464205010e52eda7c082822d7ec4fa798976128664ffc865968"
+  },
+  {
+    "path": "dep/Z.Geometry.RectPacking.inc",
+    "bytes": 34080,
+    "sha256": "ef561584735a873deac2c766e3b272ffe6d0c3acf87398e6cae6935fec4632c0"
+  },
+  {
+    "path": "dep/Z.Geometry.Split.Body.inc",
+    "bytes": 86170,
+    "sha256": "5450f73ffa2644e24b011d786e1bcd7ed0b2ae21f39746a5a54113963fa007f1"
+  },
+  {
+    "path": "dep/Z.Geometry.Split.Header.inc",
+    "bytes": 39226,
+    "sha256": "e0bab372a0c446a858e6a8d564f4661d50e8e8a6c61186bfacf359f0b904eb11"
+  },
+  {
+    "path": "dep/Z.Geometry.Split.Test.inc",
+    "bytes": 19135,
+    "sha256": "bd987276952963503cf92a07f2053e4ff404b07f7e9f3072cd80329ba0a3ab59"
+  },
+  {
+    "path": "dep/Z.Geometry2D.pas",
+    "bytes": 351304,
+    "sha256": "872cb458c8346fe1afd204153797b540ddbb34a0c53e5b71312e8c040e669ab2"
+  },
+  {
+    "path": "dep/Z.Geometry3D.pas",
+    "bytes": 76689,
+    "sha256": "625c274e721781bd28481efb2782d50568d294a511a1f6b7de024a7a085816ad"
+  },
+  {
+    "path": "dep/Z.HashList.Templet.pas",
+    "bytes": 37048,
+    "sha256": "96cbcd80cc1d47a718afbfacc41529782097747b6ed35598be3cf930fe443663"
+  },
+  {
+    "path": "dep/Z.Instance.Tool.pas",
+    "bytes": 12985,
+    "sha256": "f81d78dd6b10c2cf2030bfb1fe8f8c1f161ec6bf39715d5d9e382000c7d1f4dc"
+  },
+  {
+    "path": "dep/Z.Int128.pas",
+    "bytes": 64543,
+    "sha256": "1a25031af15ec4bca1b6aa3ee2d42f01dc6014714253ac7699b9d38e5f7c570c"
+  },
+  {
+    "path": "dep/Z.JLS.BaseCodec.pas",
+    "bytes": 9988,
+    "sha256": "c757afb6640bf5171718f7e9ca65b726cdb0b3b870efbf5513dedcb3c408a2b6"
+  },
+  {
+    "path": "dep/Z.JLS.BitIO.pas",
+    "bytes": 16230,
+    "sha256": "d22b457df220a1d19c250d2fab69d97b8f74cb302edabb33e3624e1f107de5c3"
+  },
+  {
+    "path": "dep/Z.JLS.Codec.pas",
+    "bytes": 2868,
+    "sha256": "99f2492f40ae7b1dd126baf4b3fefd51201f0e7ea6d6daa124688a2073f5fa8a"
+  },
+  {
+    "path": "dep/Z.JLS.Decoder.pas",
+    "bytes": 14806,
+    "sha256": "8c5000da260d9b8cc798399558c14bc07a0b4ce63f7834d929e232a05d129653"
+  },
+  {
+    "path": "dep/Z.JLS.Encoder.pas",
+    "bytes": 9882,
+    "sha256": "146e913989d80ad8303472b52662c9155a222209261156e0189249cdfd0b22ef"
+  },
+  {
+    "path": "dep/Z.JLS.Global.pas",
+    "bytes": 15389,
+    "sha256": "fb0ecaad23479ebdec2e51a3c0c4d173f6c87d9e37f04fc9374c60e2e40e1d78"
+  },
+  {
+    "path": "dep/Z.JLS.Jpegmark.pas",
+    "bytes": 10103,
+    "sha256": "e44cdf5897601c81d2006d4acb07b6d96b10ab3c5264819293ee8714ad142703"
+  },
+  {
+    "path": "dep/Z.JLS.Lossless.pas",
+    "bytes": 42979,
+    "sha256": "2712e0baf43549168d92dcd93e5e4089fb6fa10b510df2fa2941c3cd0540ffd7"
+  },
+  {
+    "path": "dep/Z.JLS.Melcode.pas",
+    "bytes": 858,
+    "sha256": "084d8b595e98fa69520620ea14e7f9a0bf41531ff99b2ab8a348e9a72850fecb"
+  },
+  {
+    "path": "dep/Z.Json_delphi.inc",
+    "bytes": 8533,
+    "sha256": "e8dde7ab450a694544d390fb30c34d740419098077356469a3351fd15d3ca21f"
+  },
+  {
+    "path": "dep/Z.Json_fpc.inc",
+    "bytes": 10959,
+    "sha256": "f538d0f4bacb62bae2e7437e3735ef8981e0df1135a9ccaadfefd7e3d734ad25"
+  },
+  {
+    "path": "dep/Z.Json.pas",
+    "bytes": 49728,
+    "sha256": "da9eb056a3dfd933d78e0164ab855e89a07c94a6d09eb18ea39c2394504f90da"
+  },
+  {
+    "path": "dep/Z.Line2D.Templet.pas",
+    "bytes": 10170,
+    "sha256": "764b84ec272ab392e69f20818d9f4408b1502961ba30651bcae63dbb519d9a08"
+  },
+  {
+    "path": "dep/Z.ListEngine.pas",
+    "bytes": 252612,
+    "sha256": "de821048f82440148cbf761eaa22ba7031aca21f1e113e724f2be660180a87d0"
+  },
+  {
+    "path": "dep/Z.LZ4_Pas.pas",
+    "bytes": 24663,
+    "sha256": "f77ab30b51877c8963ad3b82061f687dc42ea2d7a47490da8d7333b6109def6d"
+  },
+  {
+    "path": "dep/Z.MD5_32.obj",
+    "bytes": 2080,
+    "sha256": "624b2010a95c30a610cca320635b73d074bfedb17cd5ce6dca488ff6b9d52696"
+  },
+  {
+    "path": "dep/Z.MD5_64.obj",
+    "bytes": 2290,
+    "sha256": "e10ba3a4241a6c2d81957f703f7fa319f5b3025b4d0446be8099b1e89ac5298c"
+  },
+  {
+    "path": "dep/Z.MD5.pas",
+    "bytes": 12531,
+    "sha256": "bc2b750d228c819150c9bf5b9b46cbfe4e4bff4a9ddbcd1c029a8cec8c1058e1"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.Agg.inc",
+    "bytes": 2658,
+    "sha256": "d7a9955e65f605d52edddd90f5b4fe8ce695cc9f5928abdf6dd93f838bbe02bd"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.API.inc",
+    "bytes": 110385,
+    "sha256": "bb4c5f03ca4b263c36926ec96c11eea00a650d7c7e3c837cebb9c0eadb77f968"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.Font.Data.inc",
+    "bytes": 155857,
+    "sha256": "38a8bbf4a11eb315a35c4bc9aeb597d0f155ce9901ae14f5488db3b1638b8eb7"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.Font.inc",
+    "bytes": 69958,
+    "sha256": "4a777b217e8326d5db6fd45b1a6921a738a2dcb289f8aecb71f833e12dcebec8"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.JPEG.BitStream.pas",
+    "bytes": 10693,
+    "sha256": "30c98e69c536eb88f853c68da86f19f65d061bef8e162888bad9138e6a4c22f3"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.JPEG.Coder.pas",
+    "bytes": 39648,
+    "sha256": "a801fbf83ffcd85ff5721d690d68c0445460f16a42e0fc66fbca3011457561f9"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.JPEG.ColorTransforms.pas",
+    "bytes": 63752,
+    "sha256": "223a7cc3cf149f77bbc32151ad8c18bb9717287f9292ff6c69c95108954ea75c"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.JPEG.DICT.pas",
+    "bytes": 42183,
+    "sha256": "c0e0fc11a56ec05d0e32a2a7a480ada2c4e64c271cd5b6b4ea9be0fa33b0ee58"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.JPEG.Huffman.pas",
+    "bytes": 22910,
+    "sha256": "754390b3b66fcc3c0c4d6caaa30175772834b0e7a6ba17db8eb9a24a1eb3e08b"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.JPEG.Image_LIB.pas",
+    "bytes": 47612,
+    "sha256": "09b3f637e3c6c992840d325a80e4371e99e10c1908bd032a846a95fe47c71a20"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.JPEG.Lossless.pas",
+    "bytes": 20374,
+    "sha256": "8dae18678c10fae842afa2149c3482a53e2753210a0a2320eb85fa7f9448b342"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.JPEG.MapIterator.pas",
+    "bytes": 10415,
+    "sha256": "94649d1149fff8025f71ff861d97032bc000919341581849f7ef3ada046a747b"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.JPEG.Marker.pas",
+    "bytes": 30467,
+    "sha256": "235270bbad4a1b6b935dcb9c4094fa0c5598bce34252b531ef30e08c2c342e50"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.JPEG.pas",
+    "bytes": 13720,
+    "sha256": "fd10a713781f1e4b934bb074e94589c7e450086e88bbcdacfe4cb5e5fe43b7dc"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.JPEG.Type_LIB.pas",
+    "bytes": 80331,
+    "sha256": "9c0572787cd87d21e0e3ae8766abd41f824f2186baec9a5a89764efa323705b3"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.MorphologyBinaryzation.inc",
+    "bytes": 40591,
+    "sha256": "067a53c7e0469c7f127431f6ba003b4aafecb153d692405cd43fbf54ac0f527a"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.MorphologyRCLines.inc",
+    "bytes": 8252,
+    "sha256": "a92929322e01c4e147ba94fc28a4633d94ed905b91c434618d21d2e651506f36"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.MorphologySegmentation.BuildGeometryV1.inc",
+    "bytes": 9216,
+    "sha256": "a392f1f2a2219a491ae0108494d16172fbb3e2220365409ab0909f313b9e97b3"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.MorphologySegmentation.BuildGeometryV2.inc",
+    "bytes": 13174,
+    "sha256": "252db547c531753fe13cdc81d36c40461a2fe30a83240244baa8d4d87b7b697c"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.MorphologySegmentation.inc",
+    "bytes": 51634,
+    "sha256": "085f0a3bc6b7ea2503e2ca0cfefa8d9358606b5e68d9c0593e5dcb5e59251351"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.Morphomatics.inc",
+    "bytes": 75765,
+    "sha256": "a3d009040c9511c44aa26cda7fa0ee9221c027978d22f0cee289576c189a3a30"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.pas",
+    "bytes": 133213,
+    "sha256": "47cfca73a098370978f27918cf4cccf3238f6db6298f622759a2a2eecbdb76ec"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.PNG.Checksum.inc",
+    "bytes": 1640,
+    "sha256": "fe122ffb21c931e91f2b54384f0f8d2d13b0e5a0cb23952bc7143c0557cad736"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.PNG.Chunks.inc",
+    "bytes": 13334,
+    "sha256": "4b96cb2db21ed2b3047cb0b858992c15bb13f2832d0881fdcf62deaf5d5cd526"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.PNG.Common.inc",
+    "bytes": 9908,
+    "sha256": "aa89a18497643246c54fc1974bfd4b6bf7a86d3e6106d2dae3b7687c34e92410"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.PNG.Compress.inc",
+    "bytes": 6658,
+    "sha256": "e63c3e9f6d801fe0104d9ac1143746fe3da5521540b51d5f20f80037d7122998"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.PNG.Decode.inc",
+    "bytes": 13106,
+    "sha256": "bf9da8b9075442ada8c46baac0736b0c84cd65af95a592c265e1262e533d90a0"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.PNG.Encode.inc",
+    "bytes": 13572,
+    "sha256": "cac2e9397fcaf2b7ecc6b8f950754175943f698b1235c8d576cbfc58120e3fd8"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.PNG.Filter.inc",
+    "bytes": 8042,
+    "sha256": "f431d43cdee5a906d90d11bbb54ba60807b4bcc32630a654c5cf0990d802b3eb"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.PNG.pas",
+    "bytes": 6503,
+    "sha256": "64273528d66484e2f62e908e1b2adcd2427caa21600d4affbf155478606bce04"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.PNG.Raster.inc",
+    "bytes": 3989,
+    "sha256": "a7bd5b76eb162b9f3cb0633346dcd00bb3e34ec2e9c11b1a78ea364ed202468d"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.RasterClass.inc",
+    "bytes": 185557,
+    "sha256": "25ba3221436b11419c230d26625fe311e538ed0cce6c5d6d4d897a1ac1535f7b"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.SequenceClass.inc",
+    "bytes": 5011,
+    "sha256": "bae3e9b53d48fd7d99a73f7e412aebbfddbb48d3ee21407a2359fcb6974520ee"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.SigmaGaussian.inc",
+    "bytes": 10579,
+    "sha256": "0df8cab52407cb56399c78e85839934d74cac03e5cfd723544e44ef3a102d6e0"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.Vertex.inc",
+    "bytes": 39014,
+    "sha256": "11df0aeb4981fdfb2e0dfd971e950756857b3a712e246b746abd0840702d8826"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.WEBP.Alpha.inc",
+    "bytes": 5259,
+    "sha256": "782dabf6e2edfdcccb0c40d4f8bb847151d7032225f524124d13dc8b038d4c20"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.WEBP.BitReader.inc",
+    "bytes": 5032,
+    "sha256": "9d5b01e919b866f16c8f3dab4ceb705f8598f2a155678fbd71277f729053de52"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.WEBP.Common.inc",
+    "bytes": 9845,
+    "sha256": "acb411f700f72c80a943a9ef57d58dfb9effc1564079fd775a4981d67b857a28"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.WEBP.Container.inc",
+    "bytes": 21641,
+    "sha256": "e72464f5815ee71da50ddebea0e410d63dba6a76adca6192b4da813c31df1948"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.WEBP.Encode.inc",
+    "bytes": 36858,
+    "sha256": "1725479c40818d6ccf447c081a3707938ea208bef26698a3cb91f2704704abba"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.WEBP.Huffman.inc",
+    "bytes": 3431,
+    "sha256": "9b26e3ba6f3f6698314524ed9ea7b8d8cf3435e182a39150f7bf55c5a568a706"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.WEBP.pas",
+    "bytes": 7973,
+    "sha256": "6b56476141ba38858576312e6a7bf5b642202abe886ad70984d779afa40aebad"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.WEBP.Raster.inc",
+    "bytes": 4875,
+    "sha256": "ad29f136f19fc499d531a2c09a91eefaa73a91ab8ee1fc7822615e7e873a8a91"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.WEBP.VP8.inc",
+    "bytes": 87697,
+    "sha256": "97aeb7c69ab5672e54d133482f571843bf0ce88e0bce4d042e9d66b4eb1a51cf"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.WEBP.VP8Enc.inc",
+    "bytes": 50654,
+    "sha256": "60e657b6de4a3f5b3a84cbed61b1e22e6662c732bd2095be6dc20007b06cf8c7"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.WEBP.VP8L.inc",
+    "bytes": 38565,
+    "sha256": "b88e1ba7579a882e92e6ad63277c3929e04eeaa347eef73a659d69bffcc84b0c"
+  },
+  {
+    "path": "dep/Z.MemoryRaster.WEBP.VP8Tables.inc",
+    "bytes": 19966,
+    "sha256": "f00ea2cafeae8dd7920786c029f5108ac0f5bee0c2233b4e7887cc7b8c5cf203"
+  },
+  {
+    "path": "dep/Z.MemoryStream.pas",
+    "bytes": 105782,
+    "sha256": "e93e544f41a29eee9b83fcd4387fe7aedad35c8b251cda6bd65a06cabc7344e2"
+  },
+  {
+    "path": "dep/Z.Notify.pas",
+    "bytes": 52658,
+    "sha256": "7086908d089df03ad11fa074bf9c9c9880cdb2eb61d191cfd6b1d9c15adce784"
+  },
+  {
+    "path": "dep/Z.Number.pas",
+    "bytes": 50314,
+    "sha256": "6fb9e8e7167951611f26392af08bbe7cdc50cd2d95ca9bfbe6336852eecf35d1"
+  },
+  {
+    "path": "dep/Z.OpCode.pas",
+    "bytes": 113960,
+    "sha256": "bb5ea1721fc069727a64cd78dd6e807dbe6a1ca1a9f0ae417914fe036f9e3f8e"
+  },
+  {
+    "path": "dep/Z.Parsing.pas",
+    "bytes": 160770,
+    "sha256": "d42ea86a560b5f9624540d53b117f385ed1a97287813422321e8e3ab4543d35b"
+  },
+  {
+    "path": "dep/Z.PascalStrings.pas",
+    "bytes": 96975,
+    "sha256": "55f1eba1ba96fa2f3925992b761ec3abda4df8f25861351fddf0de1a4e4717e2"
+  },
+  {
+    "path": "dep/Z.Snappy_Pas.pas",
+    "bytes": 19344,
+    "sha256": "edc79d9ddcf2284923fc62df245b34a20773b047109697921f32596920395954"
+  },
+  {
+    "path": "dep/Z.Status.Exception_Helper.pas",
+    "bytes": 20732,
+    "sha256": "78fcc0aaf536b0283036bd1ab96d9f80ca06b542b32338a07c4415e073e0c684"
+  },
+  {
+    "path": "dep/Z.Status.pas",
+    "bytes": 39943,
+    "sha256": "965c3ad87a2b6a01af2692e599a50056dc14d274d6748c16a838f169d520bb4f"
+  },
+  {
+    "path": "dep/Z.TextDataEngine.pas",
+    "bytes": 52355,
+    "sha256": "9b80a9bea9eda8e2674355a97535284cea4ae8c20b2caab2a67e3008daa092b0"
+  },
+  {
+    "path": "dep/Z.UnicodeMixedLib.pas",
+    "bytes": 283293,
+    "sha256": "f4230262b9343d9df958c39f4e349c74555bb34feeb27286f56513da5487f8fb"
+  },
+  {
+    "path": "dep/Z.UPascalStrings.pas",
+    "bytes": 94914,
+    "sha256": "a918a0c4896a8341a44fedb97c306a0aeef616d31cf396dcdd5f7ed5dad0c533"
+  },
+  {
+    "path": "dep/Z.UReplace.pas",
+    "bytes": 35370,
+    "sha256": "3161a51fba80a220c6726702972a7c40760045e3b8184e8520070069bc9b3998"
+  },
+  {
+    "path": "dep/Z.ZDB2.pas",
+    "bytes": 195688,
+    "sha256": "cf2527dfdb19aaeac962cbf2742915064efed0364443e0eba169445b69a9eb79"
+  },
+  {
+    "path": "docs/CLI.md",
+    "bytes": 3592,
+    "sha256": "ba45d4947cbd14de73db2ae4cd8f340f15d3989e363ff884eb7790fe9d977d37"
+  },
+  {
+    "path": "docs/DESIGN.md",
+    "bytes": 4398,
+    "sha256": "52f75e134659256b6b40c7466164880b8cb993dfe9ba867d7554ba43458b59ce"
+  },
+  {
+    "path": "docs/MCP_API.md",
+    "bytes": 2979,
+    "sha256": "7e5ddec96d30028b380bb9eca0d81a07a28e47ef50c2ae710b6dbd34c83dece9"
+  },
+  {
+    "path": "docs/PRODUCT.md",
+    "bytes": 2953,
+    "sha256": "4491923cd85a9ec0a0953ac6895ed48a6236d0de0c200a21672f05090388f5d0"
+  },
+  {
+    "path": "docs/UI_DESIGN.md",
+    "bytes": 3559,
+    "sha256": "f10eb6678f3fba02016d8cc85f9bba8aff6457d2d776a59db63d87a81d28ed9a"
+  },
+  {
+    "path": "docs/verification.md",
+    "bytes": 3582,
+    "sha256": "59384e9684d3a1429d07c98a317f354921c8cd7d0c8e23adf1e76a33c3b9c0c8"
+  },
+  {
+    "path": "LICENSE",
+    "bytes": 36474,
+    "sha256": "2bf99766b47824214b129c613de9d4f5032ac040fcd2117bd2fa17734e80edac"
+  },
+  {
+    "path": "LICENSE_OVERVIEW.md",
+    "bytes": 648,
+    "sha256": "0be81ddb5c42439b89222d7f2edbbe6e8c67db32dd53ed135be69bec5c468d93"
+  },
+  {
+    "path": "LICENSES/AGG-2.4.txt",
+    "bytes": 534,
+    "sha256": "5b4da870443fa54a5e3fc29a332054d965e9df3461b20f359ce9f26abaa5b42c"
+  },
+  {
+    "path": "LICENSES/Apache-2.0.txt",
+    "bytes": 11560,
+    "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5"
+  },
+  {
+    "path": "LICENSES/BSD-3-Clause-libwebp.txt",
+    "bytes": 1526,
+    "sha256": "17c029a902ad45a199dfe8e3a1c39305ab28d302b0703360c4a27351a4673dcb"
+  },
+  {
+    "path": "LICENSES/IJG.txt",
+    "bytes": 1842,
+    "sha256": "cbd42ab91ca863ac3001e1659b89048e21ed956c6e7d14a1ba142aa300df2b0f"
+  },
+  {
+    "path": "LICENSES/MIT.txt",
+    "bytes": 1251,
+    "sha256": "843d98e50571b7035d9603b50ed7be520838cf5385644b1c2b0326f67ce3a238"
+  },
+  {
+    "path": "LICENSES/README.md",
+    "bytes": 1337,
+    "sha256": "fec43e751f8a7c3e20e47ecb036a0125bf1cb3439a7d66ae38250b3441860e76"
+  },
+  {
+    "path": "llms.txt",
+    "bytes": 2227,
+    "sha256": "0434071f87acc46b13b2679b196d32cb718df3c1fd8433b8ab57cf45b0b8b586"
+  },
+  {
+    "path": "mcp/zfontstudio-mcp.lpi",
+    "bytes": 4674,
+    "sha256": "84762ab501e6b5939a70eaa7a152db16553dbea847022c49301caa3305f82025"
+  },
+  {
+    "path": "mcp/zfontstudio-mcp.lpr",
+    "bytes": 233,
+    "sha256": "4fe72f7321475e8a2556b5bdf188edbb69e25a65cf24678cccd0b81df90e5640"
+  },
+  {
+    "path": "PLATFORM_COMPATIBILITY.md",
+    "bytes": 1284,
+    "sha256": "6b4dc8e9ecdde81fe3d4d32207fbfa1a1fc32eae5388210b1393fe2244328987"
+  },
+  {
+    "path": "pmmake.pms",
+    "bytes": 2102,
+    "sha256": "32e71f1dbee7ca484c2ddc1aca7c1f2a62def16a68100734a1969a466308ed45"
+  },
+  {
+    "path": "README_en.md",
+    "bytes": 6602,
+    "sha256": "fbd44141178a1b30dfb603853b63f58aa227124bd3c9fb17949a7e0b66eb3fef"
+  },
+  {
+    "path": "README.md",
+    "bytes": 7757,
+    "sha256": "ffbba211f00599d8539ac1ffa6423f405643c36270daa8211beefe04a5286e69"
+  },
+  {
+    "path": "scripts/build.ps1",
+    "bytes": 766,
+    "sha256": "8d9fdf05efa9088f361fbef35409fde66e2f88d5648ea84c1981fb59049b5cb3"
+  },
+  {
+    "path": "scripts/smoke_test.ps1",
+    "bytes": 2488,
+    "sha256": "6155df412b4092fd3bbc6295231970863e4ca3def6829384725000ab7206cc08"
+  },
+  {
+    "path": "source-data/README.md",
+    "bytes": 424,
+    "sha256": "b113c28238c0bc8c8a98ec9df4d91a70c4dfc69652e3c1885025a0a6f8ca163a"
+  },
+  {
+    "path": "src/Z.FontBuilder.Charset.pas",
+    "bytes": 6294,
+    "sha256": "5c463b111d5e2cc08401edf39f4a2049fff9e95bf45f10675951dfef43cc3eb1"
+  },
+  {
+    "path": "src/Z.FontBuilder.Core.pas",
+    "bytes": 7497,
+    "sha256": "30a0c1f5611a1df684701b665a01b5d102183c262f715a02e471978ede524fe2"
+  },
+  {
+    "path": "src/Z.FontBuilder.GDI.pas",
+    "bytes": 9571,
+    "sha256": "23166506c0dbb49a2d05c2e2896279c27b503a490b2e94f846c07d3ada7eea08"
+  },
+  {
+    "path": "src/Z.FontBuilder.JSON.pas",
+    "bytes": 10596,
+    "sha256": "2caef75c477fd3c66e1502f463f3372bc489b2486982d7b2bb88697ca1b6e0e0"
+  },
+  {
+    "path": "src/Z.FontBuilder.Types.pas",
+    "bytes": 6199,
+    "sha256": "163f76d771f104aa0cde3166a6fd910dfe4033ba311bd944fcb27e42237d6e29"
+  },
+  {
+    "path": "src/Z.FontStudio.Form.lfm",
+    "bytes": 46382,
+    "sha256": "6dead55cc5238de0debe0952c915c25e8336027595fc625a05caa0c9d254e5eb"
+  },
+  {
+    "path": "src/Z.FontStudio.Form.pas",
+    "bytes": 58100,
+    "sha256": "27af93bbba4d178088fc32b2f307b1adf160d99a9e2a34124516db8b749370a8"
+  },
+  {
+    "path": "src/Z.FontStudio.MCP.pas",
+    "bytes": 25380,
+    "sha256": "e5f0741624795fa360b80f711f219633e324f4abffab9f2932171ed69cc94be1"
+  },
+  {
+    "path": "src/Z.FontStudio.Service.pas",
+    "bytes": 26246,
+    "sha256": "e5ec1809e3bcccdf1c85817062d9d6ad71cc207e31b352de1ccfca6186f58a93"
+  },
+  {
+    "path": "src/Z.FontStudio.Theme.pas",
+    "bytes": 4529,
+    "sha256": "de6829a2ca1bd3d301df292d8dff9e296e5c656dbf503bae938aed5068e94f8f"
+  },
+  {
+    "path": "src/Z.FontStudio.Types.pas",
+    "bytes": 10975,
+    "sha256": "b12921dcaf76ca123132de581fa7173d8c35b155a38af2f2dcc87180e66e358a"
+  },
+  {
+    "path": "src/Z.FontStudio.UiKit.pas",
+    "bytes": 27786,
+    "sha256": "b9417a68726025fb51fea7d8227330e22b58c3ca69067d9eeb0cdcb91a5e8d38"
+  },
+  {
+    "path": "THIRD_PARTY_NOTICES.md",
+    "bytes": 7338,
+    "sha256": "6a060f5c68a89c025a73fc4d03ca33ec621759885537da4821dcf6e673e03790"
+  }
+]
