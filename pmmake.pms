@@ -56,6 +56,7 @@ project ZFontStudioUI begin
              'src\Z.FontBuilder.JSON.pas',
              'src\Z.FontStudio.Types.pas',
              'src\Z.FontStudio.Service.pas',
+             'src\Z.FontStudio.AsyncBuild.pas',
              'src\Z.FontStudio.Theme.pas',
              'src\Z.FontStudio.UiKit.pas',
              'src\Z.FontStudio.Form.pas';
