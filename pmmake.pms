@@ -1,0 +1,62 @@
+# Z-FontStudio project definition for PascalMake (pmmake).
+# All paths are relative to this script; no drive letters or machine paths.
+# Build: pmmake --dry-run | pmmake | pmmake --build
+
+defaults begin
+  optimize    = 2;
+  debuginfo   = on;
+  modes       = Release;
+  defaultmode = Release;
+  unitpath    = 'src', 'dep';
+  output      = 'demos\lazarus\Binary';
+  intdir      = 'Temp\dcu\ZFontStudio';
+  emitpaths   = off;
+end
+
+project ZFontStudioCli begin
+  kind     = console;
+  apptype  = console;
+  requires = 'FCL';
+  source   = 'cli\zfontstudio-cli.lpr';
+  unit     = 'src\Z.FontBuilder.Types.pas',
+             'src\Z.FontBuilder.Charset.pas',
+             'src\Z.FontBuilder.GDI.pas',
+             'src\Z.FontBuilder.Core.pas',
+             'src\Z.FontBuilder.JSON.pas',
+             'src\Z.FontStudio.Types.pas',
+             'src\Z.FontStudio.Service.pas';
+end
+
+project ZFontStudioMcp begin
+  kind     = console;
+  apptype  = console;
+  requires = 'FCL';
+  source   = 'mcp\zfontstudio-mcp.lpr';
+  intdir   = 'Temp\dcu\ZFontStudioMcp';
+  unit     = 'src\Z.FontBuilder.Types.pas',
+             'src\Z.FontBuilder.Charset.pas',
+             'src\Z.FontBuilder.GDI.pas',
+             'src\Z.FontBuilder.Core.pas',
+             'src\Z.FontBuilder.JSON.pas',
+             'src\Z.FontStudio.Types.pas',
+             'src\Z.FontStudio.Service.pas',
+             'src\Z.FontStudio.MCP.pas';
+end
+
+project ZFontStudioUI begin
+  kind     = lcl;
+  apptype  = gui;
+  requires = 'LCL', 'LazUtils', 'FCL';
+  source   = 'demos\lazarus\_352_ZFontStudio\zfontstudio.lpr';
+  intdir   = 'Temp\dcu\ZFontStudioUI';
+  unit     = 'src\Z.FontBuilder.Types.pas',
+             'src\Z.FontBuilder.Charset.pas',
+             'src\Z.FontBuilder.GDI.pas',
+             'src\Z.FontBuilder.Core.pas',
+             'src\Z.FontBuilder.JSON.pas',
+             'src\Z.FontStudio.Types.pas',
+             'src\Z.FontStudio.Service.pas',
+             'src\Z.FontStudio.Theme.pas',
+             'src\Z.FontStudio.UiKit.pas',
+             'src\Z.FontStudio.Form.pas';
+end
