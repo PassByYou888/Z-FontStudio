@@ -65,6 +65,7 @@ type
     lblSizeUnit: TLabel;
     lblCharsetLabel: TLabel;
     cmbCharset: TComboBox;
+    tgEmoji: TFSToggle;
     lblEffectsLabel: TLabel;
     tgAA: TFSToggle;
     tgBeautify: TFSToggle;
@@ -535,6 +536,7 @@ begin
   edtSize.Enabled := not Busy;
   cmbPreset.Enabled := not Busy;
   cmbCharset.Enabled := not Busy;
+  tgEmoji.Enabled := not Busy;
   tgAA.Enabled := not Busy;
   tgBeautify.Enabled := not Busy;
   tgBold.Enabled := not Busy;
@@ -649,8 +651,8 @@ function TZFontStudioForm.CharsetIndexForPreset(const p: TFontPreset): Integer;
 begin
   if p.QuickSample then Result := 4
   else if p.CharsetCore then Result := 0
-  else if p.CharsetGBK then Result := 2
-  else if p.CharsetFULL then Result := 3
+  else if p.CharsetFULL then Result := 2
+  else if p.CharsetGBK and (not p.CharsetASCII) then Result := 3
   else Result := 1;
 end;
 
@@ -674,15 +676,17 @@ begin
   Result.Bold := tgBold.Checked;
   Result.Italic := tgItalic.Checked;
   case cmbCharset.ItemIndex of
-    0: mode := 'core';
-    1: mode := 'ascii';
-    2: mode := 'gbk';
-    3: mode := 'full';
+    0: mode := 'chinese';
+    1: mode := 'english';
+    2: mode := 'all';
+    3: mode := 'gbk';
     4: mode := 'sample';
   else
-    mode := 'core';
+    mode := 'chinese';
   end;
   PresetSetCharsetMode(Result, mode);
+  Result.CharsetEmoji := tgEmoji.Checked;
+  if Result.QuickSample then Result.CharsetEmoji := False;
   Result.Builtin := False;
 end;
 
@@ -741,6 +745,7 @@ begin
     tgBold.Checked := p.Bold;
     tgItalic.Checked := p.Italic;
     cmbCharset.ItemIndex := CharsetIndexForPreset(p);
+    tgEmoji.Checked := p.CharsetEmoji;
   finally
     FUpdatingUi := False;
   end;
@@ -842,7 +847,7 @@ begin
     2:
       begin
         lblPageTitle.Caption := '构建预设';
-        lblPageSub.Caption := '可复用的字体参数：6 套内置预设 + 用户自定义预设';
+        lblPageSub.Caption := '可复用的字体参数：9 套内置预设 + 用户自定义预设';
       end;
     3:
       begin
@@ -1003,6 +1008,17 @@ end;
 procedure TZFontStudioForm.cmbCharsetChange(Sender: TObject);
 begin
   if FUpdatingUi then Exit;
+  { English and sample are pure ASCII defaults; the Emoji switch stays an
+    independent option and can still be re-enabled by the user afterwards. }
+  if (cmbCharset.ItemIndex = 1) or (cmbCharset.ItemIndex = 3) or (cmbCharset.ItemIndex = 4) then
+  begin
+    FUpdatingUi := True;
+    try
+      tgEmoji.Checked := False;
+    finally
+      FUpdatingUi := False;
+    end;
+  end;
   RefreshCurrentPresetUi;
 end;
 
@@ -1062,10 +1078,33 @@ begin
   secondH := Max(15, Min(24, Round(p.FontSize * 0.46)));
   thirdH := Max(14, Min(20, Round(p.FontSize * 0.4)));
 
-  s1 := FSDefaultSampleText;
-  s2 := 'Z-FontStudio · 0123456789';
-  s3 := '中文符号：，。！？【】《》“”·—…';
-  s4 := 'Symbols: ★ ☆ ♥ ♫ ☎ ✉ ✓ ☀ ☁';
+  if p.CharsetASCII and (not p.CharsetCore) and (not p.CharsetGBK) and (not p.CharsetFULL) then
+  begin
+    s1 := 'Z-FontStudio · Clear & Sharp';
+    s2 := 'abcdefghijklmnopqrstuvwxyz';
+    s3 := 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    s4 := '0123456789 !@#$%^&*()_+-=[]{};:,.<>/?';
+  end
+  else if p.CharsetFULL then
+  begin
+    s1 := FSDefaultSampleText;
+    s2 := 'Z-FontStudio · 0123456789 · 日本語かな · 한국어';
+    s3 := '中文符号：，。！？【】《》“”·—… · देवनागरी';
+    if p.CharsetEmoji then
+      s4 := 'Symbols: ★ ☆ ♥ ♫ ☎ ✉ ✓ ☀ ☁'
+    else
+      s4 := 'All BMP scripts · 中文 / English / 日本語 / 한국어 / संस्कृत';
+  end
+  else
+  begin
+    s1 := FSDefaultSampleText;
+    s2 := 'Z-FontStudio · 0123456789';
+    s3 := '中文符号：，。！？【】《》“”·—…';
+    if p.CharsetEmoji then
+      s4 := 'Symbols: ★ ☆ ♥ ♫ ☎ ✉ ✓ ☀ ☁'
+    else
+      s4 := '中文简体 + 繁体 · 英文与符号 · 无 Emoji';
+  end;
 
   styles := [];
   if p.Bold then styles := styles + [fsBold];
@@ -1122,7 +1161,7 @@ begin
   end;
   p := GetUiPreset;
   outDir := CurrentOutDirAbsolute;
-  LogLine(Format('开始后台构建：%s · %d pt · %s · AA=%s · 美化=%s', [FSelectedFont, p.FontSize, UpperCase(PresetCharsetMode(p)), BoolToStr(p.Antialias, True), BoolToStr(p.Beautify, True)]));
+  LogLine(Format('开始后台构建：%s · %d pt · %s · Emoji=%s · AA=%s · 美化=%s', [FSelectedFont, p.FontSize, UpperCase(PresetCharsetMode(p)), BoolToStr(p.CharsetEmoji, True), BoolToStr(p.Antialias, True), BoolToStr(p.Beautify, True)]));
   names := TStringList.Create;
   try
     names.Add(FSelectedFont);
@@ -1157,7 +1196,7 @@ begin
     end;
     p := GetUiPreset;
     outDir := CurrentOutDirAbsolute;
-    LogLine(Format('开始后台批量构建：%d 个字体 · %d pt · %s · 并行子进程最多 3 个', [names.Count, p.FontSize, UpperCase(PresetCharsetMode(p))]));
+    LogLine(Format('开始后台批量构建：%d 个字体 · %d pt · %s · Emoji=%s · 并行子进程最多 3 个', [names.Count, p.FontSize, UpperCase(PresetCharsetMode(p)), BoolToStr(p.CharsetEmoji, True)]));
     StartBuildJob(names, p, outDir, False);
   finally
     names.Free;
@@ -1871,10 +1910,10 @@ begin
 
   { populate charset combo }
   cmbCharset.Items.Clear;
-  cmbCharset.Items.Add('CORE · 中文 + 中文符号 + 英文 + 英文符号 + Emoji');
-  cmbCharset.Items.Add('ASCII · 95 个英文可打印字符');
-  cmbCharset.Items.Add('GBK · 经典宽字符集');
-  cmbCharset.Items.Add('FULL · 全 BMP 字符');
+  cmbCharset.Items.Add('中文简繁 · 简体+繁体 + 英文与符号');
+  cmbCharset.Items.Add('纯英文 · 95 个英文可打印字符');
+  cmbCharset.Items.Add('全部字体 · 中/英/日/梵/韩等全 BMP');
+  cmbCharset.Items.Add('GBK · 经典宽字符集（旧）');
   cmbCharset.Items.Add('快速示例 · ASCII 95（冒烟验证）');
 
   lbFonts.Style := lbOwnerDrawFixed;
@@ -1904,7 +1943,7 @@ begin
   edtAssetDir.Text := Trim(edtOut.Text);
 
   FUpdatingUi := False;
-  LogLine('Z-FontStudio 1.1.0 启动 · 引擎 Z-FontBuilder 1.1.1 · FPC 3.2.2 / LCL');
+  LogLine('Z-FontStudio ' + FSAppVersion + ' 启动 · 引擎 Z-FontBuilder ' + FBAppVersion + ' · FPC 3.2.2 / LCL');
   LogLine('主题：' + IfThen(FSettings.ThemeDark, '深色 · Midnight Indigo', '浅色 · Flux Workbench'));
   LogLine(Format('已加载 %d 套构建预设 · 输出目录 %s · 资产 %d', [Length(FPresets), Trim(edtOut.Text), Length(FAssets)]));
   badgeLogStatus.Caption := 'READY';

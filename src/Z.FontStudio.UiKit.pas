@@ -888,7 +888,7 @@ begin
     trackColor := CurrentTheme.Accent
   else
     trackColor := CurrentTheme.BorderStrong;
-  if not Enabled then
+  if not Enabled and not FChecked then
     trackColor := CurrentTheme.Border;
 
   Canvas.Pen.Style := psClear;
@@ -901,7 +901,7 @@ begin
     knobColor := CurrentTheme.OnAccent
   else
     knobColor := CurrentTheme.Surface;
-  if not Enabled then
+  if not Enabled and not FChecked then
     knobColor := CurrentTheme.SurfaceAlt;
   Canvas.Brush.Color := knobColor;
   Canvas.Ellipse(

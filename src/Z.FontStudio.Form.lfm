@@ -67,7 +67,7 @@ object ZFontStudioForm: TZFontStudioForm
       Width = 170
       Height = 16
       AutoSize = False
-      Caption = 'FONT STUDIO · 1.1.0'
+      Caption = 'FONT STUDIO · 1.2.0'
       Font.Height = -11
       Font.Quality = fqCleartypeNatural
       ParentFont = False
@@ -232,7 +232,7 @@ object ZFontStudioForm: TZFontStudioForm
       Alignment = taCenter
       Anchors = [akLeft, akBottom]
       AutoSize = False
-      Caption = 'v1.1.0'
+      Caption = 'v1.2.0'
       Font.Height = -11
       Font.Quality = fqCleartypeNatural
       ParentFont = False
@@ -424,7 +424,7 @@ object ZFontStudioForm: TZFontStudioForm
         Top = 14
         Width = 88
         Height = 24
-        Caption = 'CORE'
+        Caption = 'CHINESE'
         Tone = tnTeal
         TabOrder = 0
       end
@@ -518,7 +518,7 @@ object ZFontStudioForm: TZFontStudioForm
       end
       object lblCharsetLabel: TLabel
         Left = 22
-        Top = 220
+        Top = 218
         Width = 120
         Height = 16
         AutoSize = False
@@ -531,16 +531,26 @@ object ZFontStudioForm: TZFontStudioForm
       end
       object cmbCharset: TComboBox
         Left = 22
-        Top = 238
+        Top = 235
         Width = 348
         Height = 30
         Style = csDropDownList
         TabOrder = 0
         OnChange = cmbCharsetChange
       end
+      object tgEmoji: TFSToggle
+        Left = 22
+        Top = 270
+        Width = 348
+        Height = 30
+        Caption = '包含 Emoji（BMP 符号区）'
+        Checked = True
+        TabOrder = 0
+        OnChange = tgOptionChange
+      end
       object lblEffectsLabel: TLabel
         Left = 22
-        Top = 282
+        Top = 310
         Width = 120
         Height = 16
         AutoSize = False
@@ -553,7 +563,7 @@ object ZFontStudioForm: TZFontStudioForm
       end
       object tgAA: TFSToggle
         Left = 22
-        Top = 302
+        Top = 328
         Width = 164
         Height = 30
         Caption = '抗锯齿 AA'
@@ -563,7 +573,7 @@ object ZFontStudioForm: TZFontStudioForm
       end
       object tgBeautify: TFSToggle
         Left = 206
-        Top = 302
+        Top = 328
         Width = 170
         Height = 30
         Caption = '锐利美化'
@@ -573,7 +583,7 @@ object ZFontStudioForm: TZFontStudioForm
       end
       object tgBold: TFSToggle
         Left = 22
-        Top = 336
+        Top = 362
         Width = 164
         Height = 30
         Caption = '粗体 Bold'
@@ -582,7 +592,7 @@ object ZFontStudioForm: TZFontStudioForm
       end
       object tgItalic: TFSToggle
         Left = 206
-        Top = 336
+        Top = 362
         Width = 170
         Height = 30
         Caption = '斜体 Italic'
@@ -591,9 +601,9 @@ object ZFontStudioForm: TZFontStudioForm
       end
       object lblSharpenHint: TLabel
         Left = 22
-        Top = 372
+        Top = 398
         Width = 348
-        Height = 34
+        Height = 32
         AutoSize = False
         Caption = '锐利美化：4×4 盒式降采样 + smoothstep 收紧边缘，生成后边缘清晰不朦胧。'
         Font.Height = -12
@@ -605,14 +615,14 @@ object ZFontStudioForm: TZFontStudioForm
       end
       object sepBuild2: TFSCardPanel
         Left = 22
-        Top = 416
+        Top = 438
         Width = 348
         Height = 1
         TabOrder = 0
       end
       object lblOutLabel: TLabel
         Left = 22
-        Top = 430
+        Top = 450
         Width = 120
         Height = 16
         AutoSize = False
@@ -625,7 +635,7 @@ object ZFontStudioForm: TZFontStudioForm
       end
       object shellOut: TFSCardPanel
         Left = 22
-        Top = 448
+        Top = 466
         Width = 306
         Height = 32
         Radius = 9
@@ -643,7 +653,7 @@ object ZFontStudioForm: TZFontStudioForm
       end
       object btnBrowseOutDir: TFSFlatBtn
         Left = 334
-        Top = 448
+        Top = 466
         Width = 36
         Height = 32
         IconKind = ikFolder
@@ -654,7 +664,7 @@ object ZFontStudioForm: TZFontStudioForm
       end
       object lblOutHint: TLabel
         Left = 22
-        Top = 484
+        Top = 502
         Width = 348
         Height = 18
         AutoSize = False
@@ -667,7 +677,7 @@ object ZFontStudioForm: TZFontStudioForm
       end
       object btnBuild: TFSFlatBtn
         Left = 22
-        Top = 514
+        Top = 524
         Width = 218
         Height = 42
         Caption = '构建 .zFont'
@@ -679,7 +689,7 @@ object ZFontStudioForm: TZFontStudioForm
       end
       object btnBatch: TFSFlatBtn
         Left = 248
-        Top = 514
+        Top = 524
         Width = 122
         Height = 42
         Caption = '构建所选'
@@ -691,7 +701,7 @@ object ZFontStudioForm: TZFontStudioForm
       end
       object btnSelfCheck: TFSFlatBtn
         Left = 22
-        Top = 566
+        Top = 574
         Width = 218
         Height = 36
         Caption = '运行端到端自检'
@@ -703,7 +713,7 @@ object ZFontStudioForm: TZFontStudioForm
       end
       object btnCancelBuild: TFSFlatBtn
         Left = 248
-        Top = 566
+        Top = 574
         Width = 122
         Height = 36
         Caption = '取消构建'
@@ -716,7 +726,7 @@ object ZFontStudioForm: TZFontStudioForm
       end
       object pbBuild: TProgressBar
         Left = 22
-        Top = 614
+        Top = 620
         Width = 348
         Height = 6
         Max = 100
@@ -726,11 +736,11 @@ object ZFontStudioForm: TZFontStudioForm
       end
       object lblBuildStatus: TLabel
         Left = 22
-        Top = 628
+        Top = 632
         Width = 348
         Height = 34
         AutoSize = False
-        Caption = '就绪：选择字体与预设，点击「构建 .zFont」开始。'
+        Caption = '就绪：选择字体与字符集，点击「构建 .zFont」开始。'
         Font.Height = -12
         Font.Quality = fqCleartypeNatural
         ParentFont = False
@@ -744,7 +754,7 @@ object ZFontStudioForm: TZFontStudioForm
         Width = 348
         Height = 18
         AutoSize = False
-        Caption = '引擎 Z-FontBuilder 1.1.1 · 纯 FPC + Windows GDI'
+        Caption = '引擎 Z-FontBuilder 1.2.0 · 纯 FPC + Windows GDI'
         Font.Height = -11
         Font.Quality = fqCleartypeNatural
         ParentFont = False
@@ -820,7 +830,7 @@ object ZFontStudioForm: TZFontStudioForm
         Width = 440
         Height = 36
         AutoSize = False
-        Caption = 'CORE · 36 pt · AA + 锐利美化'
+        Caption = '中文简繁 · 36 pt · AA + 锐利美化'
         Font.Height = -12
         Font.Quality = fqCleartypeNatural
         ParentFont = False
@@ -1249,7 +1259,7 @@ object ZFontStudioForm: TZFontStudioForm
         Width = 320
         Height = 18
         AutoSize = False
-        Caption = '内置 6 套 · 支持保存自定义预设'
+        Caption = '内置 9 套 · 支持保存自定义预设'
         Font.Height = -12
         Font.Quality = fqCleartypeNatural
         ParentFont = False
@@ -1328,7 +1338,7 @@ object ZFontStudioForm: TZFontStudioForm
         Width = 620
         Height = 28
         AutoSize = False
-        Caption = 'CORE 锐利标准'
+        Caption = '中文简繁 锐利标准'
         Font.Height = -18
         Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
@@ -1380,9 +1390,9 @@ object ZFontStudioForm: TZFontStudioForm
       object badgePresetCharset: TFSBadge
         Left = 268
         Top = 104
-        Width = 320
+        Width = 500
         Height = 26
-        Caption = 'CORE · 中英文 + Emoji'
+        Caption = '中文简繁 · 简繁汉字/英文/符号 · 含 Emoji'
         Tone = tnNeutral
         TabOrder = 0
       end
