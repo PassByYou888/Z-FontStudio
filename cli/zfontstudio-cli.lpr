@@ -99,7 +99,7 @@ end;
 
 procedure PrintUsage;
 begin
-  Writeln('Z-FontStudio 1.1.0 - 字库构建与预览工作台 CLI');
+  Writeln(FSAppName + ' ' + FSAppVersion + ' - 字库构建与预览工作台 CLI');
   Writeln('用法: zfontstudio-cli <命令> [选项] [--json]');
   Writeln('');
   Writeln('命令:');
@@ -118,7 +118,8 @@ begin
   Writeln('构建选项（覆盖预设/默认参数）:');
   Writeln('  --preset=<id|name>   --size=<4..512>   --out=<dir>   --overwrite');
   Writeln('  --aa=0/1  --beautify=0/1  --sharp=0/1  --bold  --italic');
-  Writeln('  --charset=core|ascii|gbk|full|sample  --core=0/1 --ascii=0/1 --gbk=0/1 --full=0/1 --sample');
+  Writeln('  --charset=chinese|english|all|gbk|sample  --emoji=0/1');
+  Writeln('    （兼容旧别名：core=chinese, ascii=english, full=all；也可用 --core/--ascii/--gbk/--full/--sample）');
   Writeln('');
   Writeln('预览选项: --text="示例文字" --width=960 --height=420 --theme=light|dark --out=<png>');
   Writeln('预设选项: --name=<名称> --desc=<描述> --id=<id> --preset=<基础预设>');
@@ -147,6 +148,7 @@ begin
   if cli.HasOpt('ascii') then p.CharsetASCII := cli.BoolOpt('ascii', p.CharsetASCII);
   if cli.HasOpt('gbk') then p.CharsetGBK := cli.BoolOpt('gbk', p.CharsetGBK);
   if cli.HasOpt('full') then p.CharsetFULL := cli.BoolOpt('full', p.CharsetFULL);
+  if cli.HasOpt('emoji') then p.CharsetEmoji := cli.BoolOpt('emoji', p.CharsetEmoji);
   if cli.HasOpt('sample') then
     begin
       PresetSetCharsetMode(p, 'sample');

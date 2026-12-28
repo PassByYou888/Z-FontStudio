@@ -297,6 +297,7 @@ begin
     if OptionCharsetCount(PresetOption('probe', p)) = 0 then
       begin
         p.CharsetCore := True;
+        p.CharsetEmoji := True;
         p.QuickSample := False;
       end;
     ForceDirectories(UserPresetsDir);
@@ -386,6 +387,7 @@ begin
     ',"ascii":' + LowerCase(BoolText(p.CharsetASCII)) +
     ',"gbk":' + LowerCase(BoolText(p.CharsetGBK)) +
     ',"full":' + LowerCase(BoolText(p.CharsetFULL)) +
+    ',"emoji":' + LowerCase(BoolText(p.CharsetEmoji)) +
     ',"quick_sample":' + LowerCase(BoolText(p.QuickSample)) +
     ',"charset":' + JsonQuote(PresetCharsetMode(p)) +
     ',"requested_chars":' + IntToStr(chars) +
@@ -701,7 +703,7 @@ begin
     ',"version":' + JsonQuote(FSAppVersion) +
     ',"engine_version":' + JsonQuote(FBAppVersion) +
     ',"platform":"Windows x64 GDI"' +
-    ',"features":["font_build","batch_build","font_scan","zfont_inspect","zfont_preview_render","presets","mcp","cli","lcl_ui"]}';
+    ',"features":["font_build","batch_build","font_scan","zfont_inspect","zfont_preview_render","presets","mcp","cli","lcl_ui","charset_chinese_simplified_traditional","charset_english","charset_all_bmp","emoji_toggle"]}';
 end;
 
 function UserPresetsJSON: string;
@@ -789,6 +791,9 @@ begin
     p.FontSize := 24;
     p.CharsetCore := False;
     p.CharsetASCII := True;
+    p.CharsetGBK := False;
+    p.CharsetFULL := False;
+    p.CharsetEmoji := False;
     p.QuickSample := True;
     buildOK := BuildWithPreset(fontName, p, dir, True, a, elapsed);
     inspectOK := False;

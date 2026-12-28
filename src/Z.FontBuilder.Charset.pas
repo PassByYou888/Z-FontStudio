@@ -10,28 +10,39 @@ interface
 uses
   SysUtils, Classes, Z.Core, Z.PascalStrings, Z.UPascalStrings, Z.UnicodeMixedLib, Z.FastGBK, Z.MemoryRaster, Z.FontBuilder.Types;
 
-{ Curated charset predicate (CORE):
+{ Curated charset predicates.
+  Chinese mode (historically called CORE):
     - printable ASCII 0x20..0x7E (English letters, digits, punctuation);
-    - Chinese hanzi: CJK Unified Ideographs U+4E00..U+9FFF (the GBK-level
-      common Chinese range, ~21k characters; rare Ext-A / non-BMP Ext-B+
-      ideographs are omitted to keep the atlas small);
-    - Chinese punctuation / full-width symbols (CJK punctuation, full-width forms,
-      common Chinese punctuation and a few unit/currency symbols);
-    - BMP emoji / symbol blocks (arrows, technical, geometric shapes,
-      miscellaneous symbols, dingbats, symbols-and-arrows).
-  Kana, hangul, Greek, Cyrillic and other scripts are intentionally omitted.
+    - Chinese Simplified + Traditional common Hanzi: CJK Unified Ideographs
+      U+4E00..U+9FFF (the unified block used by both GB2312 and Big5);
+    - Chinese punctuation / full-width symbols and common English punctuation;
+  Emoji/symbol blocks are kept separate and controlled by CharsetEmoji.
+  English mode is the 95 printable ASCII characters only.
+  ALL mode covers all valid BMP text scalars (excluding control characters,
+  UTF-16 surrogates and noncharacters), including kana, Hangul, Devanagari and
+  other scripts; emoji blocks are filtered out when CharsetEmoji is False.
   Note: the .zFont table is indexed by 16-bit UTF-16 code units (0..$FFFF),
   so supplementary-plane emoji (U+1F000+) cannot be stored in this format. }
+function IsVisibleAsciiChar(const c: USystemChar): Boolean;
+function IsChineseChar(const c: USystemChar): Boolean;
+function IsChineseSymbol(const c: USystemChar): Boolean;
+function IsEmojiChar(const c: USystemChar): Boolean;
+function IsAllBmpChar(const c: USystemChar): Boolean;
+
+{ Legacy predicate names retained for source compatibility.  IsCoreChar is
+  the old "Chinese + English + symbols + emoji" predicate; new code should
+  use the narrower predicates above together with opt.CharsetEmoji. }
 function IsCoreChar(const c: USystemChar): Boolean;
 function IsCoreChinese(const c: USystemChar): Boolean;
 function IsCoreSymbol(const c: USystemChar): Boolean;
 function IsCoreEmoji(const c: USystemChar): Boolean;
 
-{ Enumerate BMP code points 0..$FFFF for the selected charsets.
-  GenerateCharListEx is the current form: ASCII is the printable 0x20..0x7E
-  probe set; CORE is the curated Chinese/English/symbol/emoji set; GBK and
-  FULL keep the original wildcard behaviour for legacy command lines.
+{ Enumerate BMP code points 0..$FFFF for the selected modes.
+  GenerateCharListEx2 is the explicit form with an independent emoji switch.
+  GenerateCharListEx keeps its legacy 4-flag signature (CORE historically
+  included emoji; FULL includes every BMP scalar).
   GenerateCharList keeps its 3-flag legacy signature (ASCII / GBK / FULL). }
+function GenerateCharListEx2(ascii_, core_, gbk_, full_, emoji_: Boolean): TUArrayChar;
 function GenerateCharListEx(ascii_, core_, gbk_, full_: Boolean): TUArrayChar;
 function GenerateCharList(ascii_, gbk_, full_: Boolean): TUArrayChar;
 function GenerateCharListForOption(const opt: TFontBuildOption): TUArrayChar;
@@ -54,18 +65,19 @@ begin
   Result := (u >= $20) and (u <= $7E);
 end;
 
-function IsCoreChinese(const c: USystemChar): Boolean;
+function IsChineseChar(const c: USystemChar): Boolean;
 var
   u: Integer;
 begin
-  { The common GBK-level CJK Unified block.  A pure Unicode range check keeps
-    the curated charset independent of any external GBK dictionary payload,
-    so CLI / MCP / LCL workbench produce identical char lists out of the box. }
+  { CJK Unified Ideographs covers the common Simplified and Traditional Hanzi
+    sets (GB2312 / Big5 both map into this block).  A pure Unicode range check
+    keeps the curated charset independent of any external GBK dictionary, so
+    CLI / MCP / LCL workbench produce identical char lists out of the box. }
   u := Ord(c);
   Result := (u >= $4E00) and (u <= $9FFF);
 end;
 
-function IsCoreSymbol(const c: USystemChar): Boolean;
+function IsChineseSymbol(const c: USystemChar): Boolean;
 var
   u: Integer;
 begin
@@ -74,14 +86,14 @@ begin
     (u = $00A5) or (u = $00B0) or (u = $00B1) or (u = $00B7) or (u = $00D7) or (u = $00F7) or
     ((u >= $2010) and (u <= $2027)) or   { dashes, quotes, ellipsis, bullet }
     ((u >= $2030) and (u <= $205E)) or   { per-mille, prime, reference marks, ... }
-    ((u >= $2100) and (u <= $214F)) or   { letterlike symbols: ℃ ℉ № ℃ ™ ... }
+    ((u >= $2100) and (u <= $214F)) or   { letterlike symbols: ℃ ℉ № ™ ... }
     ((u >= $3000) and (u <= $303F)) or   { CJK symbols and punctuation }
     ((u >= $FE30) and (u <= $FE4F)) or   { CJK compatibility forms }
     ((u >= $FF01) and (u <= $FF5E)) or   { full-width ASCII variants }
     ((u >= $FFE0) and (u <= $FFE6));     { full-width currency symbols }
 end;
 
-function IsCoreEmoji(const c: USystemChar): Boolean;
+function IsEmojiChar(const c: USystemChar): Boolean;
 var
   u: Integer;
 begin
@@ -99,12 +111,42 @@ begin
     ((u >= $2B00) and (u <= $2BFF));     { misc symbols and arrows: star, circles, squares }
 end;
 
-function IsCoreChar(const c: USystemChar): Boolean;
+function IsAllBmpChar(const c: USystemChar): Boolean;
+var
+  u: Integer;
 begin
-  Result := IsVisibleAsciiChar(c) or IsCoreChinese(c) or IsCoreSymbol(c) or IsCoreEmoji(c);
+  { All valid BMP scalar values that can carry visible text:
+    printable ASCII, Latin-1 supplement printable range and the two large
+    BMP planes excluding UTF-16 surrogates and the U+FFFE/U+FFFF noncharacters.
+    This includes CJK Ext-A, kana, Hangul, Devanagari (Sanskrit), Thai, Arabic,
+    Cyrillic, Greek, etc. }
+  u := Ord(c);
+  Result := ((u >= $20) and (u <= $7E)) or
+    ((u >= $A0) and (u <= $D7FF)) or
+    ((u >= $E000) and (u <= $FFFD));
 end;
 
-function GenerateCharListEx(ascii_, core_, gbk_, full_: Boolean): TUArrayChar;
+function IsCoreChar(const c: USystemChar): Boolean;
+begin
+  Result := IsVisibleAsciiChar(c) or IsChineseChar(c) or IsChineseSymbol(c) or IsEmojiChar(c);
+end;
+
+function IsCoreChinese(const c: USystemChar): Boolean;
+begin
+  Result := IsChineseChar(c);
+end;
+
+function IsCoreSymbol(const c: USystemChar): Boolean;
+begin
+  Result := IsChineseSymbol(c);
+end;
+
+function IsCoreEmoji(const c: USystemChar): Boolean;
+begin
+  Result := IsEmojiChar(c);
+end;
+
+function GenerateCharListEx2(ascii_, core_, gbk_, full_, emoji_: Boolean): TUArrayChar;
 var
   i, j: Integer;
   c: USystemChar;
@@ -118,11 +160,16 @@ begin
       ok := False;
       if ascii_ and IsVisibleAsciiChar(c) then
           ok := True;
-      if core_ and IsCoreChar(c) then
+      if core_ and (IsVisibleAsciiChar(c) or IsChineseChar(c) or IsChineseSymbol(c)) then
           ok := True;
-      { legacy GBK/FULL stay as broad as the original tool; only used when
-        CORE is off so the new default never falls back to the full BMP set. }
-      if (not core_) and (gbk_ or full_) and IfGBKChar(c, False, gbk_, full_) then
+      if gbk_ and IfGBKChar(c, False, True, False) then
+          ok := True;
+      if full_ and IsAllBmpChar(c) then
+        begin
+          if emoji_ or (not IsEmojiChar(c)) then
+              ok := True;
+        end;
+      if emoji_ and IsEmojiChar(c) then
           ok := True;
       if ok then
         begin
@@ -133,14 +180,21 @@ begin
   SetLength(Result, j);
 end;
 
+function GenerateCharListEx(ascii_, core_, gbk_, full_: Boolean): TUArrayChar;
+begin
+  { Legacy signature: CORE included BMP emoji; FULL covered all BMP scalars. }
+  Result := GenerateCharListEx2(ascii_, core_, gbk_, full_, core_ or full_);
+end;
+
 function GenerateCharList(ascii_, gbk_, full_: Boolean): TUArrayChar;
 begin
-  Result := GenerateCharListEx(ascii_, False, gbk_, full_);
+  Result := GenerateCharListEx2(ascii_, False, gbk_, full_, full_);
 end;
 
 function GenerateCharListForOption(const opt: TFontBuildOption): TUArrayChar;
 begin
-  Result := GenerateCharListEx(opt.CharsetASCII, opt.CharsetCore, opt.CharsetGBK, opt.CharsetFULL);
+  Result := GenerateCharListEx2(opt.CharsetASCII, opt.CharsetCore, opt.CharsetGBK,
+    opt.CharsetFULL, opt.CharsetEmoji);
 end;
 
 function GenerateVisibleAsciiChars: TUArrayChar;

@@ -12,7 +12,7 @@ uses
 
 const
   FBAppName = 'Z-FontBuilder';
-  FBAppVersion = '1.1.1';
+  FBAppVersion = '1.2.0';
   FBFontExt = '.zFont';
   FBMinSize = 4;
   FBMaxSize = 512;
@@ -27,12 +27,19 @@ type
                  chain (Antialias32 + bilinear Scale).  The result keeps the
                  anti-aliased edge but removes the grey halo that made old AA
                  fonts look foggy once sampled linearly.  On by default.
-    CharsetCore: curated text charset - printable ASCII (English letters,
-                 digits, punctuation), GBK Chinese hanzi, Chinese punctuation
-                 and full-width symbols, plus BMP emoji symbols.  Other
-                 scripts (kana, hangul, Greek, Cyrillic, ...) are omitted.
-    CharsetASCII / CharsetGBK / CharsetFULL : legacy 8-argument command line flags
-                 preserved for batch compatibility. }
+    CharsetCore: Chinese Simplified + Traditional curated text charset:
+                 CJK Unified Ideographs U+4E00..U+9FFF (common simplified and
+                 traditional Hanzi), Chinese punctuation / full-width symbols,
+                 printable ASCII 0x20..0x7E and common English punctuation.
+                 Emoji is controlled independently by CharsetEmoji.
+    CharsetASCII: pure English mode - printable ASCII 0x20..0x7E only.
+    CharsetGBK : legacy GBK compatibility charset.
+    CharsetFULL: all valid BMP text characters (Chinese, English, Japanese,
+                 Devanagari/Sanskrit, Hangul, ...); emoji blocks are filtered
+                 out when CharsetEmoji is False.
+    CharsetEmoji: independent switch for BMP emoji/symbol blocks.  It can be
+                 combined with any charset mode.  Default is True for the
+                 Chinese and ALL modes and False for English/GBK/sample. }
   TFontBuildOption = record
     FontName: string;
     FontSize: Integer;
@@ -44,6 +51,7 @@ type
     CharsetCore: Boolean;
     CharsetGBK: Boolean;
     CharsetFULL: Boolean;
+    CharsetEmoji: Boolean;
   end;
 
   TFontBuildResult = record
@@ -58,6 +66,7 @@ type
 function DefaultFontBuildOption: TFontBuildOption;
 function MakeFontBuildOption(const fontName: string; size: Integer; aa, bold, italic, ascii_, gbk_, full_: Boolean): TFontBuildOption;
 function MakeFontBuildOptionEx(const fontName: string; size: Integer; aa, beautify, bold, italic, ascii_, core_, gbk_, full_: Boolean): TFontBuildOption;
+function MakeFontBuildOptionEx2(const fontName: string; size: Integer; aa, beautify, bold, italic, ascii_, core_, gbk_, full_, emoji_: Boolean): TFontBuildOption;
 function OptionValid(const opt: TFontBuildOption): Boolean;
 function OptionErrorText(const opt: TFontBuildOption): string;
 function OptionCharsetCount(const opt: TFontBuildOption): Integer;
@@ -80,9 +89,10 @@ begin
   Result.CharsetCore := True;
   Result.CharsetGBK := False;
   Result.CharsetFULL := False;
+  Result.CharsetEmoji := True;
 end;
 
-function MakeFontBuildOptionEx(const fontName: string; size: Integer; aa, beautify, bold, italic, ascii_, core_, gbk_, full_: Boolean): TFontBuildOption;
+function MakeFontBuildOptionEx2(const fontName: string; size: Integer; aa, beautify, bold, italic, ascii_, core_, gbk_, full_, emoji_: Boolean): TFontBuildOption;
 begin
   Result.FontName := fontName;
   Result.FontSize := size;
@@ -94,12 +104,22 @@ begin
   Result.CharsetCore := core_;
   Result.CharsetGBK := gbk_;
   Result.CharsetFULL := full_;
+  Result.CharsetEmoji := emoji_;
+end;
+
+function MakeFontBuildOptionEx(const fontName: string; size: Integer; aa, beautify, bold, italic, ascii_, core_, gbk_, full_: Boolean): TFontBuildOption;
+begin
+  { Legacy 9-argument form: CORE and FULL historically included BMP emoji,
+    while pure ASCII and legacy GBK did not. }
+  Result := MakeFontBuildOptionEx2(fontName, size, aa, beautify, bold, italic,
+    ascii_, core_, gbk_, full_, core_ or full_);
 end;
 
 function MakeFontBuildOption(const fontName: string; size: Integer; aa, bold, italic, ascii_, gbk_, full_: Boolean): TFontBuildOption;
 begin
   { legacy 8-switch form: no curated core charset, beautify still defaults on }
-  Result := MakeFontBuildOptionEx(fontName, size, aa, True, bold, italic, ascii_, False, gbk_, full_);
+  Result := MakeFontBuildOptionEx2(fontName, size, aa, True, bold, italic,
+    ascii_, False, gbk_, full_, full_);
 end;
 
 function OptionCharsetCount(const opt: TFontBuildOption): Integer;
@@ -123,7 +143,7 @@ begin
   else if (opt.FontSize < FBMinSize) or (opt.FontSize > FBMaxSize) then
       Result := Format('font size %d is out of range %d..%d', [opt.FontSize, FBMinSize, FBMaxSize])
   else if OptionCharsetCount(opt) = 0 then
-      Result := 'at least one charset (CORE / ASCII / GBK / FULL) must be enabled'
+      Result := 'at least one charset mode (chinese / english / all / gbk) must be enabled'
   else
       Result := '';
 end;
@@ -135,25 +155,39 @@ end;
 
 function MakeFontFileName(const opt: TFontBuildOption): string;
 var
-  s: string;
+  s, tag: string;
+  emojiDefault: Boolean;
 begin
   s := StringReplace(opt.FontName, ' ', '_', [rfReplaceAll]);
   { CORE already contains printable ASCII, so an extra (ASCII) tag is omitted
     when both are enabled.  Beautify is a rendering switch recorded in
-    FontInfo, not in the file name (same convention as the AA switch). }
-  Result := Format('%s_%s%d%s%s%s%s%s', [s, OptPart(opt.Bold, '(BOLD)'),
-    opt.FontSize, OptPart(opt.Italic, '(Italic)'),
-    OptPart(opt.CharsetASCII and not opt.CharsetCore, '(ASCII)'),
-    OptPart(opt.CharsetCore, '(CORE)'),
-    OptPart(opt.CharsetGBK, '(GBK)'),
-    OptPart(opt.CharsetFULL, '(FULL)')]) + FBFontExt;
+    FontInfo, not in the file name (same convention as the AA switch).
+    Emoji is recorded only when it differs from the mode default so legacy
+    names such as Font_36(CORE).zFont and Font_28(ASCII).zFont stay stable. }
+  tag := OptPart(opt.CharsetASCII and not opt.CharsetCore, '(ASCII)') +
+    OptPart(opt.CharsetCore, '(CORE)') +
+    OptPart(opt.CharsetGBK, '(GBK)') +
+    OptPart(opt.CharsetFULL, '(FULL)');
+  emojiDefault := opt.CharsetCore or opt.CharsetFULL;
+  if (not opt.CharsetEmoji) and emojiDefault then
+    begin
+      tag := StringReplace(tag, '(CORE)', '(CORE-NoEmoji)', [rfReplaceAll]);
+      tag := StringReplace(tag, '(FULL)', '(FULL-NoEmoji)', [rfReplaceAll]);
+    end
+  else if opt.CharsetEmoji and (not emojiDefault) then
+    begin
+      tag := StringReplace(tag, '(ASCII)', '(ASCII+Emoji)', [rfReplaceAll]);
+      tag := StringReplace(tag, '(GBK)', '(GBK+Emoji)', [rfReplaceAll]);
+    end;
+  Result := Format('%s_%s%d%s%s', [s, OptPart(opt.Bold, '(BOLD)'),
+    opt.FontSize, OptPart(opt.Italic, '(Italic)'), tag]) + FBFontExt;
 end;
 
 function OptionToText(const opt: TFontBuildOption): string;
 begin
-  Result := Format('font="%s" size=%d AA=%s BEAUTIFY=%s BOLD=%s ITALIC=%s ASCII=%s CORE=%s GBK=%s FULL=%s',
+  Result := Format('font="%s" size=%d AA=%s BEAUTIFY=%s BOLD=%s ITALIC=%s ASCII=%s CORE=%s GBK=%s FULL=%s EMOJI=%s',
     [opt.FontName, opt.FontSize, BoolText(opt.Antialias), BoolText(opt.Beautify), BoolText(opt.Bold), BoolText(opt.Italic),
-    BoolText(opt.CharsetASCII), BoolText(opt.CharsetCore), BoolText(opt.CharsetGBK), BoolText(opt.CharsetFULL)]);
+    BoolText(opt.CharsetASCII), BoolText(opt.CharsetCore), BoolText(opt.CharsetGBK), BoolText(opt.CharsetFULL), BoolText(opt.CharsetEmoji)]);
 end;
 
 function ParseBoolText(const s: string; def: Boolean): Boolean;

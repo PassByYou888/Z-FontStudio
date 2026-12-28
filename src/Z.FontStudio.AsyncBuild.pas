@@ -123,7 +123,8 @@ begin
     ' --beautify=' + BoolBit(p.Beautify) +
     ' --bold=' + BoolBit(p.Bold) +
     ' --italic=' + BoolBit(p.Italic) +
-    ' --charset=' + PresetCharsetMode(p);
+    ' --charset=' + PresetCharsetMode(p) +
+    ' --emoji=' + BoolBit(p.CharsetEmoji);
 end;
 
 function ReadTextFileBestEffort(const path: string): string;
