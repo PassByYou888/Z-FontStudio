@@ -11,8 +11,8 @@
   },
   {
     "path": "CHANGELOG.md",
-    "bytes": 4368,
-    "sha256": "5bd2cb19c433f3dd0c79fe8983778041f142ae3cd98979a7f4ed609fd84c9602"
+    "bytes": 7348,
+    "sha256": "1f51c19d33c3ac7e3bc59b872c2ae8bf7762243284b0506b033bacd7e3dc47aa"
   },
   {
     "path": "LICENSE",
@@ -61,13 +61,13 @@
   },
   {
     "path": "README.md",
-    "bytes": 8607,
-    "sha256": "5f1bb381d63890bb98a5ff2a1a7a8cf03ccca0a3466078a2fd328e7e81c3b39b"
+    "bytes": 10606,
+    "sha256": "25db04bd685e0130e86d279339f14305cd640b03fe8b88b5aa2ac2df001ae4b9"
   },
   {
     "path": "README_en.md",
-    "bytes": 7364,
-    "sha256": "3694ebaf4403f0bd89258200c52067df55b64bd88c9b084347ce230c60362050"
+    "bytes": 8925,
+    "sha256": "76d0c0090934d318ca89860bdb03168cf76b716aa3704b8448ddb11f78a338b1"
   },
   {
     "path": "THIRD_PARTY_NOTICES.md",
@@ -86,13 +86,13 @@
   },
   {
     "path": "assets/screenshots/presets-dark.png",
-    "bytes": 81661,
-    "sha256": "61fa20acc3732157fbee2f59aa90445255fc49ab0eb2a2455ae2294d433e6307"
+    "bytes": 86067,
+    "sha256": "b25ce6c24ee3b6a7f962e1d087109ab95f23e84d847a271fcb392064509da697"
   },
   {
     "path": "assets/screenshots/presets-light.png",
-    "bytes": 82269,
-    "sha256": "0622743141f5258593c26c48b2ee3c6f1426335536babf56cfc8315ff7e0918d"
+    "bytes": 87799,
+    "sha256": "8b30bf2736a87e2123ce6deb9c466acbce7d004dfec4517525f4b5ea18544950"
   },
   {
     "path": "assets/screenshots/settings-dark.png",
@@ -106,23 +106,38 @@
   },
   {
     "path": "assets/screenshots/workbench-build-done.png",
-    "bytes": 103892,
-    "sha256": "5ea31712f027e57f0c20c6f6a850d5ec4ff97f8aea37fa3abbe736ed88185f87"
+    "bytes": 106039,
+    "sha256": "e45eb929f26a6681df1905a9a8b7050f736f819b66b5120c1dada1e1eb7ac15f"
   },
   {
     "path": "assets/screenshots/workbench-build-running.png",
-    "bytes": 100990,
-    "sha256": "8b189bb4f2d11c93810e607748c5bc7ed3982ba6fe5b7158e60ec6768738e54f"
+    "bytes": 103176,
+    "sha256": "54e3e19896a70d624a8462e7227c79eb2f73248e392d9cc2971fd7953f29391d"
+  },
+  {
+    "path": "assets/screenshots/workbench-chinese-emoji.png",
+    "bytes": 105751,
+    "sha256": "93db6d1fa6b95143e2cc7838e93eeb4979e0c8ba9c4958571ecc095e58675164"
+  },
+  {
+    "path": "assets/screenshots/workbench-chinese-noemoji.png",
+    "bytes": 105538,
+    "sha256": "1e3987747547457cf2b5f86336501fc2dfd50531e23fc7a453e6f0810a8c10a7"
   },
   {
     "path": "assets/screenshots/workbench-dark.png",
-    "bytes": 95699,
-    "sha256": "d02e21c0a435252025fcf40e9fa8a35e2376b7e51beb9c9623a14515a2a5e58b"
+    "bytes": 97780,
+    "sha256": "5b4eb7573da475d2fdaa07901852d537507f27a2752a4efbd80d156a2ca64789"
+  },
+  {
+    "path": "assets/screenshots/workbench-english-built.png",
+    "bytes": 105582,
+    "sha256": "03c164ddbb6dab87da30a8a5ed3366bced19cd27a70468064c4287a4f0df7069"
   },
   {
     "path": "assets/screenshots/workbench-light.png",
-    "bytes": 98911,
-    "sha256": "7e6cbd97cfd8a58859f5c2357aa403bda8e2c82a867f4d2b219e3802056f52c6"
+    "bytes": 100833,
+    "sha256": "5df2cf3c561c79ce09ca5317cd5854d685cd8289b177856599f3c35812d141cc"
   },
   {
     "path": "cli/zfontstudio-cli.lpi",
@@ -131,8 +146,8 @@
   },
   {
     "path": "cli/zfontstudio-cli.lpr",
-    "bytes": 18870,
-    "sha256": "ed942691330de15658717830e47cac9783132b79f19eca470c6e770cd97c47d3"
+    "bytes": 19065,
+    "sha256": "daf528d16626bb7fdba343a53ae441d4abbe1bb47523987105b10d3f5749db73"
   },
   {
     "path": "demos/lazarus/_352_ZFontStudio/zfontstudio.lpi",
@@ -146,8 +161,8 @@
   },
   {
     "path": "demos/lazarus/_352_ZFontStudio/zfontstudio.manifest",
-    "bytes": 867,
-    "sha256": "07d0a084279bb998700e18f6b5df60d68eab76c2a77cfd42ad9bdb1e44ed1734"
+    "bytes": 882,
+    "sha256": "2b780639961abf02d1066cae1e94d2248002c135f5b7ad124514e3d35afa6809"
   },
   {
     "path": "demos/lazarus/_352_ZFontStudio/zfontstudio.rc",
@@ -156,8 +171,8 @@
   },
   {
     "path": "demos/lazarus/_352_ZFontStudio/zfontstudio.res",
-    "bytes": 932,
-    "sha256": "d2d90727f0eeb18cb43cbc3d94ef86cb60b3e107f44d56312967e89d242f76f5"
+    "bytes": 948,
+    "sha256": "63a705441c336a16aa7f6acb99640ddfa2e89389814dc24c6e7fa83a09f2a1ed"
   },
   {
     "path": "dep/MemoryRaster_DefaultFont.RES",
@@ -1676,38 +1691,38 @@
   },
   {
     "path": "docs/CLI.md",
-    "bytes": 3592,
-    "sha256": "01ca2b9e79439b7980c517d8774f886007af7c99d7f9184b3d80d79650c6c4a8"
+    "bytes": 4645,
+    "sha256": "59182e3ad0fa8049265bcae617ce694cea8b1013a07d5f06a41c1961525ce29f"
   },
   {
     "path": "docs/DESIGN.md",
-    "bytes": 5087,
-    "sha256": "d6048180592ba90aa58ef709c107f10978163945e4f3c10bbe9b436437af7b48"
+    "bytes": 5684,
+    "sha256": "9487177c3c2b5c0ff64afdf9e49c1f0db1aee4f533a47010df54d7346621aece"
   },
   {
     "path": "docs/MCP_API.md",
-    "bytes": 2979,
-    "sha256": "7e5ddec96d30028b380bb9eca0d81a07a28e47ef50c2ae710b6dbd34c83dece9"
+    "bytes": 3520,
+    "sha256": "de85aacf893c4737736a7c014635e8f8b585c765298479e56573dafb3742b905"
   },
   {
     "path": "docs/PRODUCT.md",
-    "bytes": 3191,
-    "sha256": "327e99a32c0e669f77d01b8ce13f37967ad1ca6dfeb09174fdab78df7525e6c0"
+    "bytes": 3509,
+    "sha256": "5628673538ffaf2d3e70a9a26662f2e1a98facd0b8f32257e1d8c6cb6e63b818"
   },
   {
     "path": "docs/UI_DESIGN.md",
-    "bytes": 4761,
-    "sha256": "63104a83c118e15d07f770db2187a0f0854489de741d86bbca08f77d8bb0091c"
+    "bytes": 5412,
+    "sha256": "2102ce871e554917349b9d5a5ff0f33af0ed6b936a24c0c155c76ffbd17c8153"
   },
   {
     "path": "docs/verification.md",
-    "bytes": 4801,
-    "sha256": "f3ab8003bde013f501956225a84089dae8575a7161b678e0f0a5683713f2c8cf"
+    "bytes": 7760,
+    "sha256": "9d448daebb36a151135a400085c13da132f9ae2abfdefb83ac1645b57dfe0f1c"
   },
   {
     "path": "llms.txt",
-    "bytes": 2588,
-    "sha256": "c3a8b642854bfbdd76abf704ffcc2cca89e58f33f05dab67b74c0418f9a484bc"
+    "bytes": 3138,
+    "sha256": "a966bde573ef12d19b8ecedffcc16015f65fcee2e4467b84d5c9879e8d453098"
   },
   {
     "path": "mcp/zfontstudio-mcp.lpi",
@@ -1741,8 +1756,8 @@
   },
   {
     "path": "src/Z.FontBuilder.Charset.pas",
-    "bytes": 6294,
-    "sha256": "5c463b111d5e2cc08401edf39f4a2049fff9e95bf45f10675951dfef43cc3eb1"
+    "bytes": 8192,
+    "sha256": "5993a2039aef85d377ea933a2c8b951d997089bb09c96943d83ce4d7e9a814b2"
   },
   {
     "path": "src/Z.FontBuilder.Core.pas",
@@ -1761,33 +1776,33 @@
   },
   {
     "path": "src/Z.FontBuilder.Types.pas",
-    "bytes": 6199,
-    "sha256": "163f76d771f104aa0cde3166a6fd910dfe4033ba311bd944fcb27e42237d6e29"
+    "bytes": 8111,
+    "sha256": "533f8ff4d6afbbfb41276d5e0a24529b7a6cfba334a4e07c54c89a3cc228327d"
   },
   {
     "path": "src/Z.FontStudio.AsyncBuild.pas",
-    "bytes": 13557,
-    "sha256": "d16097bdbae9426132b7aefce7030c50b66d815c4a3bd78aac89229457d6c513"
+    "bytes": 14152,
+    "sha256": "faba8b1a58bbe06b01a4a2b977fe59f55bb3f6301e787368d927596bf1ff32ac"
   },
   {
     "path": "src/Z.FontStudio.Form.lfm",
-    "bytes": 49848,
-    "sha256": "bd683467a8a9142f0371d5d24fb8fa965ff17d256c8101c4d27bbea3f8934b45"
+    "bytes": 50158,
+    "sha256": "f179e1f0585091b1873b842fea9c21c64d18ddb1512923a6475e6a8aa03cc52f"
   },
   {
     "path": "src/Z.FontStudio.Form.pas",
-    "bytes": 63266,
-    "sha256": "e88fc6a3725870fd76d99b181d001850f00a62e999250838349999f7c652d816"
+    "bytes": 64906,
+    "sha256": "0ff867fb5e5b86fbbea1ac11c62872976f666619b924d77a59e58f9f5e5f2f05"
   },
   {
     "path": "src/Z.FontStudio.MCP.pas",
-    "bytes": 25380,
-    "sha256": "e5f0741624795fa360b80f711f219633e324f4abffab9f2932171ed69cc94be1"
+    "bytes": 27274,
+    "sha256": "362fc7bb60a425acb5b3f4f2733ddbf0c1521e6aab367e6b6311115e8f7d8e7f"
   },
   {
     "path": "src/Z.FontStudio.Service.pas",
-    "bytes": 26246,
-    "sha256": "e5ec1809e3bcccdf1c85817062d9d6ad71cc207e31b352de1ccfca6186f58a93"
+    "bytes": 26515,
+    "sha256": "50a001243c68a33a9967060b2e15df931595056c6cb9e2bdf2cd44fcda60dc17"
   },
   {
     "path": "src/Z.FontStudio.Theme.pas",
@@ -1796,12 +1811,12 @@
   },
   {
     "path": "src/Z.FontStudio.Types.pas",
-    "bytes": 10975,
-    "sha256": "634be38bdf0356f52a944afd2389405eeeab6ec17bcd3e2b10b32d97aa9338a8"
+    "bytes": 13073,
+    "sha256": "a773d610730a1d6ab7b5daea4ee5363b0add1f88b194d65200f6c87846069f51"
   },
   {
     "path": "src/Z.FontStudio.UiKit.pas",
-    "bytes": 28055,
-    "sha256": "8361c57aff29174581c822822d6f03ddb5ef507c0ee826a854f8114b7ca166c0"
+    "bytes": 28089,
+    "sha256": "5ec8c9bfd7a685fa34ea30c83384cfaf2d5e15e23cf8166e5b3e73368a235e14"
   }
 ]

@@ -1,6 +1,31 @@
 # Z-FontStudio 验证记录（verification）
 
-验证日期：2026-12-28（v1.1.0）。环境：Windows 10/11 x64 桌面会话，Lazarus + FPC 3.2.2，PascalMake。以下均为真实运行结果，不含推测。
+验证日期：2026-12-29（v1.2.0 字符集模式扩展；v1.1.0 后台构建记录保留于下文）。环境：Windows 10/11 x64 桌面会话，Lazarus + FPC 3.2.2，PascalMake。以下均为真实运行结果，不含推测。
+
+## 0. v1.2.0 字符集选项与 Emoji 开关验证
+
+- 构建：`pmmake pmmake.pms --build` → `projects=3 dproj=0 lpi=3 failed=0 warnings=0`、`builds=3 buildfailed=0`。
+- 版本：`capabilities --json` 返回 `version=1.2.0`、`engine_version=1.2.0`，features 新增 `charset_chinese_simplified_traditional`、`charset_english`、`charset_all_bmp`、`emoji_toggle`。
+- `selfcheck --json`：`PASS`，95 字形探针，`font_info=Tahoma (AA) (Sharp)`。
+- `plan` 请求字符数（Microsoft YaHei UI）：
+  - `--charset=chinese --emoji=1`：22614，目标 `Microsoft_YaHei_UI_36(CORE).zFont`
+  - `--charset=chinese --emoji=0`：21441，目标 `Microsoft_YaHei_UI_36(CORE-NoEmoji).zFont`
+  - `--charset=english`：95，目标 `Microsoft_YaHei_UI_36(ASCII).zFont`
+  - `--charset=english --emoji=1`：1272，目标 `Microsoft_YaHei_UI_36(ASCII+Emoji).zFont`
+  - `--charset=all --emoji=1`：63421，目标 `Microsoft_YaHei_UI_36(FULL).zFont`
+  - `--charset=all --emoji=0`：62244，目标 `Microsoft_YaHei_UI_36(FULL-NoEmoji).zFont`
+- 实测 CLI 构建（输出至临时测试目录，不随仓库分发）：
+  - `Microsoft_YaHei_UI_28(ASCII).zFont`：95 字形，12,908 字节，147 ms。
+  - `Microsoft_YaHei_UI_28(CORE-NoEmoji).zFont`：21441 请求字形 / 21357 有效字形，6,338,151 字节，图集 6625×9416，66.4 s。
+  - `Microsoft_YaHei_UI_6(FULL).zFont`：63421 请求字形 / 51249 有效字形，2,034,693 字节，图集 3597×4548，80.8 s。
+- 桌面 UI 真机自动化（`zfontstudio.exe --demo --page=workbench`，复制至独立临时运行目录）：
+  - 字符集下拉从中文简繁切到纯英文：徽标 `ENGLISH`，Emoji 开关自动关闭，预览切换为纯英文样例；点击「构建 .zFont」后台子进程生成 `Microsoft_YaHei_UI_28(ASCII).zFont`（95 字形，12.6 KB），日志 `ENGLISH · Emoji=False`，徽标 `BUILT`。
+  - 切回中文简繁：徽标 `CHINESE`，Emoji 保持独立未勾选，摘要「中文简繁 · 简繁汉字/英文/符号 · 无 Emoji」，预览隐藏符号行。
+  - 点击「包含 Emoji（BMP 符号区）」：开关打开，摘要变为「含 Emoji」，预览恢复符号行。
+  - 截图均为 1320×840 单一工具窗口客户区：`workbench-english-built.png`、`workbench-chinese-noemoji.png`、`workbench-chinese-emoji.png`；另重拍 `workbench-light.png`、`workbench-dark.png`、`workbench-build-running.png`、`workbench-build-done.png`、`presets-light.png`、`presets-dark.png`。
+- 已知口径：`.zFont` 16 位字符表只能索引 BMP，Emoji 以 BMP 符号区为准；中文简繁采用 U+4E00..U+9FFF 统一表意文字区（覆盖简体与繁体常用字），全部字体模式包含中文扩展 A、日文假名、梵文天城文、韩文谚文等全部有效 BMP 文字标量。
+
+## v1.1.0 记录（2026-12-28）
 
 ## 1. 构建验证
 

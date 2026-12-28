@@ -11,7 +11,11 @@
 
 - **给 Z 光栅引擎做字体**：选择系统字体、字号、AA、锐利美化、BOLD、Italic 与字符集，一键生成 `TFontRaster` 可直接读取的 `.zFont`。
 - **边缘锐利清晰**：默认开启 AA + 锐利美化，从 4 倍超采样位图做精确 4×4 盒式降采样，再过 smoothstep S 曲线收紧边缘（`FontInfo` 追加 ` (Sharp)`），避免灰边朦胧，光栅引擎线性采样后仍然清晰。
-- **精简 CORE 字符集（默认）**：中文汉字 + 中文符号/全角 + 英文 95 字符 + 英文符号 + BMP Emoji/符号区；省略假名、谚文、希腊、西里尔等其他文字，字体文件与内存显著减小。
+- **三种字符集模式 + 独立 Emoji 开关（默认中文简繁）**：
+  - `chinese`：中文简体 + 繁体（CJK U+4E00..U+9FFF）+ 中文符号/全角 + 95 个英文可打印字符 + 英文标点；
+  - `english`：纯英文 95 个可打印 ASCII，体积最小；
+  - `all`：全部有效 BMP 文字（中文、英文、日文、梵文/天城文、韩文等）；
+  - `包含 Emoji（BMP 符号区）` 可独立勾选，中文/All 默认开启，纯英文/GBK/示例默认关闭。
 - **三种调用方式，同一套服务层**：桌面 LCL 工作台给人类，CLI 给脚本批处理，MCP 给 AI Agent；三者共用 `Z.FontStudio.Service` 与 `Z.FontBuilder.*` 核心。
 - **自带全部依赖**：`dep/` 是编译所需 Z 系运行时闭包，不依赖外部包或 DLL。
 - **纯 FPC / Lazarus**：只包含 `.lpr/.lpi/.pas/.lfm`，不含任何 Delphi/FMX 工程、界面或组件。
@@ -21,7 +25,7 @@
 
 启动 `zfontstudio.exe` 后进入四页工作台（左侧导航点击切换）：
 
-- **工作台**：选字体、设字号与选项、构建 `.zFont`。点击路径：左侧「工作台」→ 搜索/选择系统字体 → 调整字号/AA/锐利美化/BOLD/Italic/字符集 → 点击「构建 .zFont」或「构建所选」（可一次勾选多个字体）。构建在后台线程中为每个字体派发独立的 `zfontstudio-cli.exe` 子进程并行执行（最多 3 个），主界面保持可拖动、可响应，实时显示进度条、状态徽标（`RUNNING` / `BUILT` / `CANCELLED`）与日志；可随时点击「取消构建」终止活动子进程。
+- **工作台**：选字体、设字号与选项、构建 `.zFont`。点击路径：左侧「工作台」→ 搜索/选择系统字体 → 调整字号/字符集（中文简繁 / 纯英文 / 全部字体 / GBK / 快速示例）/「包含 Emoji」/ AA/锐利美化/BOLD/Italic → 点击「构建 .zFont」或「构建所选」（可一次勾选多个字体）。构建在后台线程中为每个字体派发独立的 `zfontstudio-cli.exe` 子进程并行执行（最多 3 个），主界面保持可拖动、可响应，实时显示进度条、状态徽标（`RUNNING` / `BUILT` / `CANCELLED`）与日志；可随时点击「取消构建」终止活动子进程。实时预览会按所选字符集切换样例（纯英文只显示英文、无 Emoji 时隐藏符号行、All 显示日/韩/梵样例）。
 - **资产库**：扫描并真实渲染已有 `.zFont`。点击路径：左侧「资产库」→ 确认字体目录 → 点击「扫描」→ 在左侧列表选择 `.zFont` 查看 `TFontRaster` 真实渲染预览。
 - **预设**：管理内置与用户预设。点击路径：左侧「预设」→ 选择预设 → 点击「应用预设」或查看参数详情。
 - **设置**：主题、输出目录、AI 接入与自检。点击路径：左侧「设置」→ 切换深浅主题 → 修改默认输出目录并「保存设置」→ 复制 MCP 配置或运行端到端自检。
@@ -38,8 +42,12 @@
 # 2) 预览构建计划（不写文件）
 .\zfontstudio-cli.exe plan "Microsoft YaHei UI" --preset=core-sharp-28 --json
 
-# 3) 构建 CORE 锐利字体
+# 3) 构建中文简繁字体（默认含 BMP Emoji；加 --emoji=0 可去掉）
 .\zfontstudio-cli.exe build "Microsoft YaHei UI" --preset=core-sharp-28 --out=fonts --overwrite
+
+# 3b) 纯英文 / 全部字体
+.\zfontstudio-cli.exe build "Microsoft YaHei UI" --charset=english --size=28 --out=fonts --overwrite
+.\zfontstudio-cli.exe build "Microsoft YaHei UI" --charset=all --size=28 --out=fonts --overwrite
 
 # 4) 扫描资产 / 检视 / 真实渲染预览
 .\zfontstudio-cli.exe scan fonts --json
@@ -54,10 +62,12 @@
 完整命令、选项与返回结构见 [docs/CLI.md](docs/CLI.md)。
 
 > **字符集说明**
-> - **CORE（默认）**：中文 U+4E00..U+9FFF + 中文标点/全角 + 可打印 ASCII 0x20..0x7E + 英文标点 + BMP Emoji/符号区，不含假名/谚文/希腊/西里尔等其他文字。
-> - **ASCII**：95 个可打印 ASCII（0x20..0x7E）；`sample` 同款探针。
-> - **GBK / FULL（旧）**：保留给旧命令行兼容。
-> - **Emoji 边界**：`.zFont` 字符表使用 16 位 UTF-16 索引，只能存放 BMP 符号区 Emoji；补充平面 Emoji（U+1F000+）当前格式无法索引。
+> - **中文简繁 `chinese`（默认，旧名 CORE）**：中文简体 + 繁体 U+4E00..U+9FFF + 中文标点/全角 + 可打印 ASCII 0x20..0x7E + 英文标点；是否含 BMP Emoji 由 `--emoji=0/1` 独立控制（默认开）。
+> - **纯英文 `english`（旧名 ASCII）**：95 个可打印 ASCII（0x20..0x7E）；默认不含 Emoji。
+> - **全部字体 `all`（旧名 FULL）**：全部有效 BMP 文字标量（中文、英文、日文假名、梵文/天城文、韩文谚文、希腊、西里尔等）；关闭 Emoji 时过滤 BMP Emoji/符号区。
+> - **GBK / sample**：保留旧 GBK 兼容与 95 字符冒烟探针。
+> - **Emoji 边界**：`.zFont` 字符表使用 16 位 UTF-16 索引，只能存放 BMP 符号区 Emoji（箭头、杂项技术、几何图形、杂项符号/装饰符号、补充箭头/星形等）；补充平面 Emoji（U+1F000+）当前格式无法索引。
+> - **文件名**：`Font_28(CORE).zFont`（中文简繁含 Emoji）、`Font_28(CORE-NoEmoji).zFont`、`Font_28(ASCII).zFont`、`Font_28(ASCII+Emoji).zFont`、`Font_28(FULL).zFont` / `Font_28(FULL-NoEmoji).zFont`。
 
 ## MCP 接入（AI）
 
@@ -133,6 +143,18 @@ GPL-3.0-or-later。`dep/` 包含的第三方组件与许可全文见 [THIRD_PART
 **工作台 · 深色**
 
 ![工作台深色](assets/screenshots/workbench-dark.png)
+
+**工作台 · 字符集 = 纯英文（构建成功，95 字形）**
+
+![工作台纯英文](assets/screenshots/workbench-english-built.png)
+
+**工作台 · 中文简繁无 Emoji（独立开关关闭符号区）**
+
+![工作台中文无 Emoji](assets/screenshots/workbench-chinese-noemoji.png)
+
+**工作台 · 中文简繁 + Emoji（独立开关开启）**
+
+![工作台中文含 Emoji](assets/screenshots/workbench-chinese-emoji.png)
 
 **工作台 · 后台构建中（不卡界面，实时进度/日志/可取消）**
 

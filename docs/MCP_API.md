@@ -11,10 +11,12 @@
 - `fontstudio_capabilities`：版本、引擎版本与特性；无参数
 - `fontstudio_list_fonts`：列出系统字体家族；参数 `filter`、`limit`
 - `fontstudio_list_presets`：列出内置与用户预设；无参数
-- `fontstudio_save_preset`：保存用户预设；参数 `name`、`description`、`base_preset`、`size`、`aa`、`beautify`、`bold`、`italic`、`charset` 等
-- `fontstudio_plan_build`：计算构建计划（不落盘）；参数 `font`、`preset`、`size`、`out_dir`、`overwrite`、`aa`、`beautify`、`bold`、`italic`、`charset`
+- `fontstudio_save_preset`：保存用户预设；参数 `name`、`description`、`base_preset`、`size`、`aa`、`beautify`、`bold`、`italic`、`charset`、`emoji` 等
+- `fontstudio_plan_build`：计算构建计划（不落盘）；参数 `font`、`preset`、`size`、`out_dir`、`overwrite`、`aa`、`beautify`、`bold`、`italic`、`charset`、`emoji`
 - `fontstudio_build_font`：构建单个 `.zFont`；参数同 `fontstudio_plan_build`
 - `fontstudio_build_batch`：批量构建多个字体；参数 `fonts`（最多 32 个字符串）+ 构建参数
+
+`charset` 取值：`chinese`（中文简繁 + 中英文符号，默认）、`english`（纯英文 ASCII 95）、`all`（全部有效 BMP 文字：中/英/日/梵/韩等）、`gbk`（旧兼容）、`sample`（ASCII 95 探针）；兼容旧别名 `core`/`ascii`/`full`。`emoji` 是独立布尔开关（BMP Emoji/符号区）：`chinese`/`all` 默认 `true`，`english`/`gbk`/`sample` 默认 `false`，显式传值优先。构建结果 JSON 含 `charset`、`emoji`、`core`/`ascii`/`gbk`/`full`、`quick_sample` 字段。
 - `fontstudio_inspect_font`：读取 `.zFont` 元数据；参数 `path`
 - `fontstudio_scan_library`：扫描目录中的 `.zFont`；参数 `dir`
 - `fontstudio_render_preview`：用 `TFontRaster` 渲染预览 PNG；参数 `path`、`text`、`width`、`height`、`theme`、`out`

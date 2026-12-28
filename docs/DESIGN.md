@@ -15,7 +15,7 @@ Z-FontStudio 把 Windows 已安装系统字体经 GDI 取字形位图，再由 Z
 - `cli/zfontstudio-cli.lpr`、`mcp/zfontstudio-mcp.lpr`、`demos/lazarus/_352_ZFontStudio/zfontstudio.lpr`：三个入口工程。
 - `dep/`：Z 系运行时闭包（`Z.MemoryRaster` 的 `TFontRaster`、Z.Core、Z.FastGBK、AGG/PNG/JPEG 等），构建自包含。
 - `pmmake.pms`：PascalMake 三工程定义，输出到 `demos/lazarus/Binary/`。
-- `assets/screenshots/`：8 张真实界面截图（4 页 × 浅/深主题）。
+- `assets/screenshots/`：13 张真实界面截图（4 页 × 浅/深主题 + 后台构建中/完成 + 三种字符集模式实拍）。
 - `docs/`：产品、设计、UI、CLI、MCP、验证文档。
 
 ## 3. 分层架构
@@ -37,7 +37,7 @@ flowchart LR
 
 ## 4. 构建流水线
 
-1. **选项与字符集**：`TFontPreset` 保存字体、字号（4..512）、AA、Beautify、Bold、Italic 与字符集开关；默认 CORE。
+1. **选项与字符集**：`TFontPreset` 保存字体、字号（4..512）、AA、Beautify、Bold、Italic、字符集模式与独立 Emoji 开关。模式：`chinese`（中文简繁 U+4E00..U+9FFF + 中文符号/全角 + 95 ASCII + 英文标点，旧名 CORE）、`english`（纯英文 95 ASCII，旧名 ASCII）、`all`（全部有效 BMP 文字，旧名 FULL）、`gbk`（旧兼容）、`sample`（ASCII 95 探针）。`CharsetEmoji` 独立控制是否叠加 BMP Emoji/符号区（中文/All 默认 true，纯英文/GBK/示例默认 false），关闭时 All 模式同时过滤 Emoji 区。默认中文简繁 + Emoji。
 2. **GDI 栅格化**：内存 DIB + `CreateFontIndirectW` + `TextOutW`，4 倍超采样；锐利美化路径用 4×4 盒式平均 + smoothstep LUT（`FBSharpLo=0.22`、`FBSharpHi=0.78`）收紧边缘。
 3. **图集打包**：`TFontRaster.Add` / `Build` 用 MD5 去重字形并排入灰度图集；字符表为 16 位 UTF-16 索引。
 4. **保存 `.zFont`**：`SaveToFile` 写出 Z 二进制流；文件 stem 做了 ASCII 安全转换，原始家族名保存在 `FontInfo`。

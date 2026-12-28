@@ -1,5 +1,34 @@
 # 更新记录（CHANGELOG）
 
+## v1.2.0 — 2026-12-29
+
+字符集选项扩展：新增「纯英文」「中文简繁」「全部字体」三种明确模式，并把「包含 Emoji」拆成独立开关。
+
+### 新增
+
+- 字符集模式：
+  - `chinese`（兼容旧别名 `core`）：中文简体 + 繁体（CJK 统一表意文字 U+4E00..U+9FFF）+ 中文标点/全角符号 + 95 个英文可打印 ASCII + 英文标点。
+  - `english`（兼容旧别名 `ascii`）：仅 95 个英文可打印 ASCII，体积最小。
+  - `all`（兼容旧别名 `full`）：全部有效 BMP 文字标量（中文、英文、日文假名、梵文/天城文、韩文谚文、希腊、西里尔等），覆盖旧「全部构建」范围并剔除控制字符/代理项/非字符。
+  - `gbk`：保留旧 GBK 兼容模式；`sample`：ASCII 95 冒烟探针。
+- 独立 `CharsetEmoji` / `--emoji=0/1` 开关（工作台「包含 Emoji（BMP 符号区）」）：可与任意模式组合；中文/All 默认开启，纯英文/GBK/示例默认关闭，用户可手动勾选；关闭时从 All 模式中过滤 BMP Emoji/符号区。
+- 工作台字符集下拉、实时预览样例与状态摘要随模式联动：纯英文只显示英文样例，中文无 Emoji 不再显示符号行，All 显示日文/韩文/天城文样例。
+- 内置预设扩充到 9 套：新增 `english-sharp-28`（纯英文）、`all-sharp-28`（全部字体）、`core-noemoji-32`（中文简繁无 Emoji）；保留 `classic-gbk-32`。
+- CLI / MCP 同步支持 `--charset=chinese|english|all|gbk|sample` 与 `--emoji=0/1`；MCP 工具参数新增 `emoji`，JSON 输出新增 `emoji` 字段。
+
+### 变更
+
+- 版本号提升到 `Z-FontStudio 1.2.0` / 引擎 `Z-FontBuilder 1.2.0`；Windows 清单版本 `1.2.0.0`。
+- 文件名区分 Emoji 开关且保持旧默认兼容：`Font_36(CORE).zFont`（中文简繁含 Emoji）、`Font_36(CORE-NoEmoji).zFont`、`Font_28(ASCII).zFont`（纯英文）、`Font_28(ASCII+Emoji).zFont`、`Font_28(FULL).zFont` / `Font_28(FULL-NoEmoji).zFont`。
+- 后台构建子进程命令行显式传递 `--charset` 与 `--emoji`，确保工作台界面选择与子进程构建参数完全一致。
+
+### 验证
+
+- `pmmake pmmake.pms --build` 三工程通过（`failed=0 warnings=0`）。
+- `selfcheck` PASS（95 字形探针）；`plan` 验证：中文简繁+Emoji 22614 / 中文简繁无 Emoji 21441 / 纯英文 95 / 纯英文+Emoji 1272 / 全部字体 63421 / 全部字体无 Emoji 62244 个请求字符。
+- 实测构建：`Microsoft_YaHei_UI_28(ASCII).zFont`（95 字形，12.6 KB）、`Microsoft_YaHei_UI_28(CORE-NoEmoji).zFont`（21441 请求字形 / 21357 有效字形，6.34 MB）、`Microsoft_YaHei_UI_6(FULL).zFont`（63421 请求字形 / 51249 有效字形，2.03 MB）。
+- GUI 自动化：下拉切换到纯英文自动关闭 Emoji 并成功构建；切回中文后独立勾选/取消 Emoji，徽标、摘要与实时预览同步变化。
+
 ## v1.1.0 — 2026-12-28
 
 工作台构建体验升级：后台线程调度 + 每字体独立子进程并行构建，主界面不再卡死。

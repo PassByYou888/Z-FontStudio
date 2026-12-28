@@ -5,15 +5,16 @@ It converts installed Windows system fonts into `.zFont` glyph atlases consumed 
 
 ## Core facts
 
-- Version: 1.1.0; engine version: 1.1.1; license: GPL-3.0-or-later.
+- Version: 1.2.0; engine version: 1.2.0; license: GPL-3.0-or-later.
 - Platform: Windows x64 (GDI + LCL). Linux/macOS are not supported in this release.
 - Three entries share one service layer (`Z.FontStudio.Service`):
   - `zfontstudio.exe` — LCL desktop workbench (workbench / assets / presets / settings, light/dark themes).
   - `zfontstudio-cli.exe` — CLI: fonts, presets, plan, build, batch, inspect, scan, preview, preset-save, selfcheck, capabilities; all support `--json`.
   - `zfontstudio-mcp.exe` — stdio JSON-RPC 2.0 MCP server (protocol 2025-06-18) with 11 tools.
-- Default charset CORE: CJK U+4E00..U+9FFF + Chinese punctuation/fullwidth + printable ASCII + Latin punctuation + BMP emoji/symbols.
+- Charset modes: chinese (default, legacy CORE: CJK Simplified+Traditional U+4E00..U+9FFF + Chinese punctuation/fullwidth + 95 printable ASCII + English punctuation), english (pure ASCII 95), all (all valid BMP text: Chinese/English/Japanese/Devanagari/Sanskrit/Hangul/Greek/Cyrillic...), gbk (legacy), sample (ASCII 95 probe). Aliases core/ascii/full are accepted.
+- Emoji: independent boolean switch (`--emoji=0/1`, UI toggle "包含 Emoji（BMP 符号区）"); default true for chinese/all, false for english/gbk/sample. When false in all mode, BMP emoji/symbol blocks are filtered out.
 - Default rendering: AA + sharp beautification (4x supersampling, exact 4x4 box downsample, smoothstep edge tightening, FontInfo gets " (Sharp)").
-- Built-in presets: core-sharp-36, core-sharp-28, core-bold-48, core-italic-32, sample-ascii-28, classic-gbk-32.
+- Built-in presets (9): core-sharp-36, core-sharp-28, core-bold-48, core-italic-32, english-sharp-28, all-sharp-28, core-noemoji-32, sample-ascii-28, classic-gbk-32.
 
 ## MCP tools (11)
 
@@ -37,4 +38,4 @@ Smoke: `.\scripts\smoke_test.ps1`.
 ## Links
 
 - Docs: docs/PRODUCT.md, docs/DESIGN.md, docs/UI_DESIGN.md, docs/CLI.md, docs/MCP_API.md, docs/verification.md
-- Screenshots: assets/screenshots/*.png (8 real client-area screenshots)
+- Screenshots: assets/screenshots/*.png (13 real client-area screenshots)

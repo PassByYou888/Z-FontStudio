@@ -18,14 +18,15 @@
 
 ## 构建选项
 
-- `--preset=<id|name>`：选择内置或用户预设，例如 `core-sharp-36`、`core-sharp-28`、`core-bold-48`、`core-italic-32`、`sample-ascii-28`、`classic-gbk-32`。
+- `--preset=<id|name>`：选择内置或用户预设，例如 `core-sharp-36`、`core-sharp-28`、`core-bold-48`、`core-italic-32`、`english-sharp-28`、`all-sharp-28`、`core-noemoji-32`、`sample-ascii-28`、`classic-gbk-32`。
 - `--size=<4..512>`：字号（pt）。
 - `--out=<dir>`：输出目录，默认 `fonts`。
 - `--overwrite`：目标 `.zFont` 已存在时覆盖。
 - `--aa=0/1`：抗锯齿。
 - `--beautify=0/1` / `--sharp=0/1`：锐利美化（`--sharp` 是 `--beautify` 别名）。
 - `--bold`、`--italic`：粗体/斜体。
-- `--charset=core|ascii|gbk|full|sample`：字符集模式；也可用 `--core=0/1 --ascii=0/1 --gbk=0/1 --full=0/1 --sample` 单独控制。
+- `--charset=chinese|english|all|gbk|sample`：字符集模式；兼容旧别名 `core=chinese`、`ascii=english`、`full=all`。也可用 `--core=0/1 --ascii=0/1 --gbk=0/1 --full=0/1 --sample` 单独控制。
+- `--emoji=0/1`：是否包含 BMP Emoji/符号区，独立于字符集模式；`chinese`/`all` 默认 1，`english`/`gbk`/`sample` 默认 0，可在模式后覆盖（例如 `--charset=english --emoji=1`）。
 
 布尔值接受 `1/0/true/false/yes/no/on/off`。
 
@@ -42,17 +43,19 @@
 
 ## 字符集边界
 
-- **CORE（默认）**：中文 U+4E00..U+9FFF、中文标点/全角、ASCII 0x20..0x7E、英文标点、BMP Emoji/符号区。
-- **ASCII / sample**：95 个可打印 ASCII。
-- **GBK / FULL**：兼容旧行为，体积大。
+- **chinese（默认，旧名 CORE）**：中文简体 + 繁体（CJK 统一表意文字 U+4E00..U+9FFF）、中文标点/全角、ASCII 0x20..0x7E（英文与英文标点）；BMP Emoji/符号区由 `--emoji=1` 叠加，默认开启。
+- **english（旧名 ASCII）**：95 个英文可打印 ASCII（0x20..0x7E），默认不含 Emoji；加 `--emoji=1` 可附加 BMP Emoji。
+- **all（旧名 FULL）**：全部有效 BMP 文字标量：0x20..0x7E、0xA0..0xD7FF、0xE000..0xFFFD（含中/英/日文假名/梵文天城文/韩文谚文/希腊/西里尔等）；`--emoji=0` 时过滤 BMP Emoji/符号区。
+- **gbk / sample**：GBK 旧兼容与 95 字符冒烟探针。
 - 补充平面 Emoji（U+1F000+）不在 `.zFont` 16 位字符表支持范围内。
+- 文件名会记录非默认 Emoji 状态：`Font_36(CORE).zFont`、`Font_36(CORE-NoEmoji).zFont`、`Font_28(ASCII).zFont`、`Font_28(ASCII+Emoji).zFont`、`Font_28(FULL).zFont`、`Font_28(FULL-NoEmoji).zFont`。
 
 ## 返回结构示例
 
 `selfcheck --json`：
 
 ```json
-{"ok":true,"name":"Z-FontStudio","version":"1.1.0","engine_version":"1.1.1","font":"Tahoma","fonts_count":204,"build_ok":true,"inspect_ok":true,"preview_ok":true,"glyphs":95,"build_glyphs":95,"file_bytes":10737,"preview_bytes":25073,"font_info":"Tahoma (AA) (Sharp)","selfcheck":"PASS"}
+{"ok":true,"name":"Z-FontStudio","version":"1.2.0","engine_version":"1.2.0","font":"Tahoma","fonts_count":204,"build_ok":true,"inspect_ok":true,"preview_ok":true,"glyphs":95,"build_glyphs":95,"file_bytes":10737,"preview_bytes":25073,"font_info":"Tahoma (AA) (Sharp)","selfcheck":"PASS"}
 ```
 
 错误返回：`{"ok":false,"error":"CODE","message":"..."}`，`CODE` 如 `MISSING_FONT`、`UNKNOWN_PRESET`、`SAVE_FAILED`、`MISSING_FONTS`、`TOO_MANY_FONTS`、`MISSING_PATH`。
